@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Founders · Consumer radar{% endblock %}
+{% block body %}
+<h2 style="margin-top:6px">Find the founder, not the app</h2>
+<p>By the time an app shows up in the charts, somebody has usually met the founder. So this page starts with senior people who have just left Indian consumer companies.</p>
+
+{% if founders %}
+<h2>Starting something, no round found</h2>
+<p>By their own account, or in press reports, these {{ founders|length }} are starting a company. I couldn't find a funding round for any of them.</p>
+<div class="scroll"><table>
+  <tr><th>Who</th><th>Left</th><th class="num">Days since the news</th><th>What they said</th><th>Building</th></tr>
+  {% for f in founders %}<tr>
+    <td><b>{{ f.person }}</b>{% if f.filed %}<br><span class="pill strong">exchange filing</span>{% endif %}</td>
+    <td>{{ f.left }}<br><span class="muted">{{ f.role }}{% if f.still_there %}, until {{ f.until }}{% endif %}</span></td>
+    <td class="num">{% if f.about %}about {% endif %}{{ f.days }}</td>
+    <td>{{ f.said }}. <a href="{{ f.source }}">source</a>{% if f.source_2 %}, <a href="{{ f.source_2 }}">second</a>{% endif %}{% if f.route %}<br><span class="muted">{{ f.route }}</span>{% endif %}</td>
+    <td>{{ f.building }}{% if f.overlap %}<br><span class="muted">overlaps with {{ f.overlap }}, a Lightspeed company</span>{% endif %}</td>
+  </tr>{% endfor %}
+</table></div>
+<p class="muted">Checked by hand on {{ founders[0].checked }}. "No round found" means none in public reports; a cheque may already be signed.</p>
+{% endif %}
+
+<h2>What gives a future founder away</h2>
+<p>I traced {{ study.total }} senior exits from Swiggy, Zomato, Meesho, Flipkart, Paytm, Nykaa, Zepto, Unacademy, ShareChat, PhonePe and others since 2021. {{ study.old }} left before 2026, long enough ago to see what happened next.</p>
+<div class="scroll"><table>
+  <tr><th>Who left</th><th class="num">People</th><th class="num">Started a company</th></tr>
+  <tr><td><b>{{ study.all.label }}</b></td><td class="num">{{ study.all.n }}</td><td class="num"><b>{{ study.all.founded }}</b></td></tr>
+  {% for r in study.said + study.who %}<tr><td>{{ r.label }}</td><td class="num">{{ r.n }}</td><td class="num"><b>{{ r.founded }}</b></td></tr>{% endfor %}
+</table></div>
+<p>So the useful question isn't who left. It's what they said on the way out. The last three rows split the same people by the job they left.</p>
+<p class="muted">Counts of founders are minimums: many next steps couldn't be found, and people who start something are easier to trace than people who don't. Press-covered exits only. The full list is in <code>data/exits_study.csv</code>.</p>
+
+<h2>How long is the window?</h2>
+{% if study.median_gap %}<p>For {{ study.gaps|length }} startups with both dates, the first round was announced a median of <b>about {{ study.median_gap|int }} months</b> after the founder's exit became public. The fastest took {{ study.gaps[0] }} months, the slowest {{ study.gaps[-1] }}. Announcements come after the cheque, so the real window is shorter.</p>{% endif %}
+<div class="scroll"><table>
+  <tr><th>Founder</th><th>Exit became public</th><th>What happened next</th></tr>
+  <tr><td><b>Vivek Sinha</b>, Unacademy COO<br><span class="muted">Emversity, a Lightspeed company</span></td><td><a href="https://yourstory.com/2023/08/unacademy-coo-vivek-sinha-resigns">26 August 2023</a></td><td>A Lightspeed partner joined his board <a href="https://www.thecompanycheck.com/people/beyond-odds-technologies/U78300KA2023PTC178516">in October 2023</a>, about 8 weeks later. The round was <a href="https://inc42.com/buzz/former-unacademy-coo-vivek-sinha-rakes-in-11-mn-for-his-new-edtech-venture">announced in April 2024</a>.</td></tr>
+  <tr><td><b>Mohit Gupta</b>, Zomato co-founder<br><span class="muted">Lyskraft, which Peak XV backed</span></td><td><a href="https://www.bseindia.com/xml-data/corpfiling/AttachHis/90065631-94d6-4773-912d-f0056f77c523.pdf">18 November 2022</a>, in a stock exchange filing</td><td>TechCrunch reported on <a href="https://techcrunch.com/2023/07/17/mukesh-bansal-new-venture/">17 July 2023</a> that he and Mukesh Bansal had pitched investors including Lightspeed India. That's 34 weeks after the filing. A $26 million seed round led by Peak XV <a href="https://entrackr.com/2024/04/lyskraft-founded-by-mohit-gupta-and-mukesh-bansal-bags-26-mn-in-seed-round/">followed in April 2024</a>.</td></tr>
+</table></div>
+
+<h2>Resignation letters</h2>
+<p>India has something the US stealth trackers don't. Listed companies must tell the stock exchange when senior management leaves, and since July 2023 must <a href="https://www.sebi.gov.in/sebi_data/attachdocs/jul-2023/1689825440157.pdf">file the resignation letter with the reasons</a>. Swiggy, Meesho, Zomato's parent, Nykaa, Paytm, Lenskart, Urban Company and Groww are all listed now. The daily job reads those filings and sorts them by what the person wrote.</p>
+{% if counts.total %}<p class="muted">{{ counts.total }} exits read so far: {% for r, n in counts.by %}{{ n }} {{ r }}{% if not loop.last %}, {% endif %}{% endfor %}. Only people whose letters point towards something of their own are named below.</p>{% endif %}
+{% if letters %}<div class="scroll"><table>
+  <tr><th>Filed</th><th>Who</th><th>Left</th><th>The letter points to</th></tr>
+  {% for l in letters %}<tr><td style="white-space:nowrap">{{ l.day }}</td><td><a href="{{ l.url }}"><b>{{ l.person }}</b></a></td><td>{{ l.company }}<br><span class="muted">{{ l.role }}</span></td><td>{{ l.reason }}</td></tr>{% endfor %}
+</table></div>{% endif %}
+<p class="muted">Most letters say "personal reasons" and nothing more, and Zepto, CRED, Flipkart and PhonePe aren't listed. So the filings give a name and a date, and a person still has to find out what comes next.</p>
+
+<h2>Find the quiet ones in your own network</h2>
+<p>US trackers such as Stealth Startup Spy watch for people whose LinkedIn says "stealth". These links run the same search for India, by former employer, in your own LinkedIn account. Names show only for people in your network. Nothing is collected here.</p>
+<p>{% for l in finder %}<a class="pill match" href="{{ l.url }}" style="text-decoration:none">ex-{{ l.company }}</a> {% endfor %}</p>
+<p class="muted">I don't publish anyone from these searches: a changed job title isn't an announcement.</p>
+{% endblock %}

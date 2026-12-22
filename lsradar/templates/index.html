@@ -5,7 +5,17 @@
   {% for s in sources %}<span class="{{ s.css }}">{{ s.name }}: {{ s.text }}</span>{% endfor %}
 </div>
 
-<h2>Today's top {{ top|length }}</h2>
+{% if founders %}
+<h2>Call these people first</h2>
+<p>These {{ founders|length }} senior people left Indian consumer companies this year, or are about to, and are starting something, by their own account or in press reports. I couldn't find a funding round for any of them. Of the {{ study.said[0].n }} past leavers who said they were starting up, {{ study.said[0].founded }} went on to start a company; of the {{ study.said[1].n }} who gave another reason, {{ study.said[1].founded }} did.</p>
+<div class="scroll"><table>
+  <tr><th>Who</th><th>Left</th><th class="num">Days since the news</th><th>Building</th></tr>
+  {% for f in founders %}<tr><td><a href="{{ f.source }}"><b>{{ f.person }}</b></a></td><td>{{ f.left }}<br><span class="muted">{{ f.role }}</span></td><td class="num">{% if f.about %}about {% endif %}{{ f.days }}</td><td>{{ f.building }}</td></tr>{% endfor %}
+</table></div>
+<p class="muted"><a href="people.html">What they said, how long the window stays open, and how to find the quiet ones</a>.</p>
+{% endif %}
+
+<h2>Today's top {{ top|length }} companies</h2>
 <label class="filter"><input type="checkbox" id="aiOnly"> Consumer AI only</label>
 <div class="scroll"><table id="board">
   <tr><th>#</th><th>Company</th><th class="num">Priority</th><th class="num">Looks like past deals</th><th class="num">Fits what they want now</th><th class="num">Momentum</th><th>Closest past deal</th></tr>
@@ -45,8 +55,8 @@
 {% endif %}
 
 {% if exits %}
-<h2>Exit watch: senior people leaving to start up</h2>
-<p class="muted">Press headlines from the last 90 days. In the lead-time test, exit news was the earliest signal for two of Lightspeed's founder bets.</p>
+<h2>Exit watch: today's headlines, not checked</h2>
+<p class="muted">Press headlines from the last 90 days. The checked list is at the top.</p>
 <div class="scroll"><table>
   <tr><th>Date</th><th>Leaving</th><th>Next step</th><th>Headline</th></tr>
   {% for e in exits %}<tr><td style="white-space:nowrap">{{ e.day or e.found }}</td><td>{{ e.company }}</td><td style="white-space:nowrap">{% if e.starting_up %}<span class="pill strong">starting up</span>{% else %}<span class="muted">not stated</span>{% endif %}</td><td><a href="{{ e.url }}">{{ e.title }}</a> <span class="muted">{{ e.publisher }}{% if e.outlets and e.outlets > 1 %} and {{ e.outlets - 1 }} more{% endif %}</span></td></tr>{% endfor %}

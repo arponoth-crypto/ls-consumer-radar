@@ -12,6 +12,9 @@
 </table>
 <p class="muted">The weights are my judgment, not a fitted model. 25 deals are far too few to train one.</p>
 
+<h2>Why it starts with people</h2>
+<p>The tests below show app data mostly turns up after the first conversation. A founder's exit comes earlier: for Emversity it was public about 8 weeks before a Lightspeed partner joined the board, and for Oolka 23 months before the round was announced. The <a href="people.html">Founders page</a> has the live list, a study of {{ study.total }} past exits and the resignation letters.</p>
+
 <h2>Would it have been early enough?</h2>
 <p>Announcement dates flatter every sourcing tool, because investors meet founders long before the news. SuperLiving's founder said on <a href="{{ lead.contact_source }}">Lightspeed's own show</a> that they had been talking for almost {{ lead.contact_months }} months before the Series A. So for each recent deal I checked whether the first findable trace came more than {{ lead.contact_months }} months before the round.</p>
 <div class="scroll"><table>
@@ -79,6 +82,6 @@
   <li>Founders are the biggest part of the pattern score and the hardest thing to find automatically, so the shortlist needs a person.</li>
   <li>Companies marked "Reviewed by Claude" were checked by hand on public pages. That turns up more facts, so they tend to score higher than ones judged by rules alone.</li>
   <li>Google Play has no official API. The collector reads public pages slowly and could break if they change.</li>
-  <li>People who haven't announced anything are never listed here. That part of the work stays private.</li>
+  <li>People who haven't announced anything are never named here. That part of the work stays private.</li>
 </ul>
 {% endblock %}
