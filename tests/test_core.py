@@ -92,10 +92,10 @@ def test_momentum_counts_new_chart_entrant_and_rating_growth():
     assert 0 < value <= 100
 
 
-def test_deals_file_has_24_deals_with_valid_tags():
+def test_deals_file_has_25_deals_with_valid_tags():
     from lsradar import vocab
     deals = lightspeed_deals()
-    assert len(deals) == 24
+    assert len(deals) == 25
     for d in deals:
         assert set(d["segments"]) <= set(vocab.SEGMENTS), d["company"]
         assert d["model_type"] in vocab.MODEL_TYPES and d["founder_type"] in vocab.FOUNDER_TYPES

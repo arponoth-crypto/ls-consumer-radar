@@ -39,8 +39,11 @@ def test_thesis_rewards_ai_that_acts_and_skips_unknowns():
     assert s["coverage"] == 75  # habit and outcome can't be checked without reviews
     plain = thesis.score({"ai_role": "none", "audience": ["metro"], "segments": []}, "A photo editor", None)
     assert plain["total"] == 0
-    horizontal = thesis.score(tags, "Ask anything. All-in-one AI for everyone.", None)
+    horizontal = thesis.score({**tags, "segments": ["social"]}, "Ask anything. All-in-one AI for everyone.", None)
     assert horizontal["warnings"]
+    assert not thesis.score(tags, "Ask it anything about your sugar", None)["warnings"]  # a health coach isn't a general assistant
+    checked = thesis.score(tags, "A photo editor", None, {"does_the_job": [99, "phones the clinic"]})
+    assert next(r for r in checked["rows"] if r["key"] == "does_the_job")["points"] == 15  # capped at the maximum
 
 
 def test_exit_headlines():
