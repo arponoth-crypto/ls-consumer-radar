@@ -312,3 +312,6 @@ developers:
   - zepto
   - zerodha
   - zomato
+  # Older, already sizeable companies launching a second app
+  - noguilt fitness   # Fitelo
+  - ocean finvest

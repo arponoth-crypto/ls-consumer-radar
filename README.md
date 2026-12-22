@@ -9,7 +9,7 @@ Built by Anirudh Ponoth as part of an application to Lightspeed India's consumer
 1. **Finds** companies from 12 India App Store category charts, about 45 searches on both Google Play and the App Store, funding news (Inc42, Entrackr and Google News searches for small rounds), and press reports of senior people leaving large consumer companies. Public launches without an app are added by hand in `data/launches.csv`.
 2. **Checks** each one before scoring (`lsradar/gates.py`): proof it's Indian, under 4 years old, a company and not a hobby app, bank or book, and still being used after 6 months. The board shows how many each check removed.
 3. **Scores** each company three ways, kept separate:
-   - *Looks like past deals*: a 7-part rubric built from 24 Lightspeed India consumer deals since 2016.
+   - *Looks like past deals*: a 7-part rubric built from Lightspeed India's early-stage consumer deals since 2016 (25 found; growth cheques such as Zepto and PhysicsWallah are left out).
    - *Fits what they want now*: seven checks taken from what Lightspeed India's partners wrote and said in 2026, each with its source (`thesis.yaml`).
    - *Momentum*: chart climbs, rating growth, install speed, review pace, shipping speed, recent rounds.
 4. **Flags rivals**: a company that competes head-on with a Lightspeed portfolio company is listed separately, since a fund rarely backs both (`conflicts.yaml`).
@@ -19,6 +19,8 @@ Built by Anirudh Ponoth as part of an application to Lightspeed India's consumer
 ## What the first live run taught me
 
 The demo looked fine. The first real run (22 Dec 2026) put a British driving-theory app, Procreate and "BharatPe gets RBI approval" near the top. The causes: paid-app charts, no proof-of-India check, every app counting as a "new entrant" on day one, and headlines read as funding rounds without an amount. All four are fixed and each has a test in `tests/test_gates.py`. That run's data was thrown away and the ledger starts after it; the old files are still in the git history.
+
+Checking the better runs by hand taught me two more things. The best matches were often rivals of companies Lightspeed already owns, so those now get their own list. And one of them led me to Stimuler, a Lightspeed deal missing from my own list. It's in now.
 
 ## Would it have been early enough?
 
@@ -33,7 +35,7 @@ It would have missed Slikk, Emversity, Bachatt and Zomint. Run `python -m lsrada
 
 ## Choices and trade-offs
 
-- **Rules, not a model.** 24 deals are too few to train on. Rules are cruder but every point can be read and argued with.
+- **Rules, not a model.** 25 deals are too few to train on. Rules are cruder but every point can be read and argued with.
 - **Three scores, not one.** Resembling old deals and fitting the new AI-focused fund are different things. One blended number would hide that.
 - **Unknown is not bad.** If the founder isn't public, the board shows a range ("52, up to 82") and lists the company for a manual look.
 - **No points for college or follower counts.** Published tests on founder profiles found prestige misled more than it helped.
