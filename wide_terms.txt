@@ -1,0 +1,381 @@
+# One search per line. The wide net runs a slice of these on the App Store every day (see config.yaml).
+10 minute delivery
+quick commerce
+grocery delivery
+organic grocery
+fruits and vegetables delivery
+meat delivery
+milk delivery
+medicine delivery
+fashion delivery
+try and buy fashion
+baby products delivery
+pet food delivery
+flower delivery
+gift delivery
+cake delivery
+cloud kitchen
+tiffin service
+home cooked food
+meal subscription
+healthy food delivery
+protein meals
+cafe ordering
+dine in offers
+restaurant booking
+table booking
+food discovery
+snacks delivery
+water delivery
+house help
+maid service
+cook at home
+home cleaning
+laundry service
+dry cleaning
+ironing service
+car wash at home
+bike service at home
+electrician plumber
+ac repair
+salon at home
+massage at home
+men grooming at home
+makeup artist booking
+nail art at home
+salon booking
+barber booking
+spa booking
+babysitter
+nanny
+elder care
+parents care
+driver on demand
+packers movers
+home repair
+interior design
+furniture rent
+appliance rental
+society app
+pg hostel booking
+flat rental no brokerage
+flatmates
+co living
+short stay
+health coach
+ai health
+ai doctor
+doctor consultation
+lab test at home
+blood test
+diabetes
+blood sugar
+thyroid
+pcos
+period tracker
+pregnancy
+fertility
+baby tracker
+parenting
+mental health
+therapy
+meditation
+sleep
+breathing
+yoga
+gym
+home workout
+fitness tracker
+calorie counter
+diet plan
+weight loss
+intermittent fasting
+protein tracker
+running
+cycling
+walking steps rewards
+physiotherapy
+ayurveda
+hair care
+skin care
+acne
+dermatologist
+sexual health
+menopause
+longevity
+health records
+medicine reminder
+hearing
+eye test
+dental
+quit smoking
+posture
+astrology
+kundli
+tarot
+numerology
+palm reading
+vastu
+pooja booking
+temple
+bhajan
+bhagavad gita
+prasad delivery
+pilgrimage
+quran
+bible
+jain
+sikh
+credit score
+loan
+personal loan
+emi
+credit card
+upi
+split bills
+expense tracker
+budget
+family finance
+savings
+gold savings
+digital gold
+silver
+fixed deposit
+mutual fund
+sip
+stocks
+trading
+options trading
+paper trading
+bonds
+ipo
+tax filing
+insurance
+health insurance
+car insurance
+pension
+kids money
+pocket money
+rewards
+cashback
+coupons
+bill payment
+rent payment
+remittance
+forex card
+crypto
+chit fund
+microfinance
+financial advisor
+ai money
+learn english
+spoken english
+learn hindi
+learn kannada
+learn tamil
+language learning
+kids learning
+phonics
+abacus
+coding for kids
+stories for kids
+math app
+cbse
+icse
+neet
+jee
+upsc
+ssc
+bank exam
+cat exam
+clat
+teaching exam
+ai tutor
+doubt solver
+homework help
+college admission
+study abroad
+ielts
+internship
+jobs
+part time jobs
+gig work
+freelance
+resume
+interview practice
+ai interview
+career guidance
+skill courses
+video courses
+music classes
+dance classes
+cooking classes
+drawing
+memory training
+micro drama
+short drama
+web series
+ott
+audio stories
+podcast
+audiobook
+novel
+comics
+manga
+devotional songs
+regional movies
+live streaming
+short video
+reels
+ai video
+ai photo
+photo editor
+ai avatar
+ai outfit
+virtual try on
+wardrobe
+stylist
+fashion
+sneakers
+thrift
+resale
+second hand
+refurbished phones
+handicrafts
+saree
+jewellery
+lab grown diamond
+watches
+perfume
+makeup
+beauty shopping
+home decor
+kitchen
+toys
+books
+stationery
+pet care
+vet
+dog walking
+pet boarding
+plants
+dating
+marriage
+matrimony
+friends
+voice chat
+make friends
+ai friend
+ai companion
+ai girlfriend
+ai chat
+ai characters
+chat stories
+community
+college students
+campus
+events
+concert tickets
+party
+nightlife
+clubs
+meetups
+hobby classes
+board games
+quiz
+fantasy sports
+cricket score
+football
+badminton court booking
+turf booking
+pickleball
+padel
+sports coaching
+esports
+chess
+ludo
+rummy
+trivia
+travel planner
+trip planner
+solo travel
+group trips
+weekend getaways
+bus booking
+cab
+bike taxi
+carpool
+auto rickshaw
+ev charging
+car rental
+bike rental
+self drive
+flight
+train status
+hotel
+homestay
+visa
+travel buddy
+trekking
+road trip
+tour guide
+ai travel
+wedding planner
+invitation maker
+wedding photographer
+event decorators
+return gifts
+greeting
+whatsapp status
+voice typing
+keyboard
+ai assistant
+ai voice
+ai notes
+reminder
+habit tracker
+journal
+to do
+focus timer
+screen time
+parental control
+family locator
+women safety
+emergency
+legal help
+rti
+government schemes
+ration
+farmer
+agriculture
+weather
+news hindi
+local news
+astro talk
+bharat
+kirana
+local shops
+b2c marketplace
+farm fresh
+dairy
+millets
+kids activities
+daycare
+playschool
+school bus
+tuition near me
+home tutor
+senior citizens
+nri
+ai shopping
+price comparison
+group buying
+social commerce
+reselling
+creator
+influencer
+fan club
+personalised video
+tattoo
+gaming cafe
+coworking

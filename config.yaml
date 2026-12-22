@@ -51,6 +51,13 @@ sources:
     limit: 100
     search: true          # also run the search terms below on the App Store
     search_limit: 30
+  wide:
+    # Everyday searches from wide_terms.txt, a slice a day, so all of them come round every three days.
+    # Keeps only apps under two years old sold by an Indian private company.
+    enabled: true
+    terms_per_day: 130
+    search_limit: 200
+    max_age_days: 730
   play:
     enabled: true
     hits_per_term: 30

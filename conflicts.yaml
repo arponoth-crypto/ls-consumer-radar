@@ -17,3 +17,4 @@
 - {company: Sumosave, job: "value groceries for middle India", match: "value grocer|discount grocer|cheapest grocer"}
 - {company: Emversity, job: "job-ready training for grey-collar roles", match: "(nursing|healthcare|hospitality) (training|skilling)|job.?ready (course|training)"}
 - {company: Foxy, job: "beauty shopping", match: "beauty (shopping|store|products)|makeup (shop|store)"}
+- {company: Zepto, job: "groceries in minutes", match: "grocer(y|ies).{0,30}(min|instant)|(min|instant).{0,25}grocer|quick commerce"}
