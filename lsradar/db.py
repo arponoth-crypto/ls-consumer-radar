@@ -112,6 +112,17 @@ CREATE TABLE IF NOT EXISTS exits (
     outlets INTEGER DEFAULT 1,
     found TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS filings (
+    id TEXT PRIMARY KEY,
+    company TEXT NOT NULL,
+    person TEXT NOT NULL,
+    role TEXT,
+    kind TEXT,
+    day TEXT NOT NULL,
+    reason TEXT,
+    url TEXT,
+    found TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS review_evidence (
     company_id INTEGER PRIMARY KEY,
     day TEXT NOT NULL,

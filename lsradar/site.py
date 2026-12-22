@@ -9,7 +9,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import claude_reviews, conflicts, gates, heat, leadtime, ledger, rubric, thesis
+from . import claude_reviews, conflicts, gates, heat, leadtime, ledger, people, rubric, thesis
 from .db import days_before, signal_history
 from .heuristics import dedupe_rounds
 from .news import feeders_in
@@ -188,8 +188,15 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
         sources.append({"name": name, "css": css, "text": st.get("text", st.get("state", ""))})
 
     common = {"demo": demo, "day": day}
+    open_now = [] if demo else people.open_founders(day)
+    listed = {f["person"] for f in open_now}
+    study = people.study()
+    (docs / "people.html").write_text(env.get_template("people.html").render(
+        root="", founders=open_now, study=study, finder=people.finder_links(), counts=people.letter_counts(conn),
+        letters=[] if demo else [x for x in people.letters(conn, day) if not any(p in x["person"] or x["person"] in p for p in listed)],
+        **common), encoding="utf-8")
     (docs / "index.html").write_text(env.get_template("index.html").render(
-        root="", top=top, portfolio=portfolio, sources=sources, excluded=excluded.most_common(8),
+        root="", founders=open_now, study=study, top=top, portfolio=portfolio, sources=sources, excluded=excluded.most_common(8),
         n_tracked=len(rows), n_eligible=sum(1 for r in rows if eligible(r, settings)[0]), n_scored=scored_today, held=held, rivals=rivals[:10], newborn=spread(newborn, 10, 3), n_newborn=len(newborn),
         finished=finished, queue=queue, exits=exits, pool=pool[:16], heat=heat.table(conn, day)[:10], ledger_n=len(book),
         ledger_hits=sum(1 for b in book if b["round_reported"]), **common), encoding="utf-8")
@@ -220,7 +227,7 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     machine = json.loads(tm_path.read_text()) if tm_path.exists() else None
     bt_path = settings.data_dir / "backtest_results.json"
     backtest = json.loads(bt_path.read_text()) if bt_path.exists() else None
-    (docs / "method.html").write_text(env.get_template("method.html").render(
+    (docs / "method.html").write_text(env.get_template("method.html").render(study=study, 
         root="", criteria=rubric.load()["criteria"], rubric_hash=rubric.load()["hash"], backtest=backtest,
         shortlist=settings.config.get("shortlist_size", 25), lead=leadtime.run(), thesis=thesis.load(), machine=machine,
         weights=weights, **common), encoding="utf-8")

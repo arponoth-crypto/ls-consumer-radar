@@ -13,8 +13,8 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import claude_reviews, db, enrich, heuristics, momentum as mom, news, reviews, score, site, thesis, triage
-from .collectors import apple, exits, funding, launches, play
+from . import claude_reviews, db, enrich, heuristics, momentum as mom, news, people, reviews, score, site, thesis, triage
+from .collectors import apple, exits, filings, funding, launches, play
 from .llm import LLM
 from .net import Http
 from .normalize import upsert_company
@@ -132,6 +132,18 @@ def main(argv: list[str] | None = None) -> int:
 
     if settings.source("exits").get("enabled"):
         step(status, "Exit watch", do_exits)
+
+    def do_filings():
+        put = "INSERT OR IGNORE INTO filings(id, company, person, role, kind, day, reason, url, found) VALUES (?,?,?,?,?,?,?,?,?)"
+        cols = ("id", "company", "person", "role", "kind", "day", "reason", "url")
+        conn.executemany(put, [(*(f[c] for c in cols), day) for f in people._read("filings_seed.csv")])  # read by hand on 22 Dec 2026
+        known = {r["id"].split(":")[0] for r in conn.execute("SELECT id FROM filings")}
+        found = filings.collect(http, settings.source("filings"), day, known)
+        conn.executemany(put, [(*(f[c] for c in cols), day) for f in found])
+        return f"{len(found)} new from {len(settings.source('filings').get('companies', {}))} listed companies"
+
+    if settings.source("filings").get("enabled") and not fx:
+        step(status, "Exchange filings", do_filings)
     if settings.source("launches").get("enabled") and not fx:
         step(status, "Launches", lambda: f"{launches.ingest(conn, settings, day)} on file")
     conn.commit()
