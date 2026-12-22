@@ -142,6 +142,18 @@ sources:
                 Urban Company, Ola, Rapido, OYO, MakeMyTrip, Nykaa, Lenskart, Mamaearth, BigBasket, Dunzo, Cult.fit,
                 HealthifyMe, Pharmeasy, Policybazaar, Snabbit, Amazon Pay, Google Pay, Hotstar]
 
+  filings:
+    enabled: true
+    window_days: 10          # overlaps on purpose: the letter can follow the first notice by a week
+    # Listed consumer internet companies and their BSE codes. Each code was checked against the name BSE returns.
+    companies: {Eternal: 543320, Swiggy: 544285, Meesho: 544632, Nykaa: 543384, Paytm: 543396, Policybazaar: 543390, Delhivery: 543529,
+                Ola Electric: 544225, Honasa: 544014, FirstCry: 544226, ixigo: 544192, Urban Company: 544515, Lenskart: 544600, Groww: 544603,
+                PhysicsWallah: 544609, Pine Labs: 544606, CarTrade: 543333, Nazara: 543280, Wakefit: 544642, Info Edge: 532777,
+                EaseMyTrip: 543272, IndiaMART: 542726, MobiKwik: 544305, BlueStone: 544484, Shadowfax: 544685, Shiprocket: 544871, OYO: 545069,
+                Turtlemint: 544799, Kissht: 544754, Yatra: 543992, Moneyview: 544953, Rentomojo: 544915,
+                Purple Style Labs: 544901, Snapdeal: 544962, FabHotels: 545051, Fibe: 545067, Ather: 544397, Justdial: 535648,
+                Matrimony: 540704, MapmyIndia: 543425, Zaggle: 543985}
+
   launches:
     enabled: true          # hand-added public launches in data/launches.csv
 

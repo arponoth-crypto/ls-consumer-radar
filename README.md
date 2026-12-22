@@ -1,8 +1,17 @@
 # Consumer radar for Lightspeed India
 
-A free tool that finds Indian consumer startups Lightspeed India might want to meet, early enough to matter. It runs every morning on GitHub Actions, needs no paid API keys, and publishes a ranked board.
+A free tool that finds Indian consumer founders and startups Lightspeed India might want to meet, early enough to matter. It starts with people who have just left senior jobs to start something, then looks at companies. It runs every morning on GitHub Actions, needs no paid API keys, and publishes a board.
 
 Built by Anirudh Ponoth as part of an application to Lightspeed India's consumer team. Independent project, not affiliated with Lightspeed.
+
+## Founders first
+
+My own test showed app data mostly arrives after an investor has met the founder. So the board now opens with people.
+
+- **The live list** (`data/open_founders.csv`): senior people who have left Indian consumer companies and said publicly they're starting something, with no funding round I could find. Checked by hand, every line linked.
+- **What gives a founder away** (`data/exits_study.csv`): 142 senior exits traced. Of 114 who left before 2026, 20 went on to start a company. Among the 13 who said they would, 9 did. Among the 33 who gave another reason, 1 did.
+- **Resignation letters** (`lsradar/collectors/filings.py`): Indian listed companies must file senior resignations, and since July 2023 the letters, with the stock exchange. The daily job reads them for 41 consumer internet companies and sorts them by the reason given. I read 74 by hand first: 4 mention a new venture, 9 point to pursuits of their own, and most say "personal reasons".
+- **The test that matters**: Mohit Gupta's exit from Zomato was filed on 18 November 2022. TechCrunch reported him pitching investors, Lightspeed India among them, on 17 July 2023. The filing came 34 weeks earlier.
 
 ## What it does
 
@@ -55,7 +64,8 @@ All six would have been found. Four would have ranked in the top fifth, and only
 - **Unknown is not bad.** If the founder isn't public, the board shows a range ("52, up to 82") and lists the company for a manual look.
 - **No points for college or follower counts.** Published tests on founder profiles found prestige misled more than it helped.
 - **Reviews stand in for retention.** Retention isn't public, so the tool counts happy reviewers who describe regular use or name a result. It's a rough stand-in, shown with its sample size.
-- **People stay private.** Someone who has quietly left a job hasn't agreed to be on a list. Notes on founders are read from `private/`, which is never uploaded.
+- **People stay private.** Only people who have said it publicly, in the press or in a filing, are named. Someone who has quietly changed a job title hasn't agreed to be on a list; notes on them are read from `private/`, which is never uploaded. The Founders page links to LinkedIn searches a reader runs in their own account.
+- **Polite, or not at all.** The filings collector says who it is, makes about 45 requests a day and stops after three refusals. It doesn't pretend to be a browser.
 - **Free, so slower.** No paid data. Claude reviews the top companies in a browser instead, and those reviews live in `data/claude_reviews.json`.
 
 ## Run it yourself
@@ -78,7 +88,7 @@ Settings are in `config.yaml`. YouTube, Tavily and Anthropic keys are optional; 
 | `conflicts.yaml` | What a direct rival of each Lightspeed company looks like |
 | `thesis.yaml` | What Lightspeed India says it wants now, with sources |
 | `lsradar/` | Collectors, checks, matching, scoring, page builder |
-| `data/` | Past deals, control group, lead-time dates, ledger, daily database |
+| `data/` | Past deals, control group, open founders, exits study, lead-time dates, ledger, daily database |
 | `docs/` | The published board |
 | `tests/` | Tests, run before every daily job |
 
@@ -88,3 +98,5 @@ Settings are in `config.yaml`. YouTube, Tavily and Anthropic keys are optional; 
 - The rubric was built from the same deals it was checked on, so that check is a sanity test and not proof. The ledger is the real test, and it needs time.
 - Google Play has no official API. The collector reads public pages slowly and could break if they change.
 - The 8-month figure comes from one founder's memory of one deal.
+- The exits study counts only founders I could trace, so its rates are minimums. It covers exits that made the press or a filing.
+- Zepto, CRED, Flipkart and PhonePe aren't listed, so their exits come from the press only.
