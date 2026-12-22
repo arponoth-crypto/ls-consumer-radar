@@ -23,6 +23,12 @@ def similarity(tags: dict, deal: dict) -> float:
     return round(0.45 * seg + 0.2 * model + 0.2 * aud + 0.1 * founder + 0.05 * ai, 3)
 
 
+def shares_space(tags: dict, deal: dict) -> bool:
+    """Without a shared space the "closest" deal is just noise, so the board shows none."""
+    return bool(set(tags.get("segments") or []) & (set(deal["segments"]) - {"fintech", "commerce", "learning"})) or (
+        (tags.get("segments") or [None])[0] in deal["segments"])
+
+
 def nearest(tags: dict, k: int = 3) -> list[tuple[float, dict]]:
     scored = [(similarity(tags, d), d) for d in lightspeed_deals()]
     scored.sort(key=lambda x: (-x[0], -x[1]["year"]))

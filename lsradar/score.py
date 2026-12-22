@@ -49,6 +49,7 @@ def build_facts(conn, row, day: str, momentum: float | None = None, comps: dict 
     rounds = heuristics.dedupe_rounds(rounds)
     installs = conn.execute("SELECT value FROM signals WHERE company_id=? AND kind='installs_play' ORDER BY day DESC LIMIT 1",
                             (row["id"],)).fetchone()
+    ios = conn.execute("SELECT value FROM signals WHERE company_id=? AND kind='rating_count_ios' ORDER BY day DESC LIMIT 1", (row["id"],)).fetchone()
     founders = enr.get("founders") or []
     tags = dict(tri.get("tags") or {})
     if founders:
@@ -58,6 +59,7 @@ def build_facts(conn, row, day: str, momentum: float | None = None, comps: dict 
         "name": row["name"], "one_line": tri.get("one_line"), "kind": tri.get("kind"), "stage_guess": tri.get("stage_guess"),
         "tags": tags, "description": (row["description"] or "")[:1200], "website": row["website"],
         "released": row["released"], "installs": int(installs["value"]) if installs else None,
+        "ios_ratings": int(ios["value"]) if ios else None,
         "founders": founders, "rounds": rounds[:4], "traction_facts": enr.get("traction_facts") or [],
         "is_brand": enr.get("is_brand", False), "community_note": enr.get("community_note"),
         "momentum": momentum, "momentum_parts": comps or {}, "today": day,
@@ -128,7 +130,7 @@ def score_many(conn, settings, llm: LLM, rows: list, day: str, momentum: dict[in
         else:
             h = heuristics.score(facts, date.fromisoformat(day))
             criteria, total = finalize(h["criteria"])
-            top = near[0][1] if near else None
+            top = near[0][1] if near and similarity.shares_space(facts["tags"], near[0][1]) else None
             nearest = top["company"] if top else None
             reason = similarity.explain(facts["tags"], top) if top else ""
             conf, used = "low", "rules"

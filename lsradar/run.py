@@ -49,7 +49,8 @@ def shortlist_for(conn, day: str, rows: dict, elig: list[int], final: dict, weig
         parts = {"pattern": heuristics.score(facts, ref)["total"], "momentum": final[cid][0],
                  "thesis": thesis.score(facts["tags"], rows[cid]["description"], None)["total"]}
         quick[cid] = sum(weights.get(k, 0) * v for k, v in parts.items())
-    order = sorted(elig, key=lambda c: (-quick[c], rows[c]["name"]))
+    # Apps nobody uses yet are listed separately ("just launched"), so they don't take a place here.
+    order = sorted((c for c in elig if triage.alive(conn, rows[c])), key=lambda c: (-quick[c], rows[c]["name"]))
     picked = order[: max(size - slots, 0)]
     # Keep a few places for newly funded companies, which have little app data yet.
     funded = [c for c in order if "recent_funding" in final[c][1] and c not in picked][:slots]
@@ -110,7 +111,8 @@ def main(argv: list[str] | None = None) -> int:
         events = news.extract(items, settings, llm)
         for item, ev in events:
             cid = upsert_company(conn, day, ev["company"], source="news", description=ev.get("what_it_does"))
-            conn.execute("INSERT OR IGNORE INTO funding_rounds(company_id, round, amount_usd, day, investors, url, headline) VALUES (?,?,?,?,?,?,?)",
+            conn.execute("INSERT INTO funding_rounds(company_id, round, amount_usd, day, investors, url, headline) VALUES (?,?,?,?,?,?,?) "
+                         "ON CONFLICT(url) DO UPDATE SET round=excluded.round, amount_usd=excluded.amount_usd, investors=excluded.investors",
                          (cid, ev.get("round"), ev.get("amount_usd"), item.get("published") or day,
                           json.dumps(ev.get("investors") or []), item["url"], item["title"]))
         return f"{len(events)} rounds from {len(items)} headlines"
@@ -120,6 +122,8 @@ def main(argv: list[str] | None = None) -> int:
 
     def do_exits():
         found = exits.collect(http, settings.source("exits"))
+        if found:  # each run re-reads the whole window, so replace it: groupings get better as more papers report
+            conn.execute("DELETE FROM exits WHERE COALESCE(day, found)>=?", (db.days_before(day, settings.source("exits").get("window_days", 30)),))
         for e in found:
             conn.execute("INSERT INTO exits(title, company, publisher, day, url, starting_up, outlets, found) VALUES (?,?,?,?,?,?,?,?) "
                          "ON CONFLICT(title) DO UPDATE SET starting_up=excluded.starting_up, outlets=MAX(outlets, excluded.outlets)",

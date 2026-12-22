@@ -81,15 +81,16 @@ def run(conn, settings, llm, day: str) -> int:
             conn.execute("UPDATE companies SET excluded_reason=? WHERE id=?", (reason, row["id"]))
             continue
         bucket = install_bucket(conn, row["id"])
-        if bucket and bucket >= settings.config.get("established_installs", 10_000_000):
-            conn.execute("UPDATE companies SET excluded_reason=? WHERE id=?", (f"already large ({bucket:,}+ installs)", row["id"]))
+        size = max(_latest(conn, row["id"], "installs_play") or 0, _latest(conn, row["id"], "install_band") or 0)
+        if size >= settings.config.get("established_installs", 10_000_000):
+            conn.execute("UPDATE companies SET excluded_reason=? WHERE id=?", (f"already large ({int(size):,}+ installs)", row["id"]))
             continue
         if ios_n and ios_n >= settings.config.get("established_ios_ratings", 50_000):
             conn.execute("UPDATE companies SET excluded_reason=? WHERE id=?", (f"already large ({int(ios_n):,} App Store ratings)", row["id"]))
             continue
         facts = facts_for_triage(row, bucket)
         facts.update(funding)
-        h = _hash(facts)
+        h = _hash({**facts, "rules": heuristics.RULES})
         if row["triage_hash"] == h:
             continue
         todo.append((row["id"], facts, h))
@@ -107,6 +108,17 @@ def run(conn, settings, llm, day: str) -> int:
         conn.execute("UPDATE companies SET triage_json=?, triage_hash=? WHERE id=?", (json.dumps(tri), h, cid))
     log.info("triaged %s companies (%s with Claude)", len(todo), len(results))
     return len(todo)
+
+
+def alive(conn, row) -> bool:
+    """Is there any outside sign of life yet: users, a chart place, a reported round or a public launch?"""
+    cid = row["id"]
+    return bool(
+        not (row["play_id"] or row["ios_id"])
+        or (_latest(conn, cid, "installs_play") or 0) >= 5_000
+        or (_latest(conn, cid, "rating_count_ios") or 0) >= 10
+        or _latest(conn, cid, "chart_rank")
+        or conn.execute("SELECT 1 FROM funding_rounds WHERE company_id=? LIMIT 1", (cid,)).fetchone())
 
 
 def eligible(row, settings) -> tuple[bool, str]:

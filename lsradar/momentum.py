@@ -52,6 +52,14 @@ def components(conn, company_id: int, day: str, released: str | None = None) -> 
                 out["install_speed"] = _clip((math.log10(per_day) - 1) / 3)
         except ValueError:
             pass
+    elif not installs and released:  # App Store only: ratings per day, 0.1 a day scores 0, 100 a day scores 1
+        ios = signal_on_or_before(conn, company_id, "rating_count_ios", day)
+        try:
+            age_days = max((date.fromisoformat(day) - date.fromisoformat(released[:10])).days, 30)
+            if ios and ios[0]:
+                out["install_speed"] = _clip((math.log10(ios[0] / age_days) + 1) / 3)
+        except ValueError:
+            pass
 
     # Install band moved up in the last week.
     band = signal_on_or_before(conn, company_id, "install_band", day)

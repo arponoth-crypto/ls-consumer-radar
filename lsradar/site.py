@@ -9,10 +9,10 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import claude_reviews, heat, leadtime, ledger, rubric, thesis
+from . import claude_reviews, conflicts, gates, heat, leadtime, ledger, rubric, thesis
 from .db import days_before, signal_history
 from .heuristics import dedupe_rounds
-from .triage import eligible
+from .triage import alive, eligible
 
 env = Environment(loader=FileSystemLoader(Path(__file__).parent / "templates"), autoescape=select_autoescape(["html"]))
 
@@ -68,6 +68,7 @@ def _company_view(conn, row, score_row) -> dict:
         "ios_url": f"https://apps.apple.com/in/app/id{row['ios_id']}" if row["ios_id"] else None,
         "total": None, "verdict": None, "verdict_css": "", "momentum": "-", "nearest": None, "nearest_reason": "",
     }
+    view["conflict"] = conflicts.find(row["name"], tri.get("one_line"))
     ev = conn.execute("SELECT evidence_json FROM review_evidence WHERE company_id=?", (row["id"],)).fetchone()
     view["evidence"] = json.loads(ev["evidence_json"]) if ev else None
     view["thesis"] = thesis.score(tags, row["description"], view["evidence"])
@@ -104,7 +105,7 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
 
     rows = conn.execute("SELECT * FROM companies").fetchall()
     excluded = Counter()
-    candidates, portfolio, scored_today = [], [], 0
+    candidates, portfolio, newborn, scored_today = [], [], [], 0
     for row in rows:
         ok, reason = eligible(row, settings)
         last = claude_reviews.best_score(conn, row["id"], day)
@@ -118,7 +119,11 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
         if not ok:
             excluded[reason.split(" (")[0]] += 1
             continue
-        if last is not None:
+        if not alive(conn, row):
+            months = gates.age_months(row["released"], day)
+            if months is not None and months <= 4:
+                newborn.append(_company_view(conn, row, None))
+        elif last is not None:
             candidates.append(_company_view(conn, row, last))
     for c in candidates:  # Claude reviews carry no momentum of their own
         if c.get("by_claude") and c["id"] in momentum:
@@ -128,20 +133,25 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     for c in candidates:
         c["priority"] = priority(c, weights)
     candidates.sort(key=lambda c: (-c["priority"], -(c["total"] or 0)))
-    top = spread(candidates, settings.config.get("board_size", 10), settings.config.get("max_per_space", 2))
-    held = [c for c in candidates[: len(top)] if c not in top]
+    # Direct rivals of a Lightspeed company fit the pattern best and can be backed least, so they get their own list.
+    rivals = [c for c in candidates if c["conflict"]]
+    open_ = [c for c in candidates if not c["conflict"]]
+    top = spread(open_, settings.config.get("board_size", 10), settings.config.get("max_per_space", 2))
+    held = [c for c in open_[: len(top)] if c not in top]
     on_board = {c["id"] for c in top}
     # Worth a manual look: weak score only because the founder or round couldn't be found.
-    queue = sorted((c for c in candidates if c["id"] not in on_board and not c.get("by_claude") and c.get("upside", 0) >= 70),
+    queue = sorted((c for c in candidates if c["id"] not in on_board and not c["conflict"] and not c.get("by_claude") and c.get("upside", 0) >= 70),
                    key=lambda c: (-c["upside"], -c["priority"]))[:10]
     book = [] if demo else ledger.update(conn, settings.data_dir / "ledger.csv", day, top)
     exits = [dict(r) for r in conn.execute("SELECT * FROM exits WHERE COALESCE(day, found)>=? ORDER BY starting_up DESC, COALESCE(day, found) DESC LIMIT 12",
                                            (days_before(day, 90),))]
-    pool = []
+    pool, pooled = [], set()
+    newborn = sorted((c for c in newborn if c["ai"] and not c["conflict"]), key=lambda c: (-c["thesis_total"], c["name"]))
     names = {r["id"]: r for r in rows}
-    for r in conn.execute("SELECT * FROM funding_rounds WHERE day>=? AND (amount_usd IS NULL OR amount_usd<=3000000) ORDER BY day DESC", (days_before(day, 270),)):
+    for r in conn.execute("SELECT * FROM funding_rounds WHERE day>=? AND (amount_usd IS NULL OR amount_usd<=3000000) ORDER BY day DESC, amount_usd DESC, round DESC", (days_before(day, 270),)):
         c = names.get(r["company_id"])
-        if c is not None and eligible(c, settings)[0] and not c["is_ls_portfolio"]:
+        if c is not None and r["company_id"] not in pooled and eligible(c, settings)[0] and not c["is_ls_portfolio"]:
+            pooled.add(r["company_id"])
             pool.append({"name": c["name"], "round": r["round"], "amount": r["amount_usd"], "day": r["day"], "url": r["url"],
                          "investors": ", ".join(json.loads(r["investors"] or "[]"))})
 
@@ -153,7 +163,7 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     common = {"demo": demo, "day": day}
     (docs / "index.html").write_text(env.get_template("index.html").render(
         root="", top=top, portfolio=portfolio, sources=sources, excluded=excluded.most_common(8),
-        n_tracked=len(rows), n_eligible=sum(1 for r in rows if eligible(r, settings)[0]), n_scored=scored_today, held=held,
+        n_tracked=len(rows), n_eligible=sum(1 for r in rows if eligible(r, settings)[0]), n_scored=scored_today, held=held, rivals=rivals[:10], newborn=spread(newborn, 10, 3), n_newborn=len(newborn),
         finished=finished, queue=queue, exits=exits, pool=pool[:12], heat=heat.table(conn, day)[:10], ledger_n=len(book),
         ledger_hits=sum(1 for b in book if b["round_reported"]), **common), encoding="utf-8")
 
@@ -192,6 +202,7 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     (docs / "data" / "latest.json").write_text(json.dumps({
         "day": day, "demo": demo, "sources": run_status,
         "top": [{k: c.get(k) for k in ("name", "one_line", "priority", "total", "upside", "thesis_total", "verdict", "momentum", "nearest", "nearest_reason")} for c in top],
+        "rivals": [{"name": c["name"], "priority": c["priority"], "competes_with": c["conflict"]["company"]} for c in rivals[:10]],
     }, indent=2), encoding="utf-8")
     return docs / "index.html"
 

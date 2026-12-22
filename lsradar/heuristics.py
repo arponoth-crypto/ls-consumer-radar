@@ -7,22 +7,39 @@ from datetime import date
 
 from . import rubric
 
+RULES = 3  # raise this when the rules below change, so every company is sorted again
+
 TIER1 = ["accel", "elevation", "nexus", "peak xv", "sequoia", "matrix", "z47", "lightspeed", "blume",
          "kalaari", "stellaris", "chiratae", "general catalyst", "bessemer", "tiger", "prosus",
          "info edge", "3one4", "prime venture", "bain capital"]
 
 _SEGMENT_WORDS = {
-    "savings": ["saving", "deposit", "gullak", "piggy"], "credit": ["credit", "loan", "cibil"],
-    "investing": ["invest", "stock", "trading", "mutual fund"], "fintech": ["upi", "payment", "wallet", "fd "],
-    "learning": ["learn", "exam", "course", "class", "padh", "study"], "kids": ["kids", "children", "child"],
-    "jobs": ["job", "naukri", "rozgar", "hiring"], "health": ["health", "doctor", "medicine", "vet"],
-    "wellness": ["wellness", "mental", "meditat", "companion"], "fitness": ["fitness", "workout", "yoga"],
-    "home_services": ["at home", "home service", "cleaning", "repair", "tailor"], "beauty": ["beauty", "salon", "makeup"],
-    "fashion": ["fashion", "clothing", "wear", "kurta"], "quick_commerce": ["minutes", "10 min", "instant delivery"],
-    "grocery": ["grocery", "kirana"], "content": ["stories", "series", "drama", "news"], "audio": ["audio", "podcast"],
-    "video": ["video", "reels", "shorts"], "social": ["friends", "chat", "community"], "pets": ["pet", "dog", "cat"],
-    "astrology": ["astro", "kundli", "horoscope"], "wedding": ["wedding", "shaadi"], "gaming": ["game", "play to"],
+    "savings": ["saving", "deposit", "gullak", "piggy", "digital gold", "gold sip"], "credit": ["credit", "loan", "cibil", "emi"],
+    "investing": ["invest", "stock", "trading", "mutual fund", "ipo", "demat"], "fintech": ["upi", "payment", "wallet", "fd", "money"],
+    "wealth": ["wealth", "financial advis", "retirement"], "insurance": ["insur"],
+    "learning": ["learn", "exam", "course", "class", "padh", "study", "tutor", "english", "neet", "jee", "ielts", "homework"],
+    "kids": ["kids", "children", "toddler", "preschool"], "parenting": ["parenting", "pregnan", "baby", "new mom"],
+    "jobs": ["job", "naukri", "rozgar", "hiring"], "health": ["health", "doctor", "medicine", "vet", "medical", "diabet", "sugar", "nutrition", "diet"],
+    "wellness": ["wellness", "mental", "meditat", "therap", "emotional"], "fitness": ["fitness", "workout", "yoga", "gym", "calorie"],
+    "home_services": ["home service", "house help", "cleaning", "repair", "tailor", "maid", "salon at home", "at your doorstep", "home manager"],
+    "beauty": ["beauty", "salon", "makeup"], "fashion": ["fashion", "clothing", "outfit", "kurta", "wardrobe", "styl"],
+    "quick_commerce": ["in \\d+ min", "\\d+[- ]min(ute)?s? (delivery|fashion|food|grocer)", "instant delivery"],
+    "food": ["food", "meal", "restaurant", "tiffin", "cook"], "grocery": ["grocer", "kirana"],
+    "content": ["stories", "series", "drama", "news"], "audio": ["audio", "podcast"], "video": ["video", "reels", "shorts"],
+    "social": ["friends", "companion", "community", "someone to talk"], "dating": ["dating", "matrimon", "soulmate"],
+    "pets": ["pet", "pets", "dog", "dogs"], "astrology": ["astro", "kundli", "horoscope", "vedic", "panchang"], "wedding": ["wedding", "shaadi"],
+    "travel": ["travel", "trip", "pilgrim", "yatra"], "gaming": ["game", "games", "puzzle", "trivia"],
 }
+# Whole words for short terms ("pet" must not match "compete"), word starts for longer ones ("invest" matches "investing").
+_SEGMENT_RE = {seg: re.compile("|".join(rf"\b{w}s?\b" if len(w) <= 4 and w.isalpha() else rf"\b{w}" for w in words), re.I)
+               for seg, words in _SEGMENT_WORDS.items()}
+
+
+def segments(name: str, description: str, k: int = 3) -> list[str]:
+    """Spaces an app is in, strongest first. The name counts triple; the listing's small print doesn't count."""
+    lead = re.sub(r"<[^>]+>", " ", description or "")[:350]
+    pts = {seg: 3 * len(rx.findall(name)) + len(rx.findall(lead)) for seg, rx in _SEGMENT_RE.items()}
+    return [seg for seg, p in sorted(pts.items(), key=lambda x: -x[1]) if p][:k]
 
 
 def _months_between(d: str | None, ref: date) -> float | None:
@@ -38,15 +55,15 @@ def _months_between(d: str | None, ref: date) -> float | None:
 _B2B = re.compile(
     r"(semiconductor|\bchips?\b|robotic|humanoid|\bsaas\b|enterprise|\bb2b\b|spacetech|space ?tech|satellite|defen[cs]e|drones?\b|"
     r"manufactur|industrial|supply chain|\bbatter(y|ies)\b|ev charg|climate|deep ?tech|developer tools|\bapis?\b|cyber ?security|"
-    r"for (doctors|hospitals|banks|lenders|businesses|brands|exporters|sales teams|merchants|nbfcs)|medical equipment|medtech|"
-    r"\bnbfc\b|solar|rooftop|payment aggregat|infrastructure|logistics|freight|agri ?tech|hr ?tech|\bcrm\b|\berp\b|"
+    r"(for|to|with) (doctors|hospitals|banks|cooperative banks|clinics|lenders|businesses|brands|exporters|sales teams|merchants|nbfcs)|medical equipment|medtech|"
+    r"\bnbfc\b|solar|rooftop|payment aggregat|infrastructure|\binfra\b|cooperative banks|doctor-users|clinic management|logistics|freight|agri ?tech|hr ?tech|\bcrm\b|\berp\b|"
     r"data cent(er|re)|sme lend|msme|voice ai agents? for|co-?working|real estate fund|biotech|pharma\b)", re.I)
 _CONSUMER = re.compile(
     r"(consumer|\bapp\b|users|parents|students|patients|families|women|shoppers|marketplace|quick commerce|fashion|grocer|"
     r"home services|astrolog|dating|wellness|fitness|health ?tech|healthcare startup|ed ?tech|fintech|wealth ?tech|insur ?tech|travel ?tech|"
     r"pet ?care|baby|kids|learning|savings|personal finance|content|short video|micro ?drama|entertainment|gaming|social|"
     r"\bcompanion|\bcoach|tutor|food delivery|salon|beauty|diagnostic|mental health|nutrition)", re.I)
-_BRAND = re.compile(r"(\bbrands?\b|\bd2c\b|\bfoods?\b|snack|beverage|skincare|jeweller|apparel|footwear|\bmaker\b|cosmetic)", re.I)
+_BRAND = re.compile(r"(\bbrands?\b|\bd2c\b|\bfoods?\b|snack|beverage|skincare|jeweller|apparel|footwear|plant-based|pet (food|nutrition)|\bmaker\b|cosmetic)", re.I)
 _WORK_APP = re.compile(r"\b(partner|driver|vendor|merchant|seller|rider|captain|pos|crm|erp|hrms|employee|for business|business app|"
                        r"distributor|retailer app|dealer|advisor app|agent app)\b", re.I)
 
@@ -107,7 +124,7 @@ def triage(item: dict) -> dict:
         consumer = False if _B2B.search(words) else (True if _CONSUMER.search(words) else None)
         if _BRAND.search(words):
             kind = "d2c_brand"
-    segs = [s for s, words in _SEGMENT_WORDS.items() if any(w in text for w in words)][:3]
+    segs = segments(item.get("name") or "", f"{item.get('funding_news') or ''} {item.get('description') or ''}")
     aud = []
     if re.search(r"(hindi|tamil|telugu|bengali|marathi|odia|vernacular|tier|bharat|small town|regional|bhojpuri|non-metro|"
                  r"first-time internet|self-employed|shopkeeper|kirana|gig worker|blue-collar|grey-collar|indian languages)", text):
@@ -246,10 +263,14 @@ def score(facts: dict, ref: date | None = None) -> dict:
         pts["traction"], ev["traction"] = 20, f"{installs:,} installs" if installs else "1M+ users reported"
     elif re.search(r"(pre-launch|prelaunch|beta|waitlist|pilot)", traction_text):
         pts["traction"], ev["traction"] = 4, "pre-launch or beta"
-    elif installs >= 50_000 or traction_text:
-        pts["traction"], ev["traction"] = 12, f"{installs:,} installs" if installs else "live with early traction"
+    elif installs >= 50_000 or traction_text or (not installs and (facts.get("ios_ratings") or 0) >= 500):
+        pts["traction"], ev["traction"] = 12, (f"{installs:,} installs" if installs else
+                                               f"{facts['ios_ratings']:,} App Store ratings" if facts.get("ios_ratings") else "live with early traction")
     elif installs >= 5_000:
         pts["traction"], ev["traction"] = 8, f"early: {installs:,} installs"
+    elif not installs and facts.get("ios_ratings") is not None:
+        n = facts["ios_ratings"]
+        pts["traction"], ev["traction"] = (8, f"early: {n:,} App Store ratings") if n >= 10 else (4, f"just starting: {n:,} App Store ratings")
     elif installs:  # known and tiny is different from unknown
         pts["traction"], ev["traction"] = 4, f"just starting: {installs:,} installs"
     else:

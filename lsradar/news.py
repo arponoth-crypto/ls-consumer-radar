@@ -40,6 +40,16 @@ def parse_amount(text: str) -> float | None:
     return None
 
 
+def investors_in(after: str) -> list[str]:
+    """'led by A, B and C to expand' -> [A, B, C]."""
+    m = re.search(r"\b(?:led by|backed by|from|co-led by)\s+(.+)$", after)
+    if not m:
+        return []
+    s = re.split(r"\s+(?:to|for|at|in|amid|as|with|via|on|ahead|after|plans?|valuing)\s+|;|\||\(", m.group(1))[0]
+    names = [n.strip(" .,'’") for n in re.split(r",\s*|\s+(?:and|&)\s+", s)]
+    return [n for n in names if n and n[0].isupper() or n[:1].isdigit() and not n.lower().startswith("other")][:4]
+
+
 def heuristic_extract(item: dict) -> dict:
     title = _LEAD_IN.sub("", item["title"].strip())
     m = re.match(rf"^(?P<before>.+?)\s{_VERB}\b(?P<after>.*)$", title, re.I)
@@ -61,13 +71,13 @@ def heuristic_extract(item: dict) -> dict:
     before = re.sub(r"^(ai|the)\s+(?=[A-Z])", "", before, flags=re.I).strip(" ,'’\"")
     if not before or len(before.split()) > 5 or re.search(r"\b(startups|founders?|funds?|investors?|week|these|how|why)\b", before, re.I):
         return {"is_funding_round": False}
-    inv = re.search(r"\bled by ([^,;]+)", after, re.I) or re.search(r"\bfrom ([A-Z][^,;]+)", after)
+    inv = investors_in(after)
     rnd = re.sub(r"\s+", " ", rm.group(1)) if rm else None
     if rnd:
         rnd = re.sub(r"(?i)^pre\s?-?\s?", "pre-", rnd) if rnd.lower().startswith("pre") else rnd
     return {
         "is_funding_round": True, "company": before, "what_it_does": what or (item.get("summary") or "")[:240] or None,
-        "round": rnd, "amount_usd": amount, "investors": [inv.group(1).strip()] if inv else [], "is_indian_consumer": None,
+        "round": rnd, "amount_usd": amount, "investors": inv, "is_indian_consumer": None,
     }
 
 
