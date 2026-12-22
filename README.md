@@ -33,6 +33,21 @@ Announcement dates flatter sourcing tools. SuperLiving's founder [said on Lights
 
 It would have missed Slikk, Emversity, Bachatt and Zomint. Run `python -m lsradar.leadtime` to see every date.
 
+## Time machine
+
+The Internet Archive keeps old Google Play pages. `python -m lsradar.timemachine` runs today's rules on pages saved before each round and ranks them against today's field:
+
+| Deal | Best rank before the round | How long before |
+| --- | --- | --- |
+| SuperLiving | 1 of 142 (12 without the 2026 thesis score) | 3.4 months |
+| Seekho | 18 of 142 | 17.1 months |
+| Stimuler | 20 of 142 | 3.8 months |
+| Oolka | 26 of 142 | 5.0 months |
+| Slikk | 69 of 142 | 0.9 months |
+| Trackk | 82 of 142 | 3.4 months |
+
+All six would have been found. Four would have ranked in the top fifth, and only Seekho did so before Lightspeed's likely first conversation. The method page has every row, the archive links and the caveats.
+
 ## Choices and trade-offs
 
 - **Rules, not a model.** 25 deals are too few to train on. Rules are cruder but every point can be read and argued with.

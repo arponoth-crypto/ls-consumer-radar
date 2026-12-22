@@ -146,13 +146,13 @@ sources:
     enabled: true          # hand-added public launches in data/launches.csv
 
 momentum_weights:        # missing signals count as zero
+  install_growth: 0.20   # installs now against 2 weeks to 3 months ago; doubling in a month is full marks
+  install_speed: 0.15    # Play installs per day since release, 10 a day to 10,000 a day (works from day one)
   chart_rank_gain: 0.15  # App Store category rank gained over 7 days; needs a week of history
   chart_place: 0.10      # best App Store category rank today
-  rating_growth: 0.20    # Play and App Store rating count, week on week
-  install_speed: 0.15    # Play installs per day since release, 10 a day to 10,000 a day (works from day one)
-  install_jump: 0.05     # Play install band moved up in the last 7 days
-  review_pace: 0.15      # how fast the newest 100 reviews arrived (works from day one)
-  shipping_speed: 0.10   # app releases in the last 30 days; "ships fast" recurs in Lightspeed's posts
+  rating_growth: 0.15    # Play and App Store rating count, week on week
+  review_pace: 0.10      # how fast the newest 100 reviews arrived (works from day one)
+  shipping_speed: 0.05   # app releases in the last 30 days; "ships fast" recurs in Lightspeed's posts
   recent_funding: 0.10   # round reported in the last 60 days
 
 # Order of the board. My judgment, not a fitted model: the pattern score is the only
