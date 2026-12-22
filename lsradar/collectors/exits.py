@@ -43,6 +43,51 @@ def classify(title: str, companies: list[str]) -> tuple[str, bool] | None:
     return None
 
 
+_NAME = re.compile(r"\b([A-Z][a-z]+(?: [A-Z][a-z]+)+)\b")
+_ROLE = re.compile(r"\b(CEO|COO|CTO|CPO|CMO|CBO|CFO|chief|marketing director|director|head|VP|president|co-?founder)\b", re.I)
+_NOT_NAME = {"Amazon Pay", "Google Pay", "Physics Wallah", "Pocket FM", "Kuku FM", "Urban Company", "Business Officer", "Interim",
+             "Chief Executive", "Marketing Director", "Product Officer", "Technology Officer", "Artificial Intelligence"}
+_CAPS = {"ceo", "coo", "cto", "chief", "head", "india", "group", "marketing", "director", "interim", "who", "why", "new", "steps", "quits",
+         "resigns", "exits", "to", "after", "as", "walmart", "owned", "ipo", "officer", "business", "own", "venture", "step", "down", "set"}
+
+
+def group(found: list[dict]) -> list[dict]:
+    """One entry per departure. Forty papers covering one resignation is one signal, not forty."""
+    counts: dict[tuple, int] = {}
+    for f in found:
+        words = {w.lower() for w in f["company"].split()}
+        names = set()
+        for run_ in _NAME.findall(f["title"]):
+            parts = run_.split()
+            for a, b in zip(parts, parts[1:]):
+                if f"{a} {b}" not in _NOT_NAME and not {a.lower(), b.lower()} & (_CAPS | words):
+                    names.add(f"{a} {b}")
+        f["_names"] = names
+        for n in names:
+            counts[(f["company"], n)] = counts.get((f["company"], n), 0) + 1
+    groups: dict[tuple, list[dict]] = {}
+    for f in sorted(found, key=lambda x: x.get("day") or "", reverse=True):
+        named = sorted(f["_names"], key=lambda n: (-counts[(f["company"], n)], n))
+        person = named[0] if named else None
+        if person is None:  # no name in the headline: attach it to the busiest story at that company
+            near = sorted((k for k in counts if k[0] == f["company"]), key=lambda k: -counts[k])
+            person = near[0][1] if near else None
+        role = _ROLE.search(f["title"])
+        groups.setdefault((f["company"], person or (role.group(1).lower() if role else f["title"])), []).append(f)
+    out = []
+    for items in groups.values():
+        items.sort(key=lambda x: (not x["starting_up"], len(x["title"])))
+        best = dict(items[0], outlets=len(items), day=min((i["day"] for i in items if i.get("day")), default=None))
+        best["starting_up"] = any(i["starting_up"] for i in items)
+        best.pop("_names", None)
+        out.append(best)
+    return sorted(out, key=lambda x: (not x["starting_up"], -(date_key(x.get("day")))))
+
+
+def date_key(day: str | None) -> int:
+    return int((day or "0").replace("-", "") or 0)
+
+
 def collect(http, cfg: dict) -> list[dict]:
     import feedparser
 
@@ -75,4 +120,4 @@ def collect(http, cfg: dict) -> list[dict]:
             out.append({"title": title, "company": hit[0], "starting_up": hit[1], "publisher": publisher, "day": day, "url": e.get("link", "")})
     if batches and failures == len(batches):
         raise RuntimeError("every exit search failed")
-    return out
+    return group(out)

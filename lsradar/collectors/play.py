@@ -4,6 +4,7 @@ There is no official API; if Play changes its pages this collector may break,
 and the run carries on without it."""
 from __future__ import annotations
 
+import html
 import logging
 import re
 import time
@@ -18,6 +19,11 @@ def parse_installs(s) -> int:
         return int(s)
     digits = re.sub(r"[^\d]", "", s or "")
     return int(digits) if digits else 0
+
+
+def clean(s: str | None) -> str:
+    """Store listings carry HTML tags; keep the words."""
+    return re.sub(r"[ \t]+", " ", re.sub(r"<[^>]+>", " ", html.unescape(s or ""))).strip()
 
 
 def _day(ts) -> str | None:
@@ -45,7 +51,7 @@ def discover(source_cfg: dict, country: str, lang: str, pause: float = 1.0, sear
             a = apps.setdefault(app_id, {
                 "source": "play", "name": r.get("title") or app_id, "developer": r.get("developer"),
                 "play_id": app_id, "url": f"https://play.google.com/store/apps/details?id={app_id}",
-                "description": (r.get("description") or "")[:2000], "category": r.get("genre"),
+                "description": clean(r.get("description"))[:2000], "category": r.get("genre"),
                 "installs": parse_installs(r.get("installs")), "terms": [],
             })
             a["terms"].append(term)
@@ -70,7 +76,7 @@ def details(app_id: str, country: str, lang: str, app_fn=None) -> dict | None:
         pass
     return {
         "name": d.get("title"), "developer": d.get("developer"), "website": d.get("developerWebsite"),
-        "developer_address": d.get("developerAddress"), "description": (d.get("description") or "")[:3000],
+        "developer_address": d.get("developerAddress"), "description": clean(d.get("description"))[:3000],
         "category": d.get("genre"), "released": released,
         "installs": d.get("realInstalls") or parse_installs(d.get("installs")),
         "install_band": d.get("minInstalls") or parse_installs(d.get("installs")),
