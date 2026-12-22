@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Founders · Consumer radar</title>
+<style>
+  :root { --ink:#1b1f24; --quiet:#5b6470; --line:#e3e6ea; --bg:#fbfbfa; --accent:#2f6fd6; --good:#1f8a4c; --warn:#b26b00; --bad:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1040px; margin:0 auto; padding:28px 20px 60px; }
+  header.top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:18px; }
+  header.top h1 { font-size:22px; margin:0; }
+  header.top nav a { margin-left:14px; color:var(--quiet); text-decoration:none; }
+  header.top nav a:hover { color:var(--accent); }
+  .sub { color:var(--quiet); margin:4px 0 0; }
+  .banner { background:#fff4d6; border:1px solid #f0d58a; padding:10px 14px; border-radius:8px; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12.5px; color:var(--quiet); font-weight:600; background:#f6f7f8; }
+  tr:last-child td { border-bottom:none; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  a { color:var(--accent); }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line); color:var(--quiet); white-space:nowrap; }
+  .pill.strong { border-color:var(--good); color:var(--good); }
+  .pill.match { border-color:var(--accent); color:var(--accent); }
+  .pill.ai { border-color:#7a4cc2; color:#7a4cc2; }
+  .status { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+  .status span { font-size:12.5px; padding:3px 9px; border-radius:6px; background:#fff; border:1px solid var(--line); }
+  .status .ok { color:var(--good); } .status .fail { color:var(--bad); } .status .skip { color:var(--quiet); }
+  h2 { font-size:17px; margin:28px 0 10px; }
+  .muted { color:var(--quiet); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+  .big { font-size:30px; font-weight:700; }
+  label.filter { font-size:13px; color:var(--quiet); }
+  ul.tight { margin:6px 0; padding-left:18px; }
+  .scroll { overflow-x:auto; }
+  footer { margin-top:40px; color:var(--quiet); font-size:12.5px; border-top:1px solid var(--line); padding-top:12px; }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div>
+    <h1><a href="index.html" style="color:inherit;text-decoration:none">Consumer radar</a></h1>
+    <p class="sub">Indian consumer startups Lightspeed India might want to meet. An independent project by Anirudh Ponoth, not affiliated with Lightspeed.</p>
+  </div>
+  <nav><a href="index.html">Board</a><a href="people.html">Founders</a><a href="method.html">Method</a><a href="digest/index.html">Digests</a></nav>
+</header>
+
+
+<h2 style="margin-top:6px">Find the founder, not the app</h2>
+<p>By the time an app shows up in the charts, somebody has usually met the founder. So this page starts with senior people who have just left Indian consumer companies.</p>
+
+
+<h2>Starting something, no round found</h2>
+<p>By their own account, or in press reports, these 8 are starting a company. I couldn't find a funding round for any of them.</p>
+<div class="scroll"><table>
+  <tr><th>Who</th><th>Left</th><th class="num">Days since the news</th><th>What they said</th><th>Building</th></tr>
+  <tr>
+    <td><b>Shantanu</b></td>
+    <td>Kapiva<br><span class="muted">Co-founder, until March 2027</span></td>
+    <td class="num">4</td>
+    <td>Building &#34;a new consumer venture&#34; from scratch. <a href="https://www.exchange4media.com/people-movement-news/kapiva-co-founder-shantanu-to-step-down-to-launch-new-consumer-venture-161443.html">source</a></td>
+    <td>Not named</td>
+  </tr><tr>
+    <td><b>Vikas Bansal</b></td>
+    <td>Amazon Pay India<br><span class="muted">CEO</span></td>
+    <td class="num">5</td>
+    <td>Wants his own entrepreneurial journey, a source told MediaNama. <a href="https://www.medianama.com/2026/12/223-amazon-pay-ceo-vikas-bansal-quits-venture/">source</a>, <a href="https://theheadandtale.com/explainer/exclusive-amazon-pay-india-ceo-vikas-bansal-quits/">second</a></td>
+    <td>Fintech and consumer tech, per press</td>
+  </tr><tr>
+    <td><b>Debdoot Mukherjee</b></td>
+    <td>Meesho<br><span class="muted">Head of AI</span></td>
+    <td class="num">6</td>
+    <td>Stepping down to start his own venture. <a href="https://fluf.io/seller-news/story/meesho-ai-head-debdoot-mukherjee-steps-down-to-start-own-venture-127528">source</a>, <a href="https://charcha26.thespark.org.in/speakers-2026/debdoot-mukherjee">second</a><br><span class="muted">Led AI at ShareChat before Meesho; ShareChat is a Lightspeed company</span></td>
+    <td>Not named</td>
+  </tr><tr>
+    <td><b>Amit Sharma</b></td>
+    <td>Dream Sports (Dream11)<br><span class="muted">Chief Technology Officer</span></td>
+    <td class="num">167</td>
+    <td>Leaving after ten years to start an AI company. <a href="https://entrackr.com/snippets/dream-sports-cto-amit-sharma-exits-after-10-years-to-launch-ai-startup-12144279">source</a></td>
+    <td>AI company, not named</td>
+  </tr><tr>
+    <td><b>Vishal Gupta</b></td>
+    <td>PhonePe<br><span class="muted">CEO, insurance</span></td>
+    <td class="num">169</td>
+    <td>Moving on to &#34;build from scratch&#34;. <a href="https://inc42.com/buzz/phonepe-insurance-arms-ceo-vishal-gupta-steps-down/">source</a></td>
+    <td>In stealth</td>
+  </tr><tr>
+    <td><b>Ujjwal Jain</b></td>
+    <td>PhonePe<br><span class="muted">CEO, Share.Market</span></td>
+    <td class="num">about 235</td>
+    <td>Launched in July; said to be self-funded. <a href="https://inc42.com/buzz/ex-share-market-ceo-ujjwal-jain-launches-wealth-management-startup-atyx-ai/">source</a>, <a href="https://tracxn.com/d/companies/atyx-ai/__0M-Nj6W-oUdovj3Q50rsNkSQA5XQBT1N17Pl01vTSI4">second</a></td>
+    <td>Atyx.AI, wealth management for affluent customers<br><span class="muted">overlaps with Zomint, a Lightspeed company</span></td>
+  </tr><tr>
+    <td><b>Nandan Reddy</b><br><span class="pill strong">exchange filing</span></td>
+    <td>Swiggy<br><span class="muted">Co-founder</span></td>
+    <td class="num">256</td>
+    <td>Own venture, per press; the filing says &#34;other professional interests&#34;. <a href="https://www.bseindia.com/xml-data/corpfiling/AttachHis/831bc58e-5eae-4c94-bddd-29f28d94dff5.pdf">source</a>, <a href="https://www.newsbytesapp.com/news/business/nandan-reddy-exits-swiggy-to-launch-new-venture/story">second</a></td>
+    <td>Not named</td>
+  </tr><tr>
+    <td><b>Prabhkiran Singh</b></td>
+    <td>Bewakoof<br><span class="muted">Co-founder and CEO</span></td>
+    <td class="num">about 296</td>
+    <td>Launched on 21 November; in talks with All In Capital, Inc42 reports. <a href="https://inc42.com/buzz/bewakoof-cofounder-prabhkiran-singh-launches-ai-shopping-assistant-save8/">source</a>, <a href="https://nstartup.me/news/8b7daac5-03bc-442f-822d-398f0ee0de8c">second</a><br><span class="muted">All In Capital backed SuperLiving before Lightspeed did</span></td>
+    <td>Save8, an AI shopping assistant</td>
+  </tr>
+</table></div>
+<p class="muted">Checked by hand on 2026-12-22. "No round found" means none in public reports; a cheque may already be signed.</p>
+
+
+<h2>What gives a future founder away</h2>
+<p>I traced 142 senior exits from Swiggy, Zomato, Meesho, Flipkart, Paytm, Nykaa, Zepto, Unacademy, ShareChat, PhonePe and others since 2021. 114 left before 2026, long enough ago to see what happened next.</p>
+<div class="scroll"><table>
+  <tr><th>Who left</th><th class="num">People</th><th class="num">Started a company</th></tr>
+  <tr><td><b>Everyone</b></td><td class="num">114</td><td class="num"><b>20</b></td></tr>
+  <tr><td>Said they were starting up</td><td class="num">13</td><td class="num"><b>9</b></td></tr><tr><td>Gave another reason</td><td class="num">33</td><td class="num"><b>1</b></td></tr><tr><td>No reason found</td><td class="num">68</td><td class="num"><b>10</b></td></tr><tr><td>Co-founders</td><td class="num">13</td><td class="num"><b>7</b></td></tr><tr><td>Business, product, tech, marketing</td><td class="num">86</td><td class="num"><b>12</b></td></tr><tr><td>Finance, HR, legal</td><td class="num">15</td><td class="num"><b>1</b></td></tr>
+</table></div>
+<p>So the useful question isn't who left. It's what they said on the way out. The last three rows split the same people by the job they left.</p>
+<p class="muted">Counts of founders are minimums: many next steps couldn't be found, and people who start something are easier to trace than people who don't. Press-covered exits only. The full list is in <code>data/exits_study.csv</code>.</p>
+
+<h2>How long is the window?</h2>
+<p>For 10 startups with both dates, the first round was announced a median of <b>about 10 months</b> after the founder's exit became public. The fastest took 2 months, the slowest 28. Announcements come after the cheque, so the real window is shorter.</p>
+<div class="scroll"><table>
+  <tr><th>Founder</th><th>Exit became public</th><th>What happened next</th></tr>
+  <tr><td><b>Vivek Sinha</b>, Unacademy COO<br><span class="muted">Emversity, a Lightspeed company</span></td><td><a href="https://yourstory.com/2023/08/unacademy-coo-vivek-sinha-resigns">26 August 2023</a></td><td>A Lightspeed partner joined his board <a href="https://www.thecompanycheck.com/people/beyond-odds-technologies/U78300KA2023PTC178516">in October 2023</a>, about 8 weeks later. The round was <a href="https://inc42.com/buzz/former-unacademy-coo-vivek-sinha-rakes-in-11-mn-for-his-new-edtech-venture">announced in April 2024</a>.</td></tr>
+  <tr><td><b>Mohit Gupta</b>, Zomato co-founder<br><span class="muted">Lyskraft, which Peak XV backed</span></td><td><a href="https://www.bseindia.com/xml-data/corpfiling/AttachHis/90065631-94d6-4773-912d-f0056f77c523.pdf">18 November 2022</a>, in a stock exchange filing</td><td>TechCrunch reported on <a href="https://techcrunch.com/2023/07/17/mukesh-bansal-new-venture/">17 July 2023</a> that he and Mukesh Bansal had pitched investors including Lightspeed India. That's 34 weeks after the filing. A $26 million seed round led by Peak XV <a href="https://entrackr.com/2024/04/lyskraft-founded-by-mohit-gupta-and-mukesh-bansal-bags-26-mn-in-seed-round/">followed in April 2024</a>.</td></tr>
+  <tr><td><b>Ajith Pai</b>, Delhivery COO<br><span class="muted">Ace Foods, a snack maker</span></td><td><a href="https://www.bseindia.com/xml-data/corpfiling/AttachHis/e3011e55-6680-4857-bc5c-42ec8b1215e8.pdf">8 August 2026</a>, in a resignation letter citing "other entrepreneurial interests"</td><td>The company registry <a href="https://www.zaubacorp.com/ACE-FOODS-PRIVATE-LIMITED-U01549KA1984PTC006073">already listed him as a director</a> of Ace Foods. On 5 December it <a href="https://startup77.com/news/funding-updates/modern-kitchens-5m-sauce-ajith-pai">raised $5 million led by Sauce</a> with him as CEO. That's 17 weeks after the letter.</td></tr>
+</table></div>
+<p>The third case is the whole method in one line: the letter says who and when, and the registry says where. I found it by checking this list, after the round was public, so it shows what was findable and not what I predicted.</p>
+
+<h2>Resignation letters</h2>
+<p>India has something the US stealth trackers don't. Listed companies must tell the stock exchange when senior management leaves, and since July 2023 must <a href="https://www.sebi.gov.in/sebi_data/attachdocs/jul-2023/1689825440157.pdf">file the resignation letter with the reasons</a>. Swiggy, Meesho, Zomato's parent, Nykaa, Paytm, Lenskart, Urban Company and Groww are all listed now. The daily job reads those filings and sorts them by what the person wrote.</p>
+<p class="muted">74 exits read so far: 24 personal, 21 another job, 14 not stated, 9 own pursuits, 4 starting up, 2 retiring. Only people whose letters point towards something of their own are named below.</p>
+<div class="scroll"><table>
+  <tr><th>Filed</th><th>Who</th><th>Left</th><th>The letter points to</th></tr>
+  <tr><td style="white-space:nowrap">2026-08-08</td><td><a href="https://www.bseindia.com/xml-data/corpfiling/AttachHis/e3011e55-6680-4857-bc5c-42ec8b1215e8.pdf"><b>Ajith Pai</b></a></td><td>Delhivery<br><span class="muted">Chief Operating Officer</span></td><td>starting up</td></tr><tr><td style="white-space:nowrap">2026-07-31</td><td><a href="https://www.bseindia.com/xml-data/corpfiling/AttachHis/4109693c-b21d-4f30-9b7c-62faa21c52f1.pdf"><b>Shailesh Chandra</b></a></td><td>Info Edge<br><span class="muted">EVP, platform</span></td><td>own pursuits</td></tr>
+</table></div>
+<p class="muted">Most letters say "personal reasons" and nothing more, and Zepto, CRED, Flipkart and PhonePe aren't listed. So the filings give a name and a date, and a person still has to find out what comes next.</p>
+
+<h2>Find the quiet ones in your own network</h2>
+<p>US trackers such as Stealth Startup Spy watch for people whose LinkedIn says "stealth". These links run the same search for India, by former employer, in your own LinkedIn account. Names show only for people in your network. Nothing is collected here.</p>
+<p><a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Swiggy&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Swiggy</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Zepto&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Zepto</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Flipkart&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Flipkart</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Meesho&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Meesho</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Zomato&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Zomato</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Blinkit&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Blinkit</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-CRED&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-CRED</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-PhonePe&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-PhonePe</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Razorpay&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Razorpay</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Myntra&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Myntra</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Urban%20Company&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Urban Company</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Ola&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Ola</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Dream11&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Dream11</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Paytm&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Paytm</a> <a class="pill match" href="https://www.linkedin.com/search/results/people/?keywords=stealth%20founder%20ex-Groww&amp;geoUrn=%5B%22102713980%22%5D&amp;origin=FACETED_SEARCH" style="text-decoration:none">ex-Groww</a> </p>
+<p class="muted">I don't publish anyone from these searches: a changed job title isn't an announcement.</p>
+
+<footer>Built by Anirudh Ponoth. Scores use public information to compare companies with Lightspeed India's past consumer deals and published thesis; they are not predictions or investment advice. Not affiliated with Lightspeed.</footer>
+</main>
+</body>
+</html>

@@ -4,19 +4,23 @@
   "sources": {
     "App Store": {
       "state": "ok",
-      "text": "1996 apps"
+      "text": "1995 apps"
     },
     "Google Play": {
       "state": "ok",
-      "text": "1061 apps"
+      "text": "1058 apps"
     },
     "Funding news": {
       "state": "ok",
-      "text": "241 rounds from 332 headlines"
+      "text": "238 rounds from 329 headlines"
     },
     "Exit watch": {
       "state": "ok",
       "text": "4 departures from 92 headlines"
+    },
+    "Exchange filings": {
+      "state": "failed",
+      "text": "failed (RuntimeError)"
     },
     "Launches": {
       "state": "ok",
@@ -24,11 +28,11 @@
     },
     "Triage": {
       "state": "ok",
-      "text": "23 new or changed"
+      "text": "82 new or changed"
     },
     "Play details": {
       "state": "ok",
-      "text": "177 apps"
+      "text": "189 apps"
     },
     "YouTube": {
       "state": "skipped",
@@ -40,7 +44,7 @@
     },
     "Reviews": {
       "state": "ok",
-      "text": "35 apps"
+      "text": "36 apps"
     },
     "Claude reviews": {
       "state": "ok",
@@ -48,7 +52,7 @@
     },
     "Scoring": {
       "state": "ok",
-      "text": "5 scored (rules)"
+      "text": "2 scored (rules)"
     }
   },
   "top": [
@@ -137,6 +141,18 @@
       "nearest_reason": "same space: learning; same users: bharat"
     },
     {
+      "name": "Kavana - AI Chat Stories",
+      "one_line": "Kavana is an AI interactive story app where you do not read the story, you are in it",
+      "priority": 45.4,
+      "total": 60,
+      "upside": 80,
+      "thesis_total": 24,
+      "verdict": "Match",
+      "momentum": "47",
+      "nearest": "Pocket FM",
+      "nearest_reason": "serial fiction, but you play it instead of listening"
+    },
+    {
       "name": "Eaze App: Talk & Feel better",
       "one_line": "Eaze: Your Safe Space for Support Eaze is a dedicated emotional wellness platform designed for anyone seeking a compassionate ear\u2026",
       "priority": 45.2,
@@ -147,18 +163,6 @@
       "momentum": "28",
       "nearest": "ShareChat",
       "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
-    },
-    {
-      "name": "Kavana - AI Chat Stories",
-      "one_line": "Kavana is an AI interactive story app where you do not read the story, you are in it",
-      "priority": 45.1,
-      "total": 60,
-      "upside": 80,
-      "thesis_total": 23,
-      "verdict": "Match",
-      "momentum": "47",
-      "nearest": "Pocket FM",
-      "nearest_reason": "serial fiction, but you play it instead of listening"
     },
     {
       "name": "Hola: Talk It Out with AI",
@@ -176,12 +180,12 @@
   "rivals": [
     {
       "name": "Disha: AI Health Coach",
-      "priority": 63.5,
+      "priority": 63.4,
       "competes_with": "SuperLiving"
     },
     {
       "name": "PeerUp: English Speaking App",
-      "priority": 52.6,
+      "priority": 52.3,
       "competes_with": "Stimuler"
     },
     {
@@ -191,7 +195,7 @@
     },
     {
       "name": "SaveSage\u00ae: Credit Card Points",
-      "priority": 45.5,
+      "priority": 45.1,
       "competes_with": "Oolka"
     },
     {
