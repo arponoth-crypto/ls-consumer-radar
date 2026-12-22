@@ -1,0 +1,119 @@
+{
+  "rows": [
+    {
+      "company": "Seekho",
+      "signal": "app release",
+      "signal_day": "2020-07-16",
+      "announced": "2024-12-17",
+      "in_by": null,
+      "in_source": null,
+      "before_announcement": 53.1,
+      "before_in": 53.1,
+      "margin": 45.1
+    },
+    {
+      "company": "Trackk",
+      "signal": "app release",
+      "signal_day": "2022-08-18",
+      "announced": "2026-05-20",
+      "in_by": "2026-02-19",
+      "in_source": "Inc42 cap table as of 19 Feb 2026",
+      "before_announcement": 45.0,
+      "before_in": 42.1,
+      "margin": 34.1
+    },
+    {
+      "company": "SuperLiving",
+      "signal": "app release",
+      "signal_day": "2025-02-08",
+      "announced": "2026-06-25",
+      "in_by": null,
+      "in_source": null,
+      "before_announcement": 16.5,
+      "before_in": 16.5,
+      "margin": 8.5
+    },
+    {
+      "company": "Oolka",
+      "signal": "founder's exit in the news",
+      "signal_day": "2023-10-17",
+      "announced": "2025-09-24",
+      "in_by": "2024-07-31",
+      "in_source": "Uplers listing: seed July 2024 (unconfirmed)",
+      "before_announcement": 23.3,
+      "before_in": 9.5,
+      "margin": 1.5
+    },
+    {
+      "company": "Snabbit",
+      "signal": "app release",
+      "signal_day": "2024-09-05",
+      "announced": "2025-05-28",
+      "in_by": null,
+      "in_source": null,
+      "before_announcement": 8.7,
+      "before_in": 8.7,
+      "margin": 0.7
+    },
+    {
+      "company": "Slikk",
+      "signal": "app release",
+      "signal_day": "2024-08-25",
+      "announced": "2025-03-18",
+      "in_by": null,
+      "in_source": null,
+      "before_announcement": 6.7,
+      "before_in": 6.7,
+      "margin": -1.3
+    },
+    {
+      "company": "Emversity",
+      "signal": "founder's exit in the news",
+      "signal_day": "2023-08-26",
+      "announced": "2024-04-19",
+      "in_by": "2023-10-27",
+      "in_source": "Nominee director appointment (Tofler)",
+      "before_announcement": 7.8,
+      "before_in": 2.0,
+      "margin": -6.0
+    },
+    {
+      "company": "Bachatt",
+      "signal": "app release",
+      "signal_day": "2025-03-13",
+      "announced": "2025-04-24",
+      "in_by": null,
+      "in_source": null,
+      "before_announcement": 1.4,
+      "before_in": 1.4,
+      "margin": -6.6
+    },
+    {
+      "company": "Zomint",
+      "signal": "app release",
+      "signal_day": "2026-09-22",
+      "announced": "2026-10-07",
+      "in_by": null,
+      "in_source": null,
+      "before_announcement": 0.5,
+      "before_in": 0.5,
+      "margin": -7.5
+    },
+    {
+      "company": "Sumosave",
+      "signal": null,
+      "signal_day": null,
+      "announced": null,
+      "in_by": null,
+      "in_source": "LSIP site says 2024 only",
+      "before_announcement": null,
+      "before_in": null,
+      "margin": null
+    }
+  ],
+  "dated": 9,
+  "easy": 7,
+  "strict": 5,
+  "contact_months": 8,
+  "contact_source": "https://www.youtube.com/watch?v=B1LDJF7UuUg"
+}
