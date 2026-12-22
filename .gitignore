@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+demo_out/
+private/*
+!private/README.md
+!private/founders.example.csv
+*.db-journal
