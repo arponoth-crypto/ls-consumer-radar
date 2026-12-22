@@ -137,6 +137,8 @@ def main(argv: list[str] | None = None) -> int:
         put = "INSERT OR IGNORE INTO filings(id, company, person, role, kind, day, reason, url, found) VALUES (?,?,?,?,?,?,?,?,?)"
         cols = ("id", "company", "person", "role", "kind", "day", "reason", "url")
         conn.executemany(put, [(*(f[c] for c in cols), day) for f in people._read("filings_seed.csv")])  # read by hand on 22 Dec 2026
+        if not settings.source("filings").get("fetch"):
+            return f"{conn.execute('SELECT COUNT(*) FROM filings').fetchone()[0]} exits, read by hand"
         known = {r["id"].split(":")[0] for r in conn.execute("SELECT id FROM filings")}
         found = filings.collect(http, settings.source("filings"), day, known)
         conn.executemany(put, [(*(f[c] for c in cols), day) for f in found])
