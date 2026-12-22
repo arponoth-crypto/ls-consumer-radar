@@ -1,1 +1,374 @@
-[]
+[
+ {
+  "company": "Tap Health: Blood Sugar Coach",
+  "day": "2026-12-22",
+  "confidence": "medium",
+  "nearest_deal": "SuperLiving",
+  "nearest_reason": "AI coach for a health habit, but clinical: diabetes, not wellness",
+  "criteria": [
+   {
+    "key": "founder",
+    "points": 20,
+    "evidence": "Rahul Maroli: ex-VP and business head at Ola, ex-business head at ZEE5, co-founded Elevate Now",
+    "source_url": "https://inc42.com/person/rahul-maroli/"
+   },
+   {
+    "key": "round_timing",
+    "points": 10,
+    "evidence": "About $267K from angels in two rounds, the last in June 2025; no fund round found",
+    "source_url": "https://tracxn.com/d/legal-entities/india/tapfinity-technologies-private-limited/__hbnd3kAcCMmjf34gKgubqqBUxjQj-kcW_uuCH7JvivM"
+   },
+   {
+    "key": "who",
+    "points": 15,
+    "evidence": "Coach works on WhatsApp in Hindi, Hinglish and English",
+    "source_url": "https://tap.health/"
+   },
+   {
+    "key": "traction",
+    "points": 12,
+    "evidence": "189,000 installs; the company reports 42% of its coach's messages get a reply",
+    "source_url": "https://tap.health/"
+   },
+   {
+    "key": "new_category",
+    "points": 5,
+    "evidence": "Diabetes programmes exist; an AI-only one at Rs 8,000 a year is newer",
+    "source_url": "https://tap.health/"
+   },
+   {
+    "key": "model",
+    "points": 10,
+    "evidence": "App and WhatsApp subscription",
+    "source_url": "https://tap.health/"
+   },
+   {
+    "key": "ai",
+    "points": 5,
+    "evidence": "The coach is the product",
+    "source_url": "https://tap.health/"
+   }
+  ],
+  "summary": "The best find so far. 16 of its last 100 reviews describe regular use, the highest on the shortlist, and it has raised very little for a founder with this background. Worries: only 44 paying users in its published results and no control group, reviews arrive slowly (about one every three days), and Lightspeed would want to check the overlap with SuperLiving.",
+  "checked": [
+   "Company site",
+   "Google Play listing and 100 reviews",
+   "Tracxn",
+   "Inc42"
+  ],
+  "thesis": {
+   "does_the_job": [
+    15,
+    "Tracks sugar, meals and sleep and sends the next step, unprompted"
+   ],
+   "bharat_native": [
+    12,
+    "Coach works in Hindi and Hinglish, by voice note, on WhatsApp"
+   ],
+   "cash_flow": [
+    0,
+    "Rs 8,000 a year, paid once; no small pack"
+   ]
+  }
+ },
+ {
+  "company": "Kavana - AI Chat Stories",
+  "day": "2026-12-22",
+  "confidence": "medium",
+  "nearest_deal": "Pocket FM",
+  "nearest_reason": "serial fiction, but you play it instead of listening",
+  "criteria": [
+   {
+    "key": "founder",
+    "points": 5,
+    "evidence": "Shubham Ratrey, Sagar Ghai and Kunal Joshi; earlier roles not public in what I checked",
+    "source_url": "https://tracxn.com/d/companies/kavana/__bprWmfeiAKCldMuUMgEc5go0bd1pUqyoouhgqEMYrIk"
+   },
+   {
+    "key": "round_timing",
+    "points": 5,
+    "evidence": "$4.58M across two rounds from 12 investors, so likely past the first cheque",
+    "source_url": "https://tracxn.com/d/companies/kavana/__bprWmfeiAKCldMuUMgEc5go0bd1pUqyoouhgqEMYrIk"
+   },
+   {
+    "key": "who",
+    "points": 10,
+    "evidence": "Gen Z readers of romance and fantasy",
+    "source_url": "https://play.google.com/store/apps/details?id=com.kavana.android"
+   },
+   {
+    "key": "traction",
+    "points": 20,
+    "evidence": "2.8M installs in 17 months, about 60 reviews a day",
+    "source_url": "https://play.google.com/store/apps/details?id=com.kavana.android"
+   },
+   {
+    "key": "new_category",
+    "points": 5,
+    "evidence": "Character chat exists; playable stories made in India is a fresh angle",
+    "source_url": "https://play.google.com/store/apps/details?id=com.kavana.android"
+   },
+   {
+    "key": "model",
+    "points": 10,
+    "evidence": "App with in-app purchases",
+    "source_url": "https://play.google.com/store/apps/details?id=com.kavana.android"
+   },
+   {
+    "key": "ai",
+    "points": 5,
+    "evidence": "AI characters are the product",
+    "source_url": "https://play.google.com/store/apps/details?id=com.kavana.android"
+   }
+  ],
+  "summary": "The fastest-growing AI entertainment app the radar found. Almost no reviewers describe a habit (1 of 100), and it is rated 18+, so retention and content safety are the first questions.",
+  "checked": [
+   "Google Play listing and 100 reviews",
+   "App Store listing",
+   "Tracxn"
+  ]
+ },
+ {
+  "company": "Disha: AI Health Coach",
+  "day": "2026-12-22",
+  "confidence": "high",
+  "nearest_deal": "SuperLiving",
+  "nearest_reason": "both sell an AI health coach in Hindi",
+  "criteria": [
+   {
+    "key": "founder",
+    "points": 5,
+    "evidence": "Aman Singla and Divyansh Jain, first-time founders; Curelink since 2021",
+    "source_url": "https://disha.health/en/about"
+   },
+   {
+    "key": "round_timing",
+    "points": 12,
+    "evidence": "Seed led by Elevation and Venture Highway; Rs 43.88 crore Series A led by General Catalyst in Sept 2026",
+    "source_url": "https://ceodekho.com/posts/disha-curelink-43-88-crore-series-a-general-catalyst"
+   },
+   {
+    "key": "who",
+    "points": 15,
+    "evidence": "Coaching in Hindi, English and Hinglish for 15 conditions",
+    "source_url": "https://startupstorymedia.com/disha-formerly-curelink-raises-series-a-led-by-general-catalyst/"
+   },
+   {
+    "key": "traction",
+    "points": 20,
+    "evidence": "7.3M installs since July 2025; top 3 in India's Health chart",
+    "source_url": "https://play.google.com/store/apps/details?id=care.disha"
+   },
+   {
+    "key": "new_category",
+    "points": 5,
+    "evidence": "One of several AI health coaches",
+    "source_url": null
+   },
+   {
+    "key": "model",
+    "points": 10,
+    "evidence": "App subscription",
+    "source_url": null
+   },
+   {
+    "key": "ai",
+    "points": 5,
+    "evidence": "The coach is the product",
+    "source_url": null
+   }
+  ],
+  "summary": "The pattern is right and the timing is gone: General Catalyst led the Series A three months ago, and it competes head-on with SuperLiving. Useful as proof the radar ranks the right kind of company.",
+  "checked": [
+   "App Store chart",
+   "Google Play",
+   "Press coverage of the round"
+  ],
+  "thesis": {
+   "bharat_native": [
+    13,
+    "Coaching in Hindi, English and Hinglish"
+   ]
+  }
+ },
+ {
+  "company": "PeerUp: English Speaking App",
+  "day": "2026-12-22",
+  "confidence": "medium",
+  "nearest_deal": "Stimuler",
+  "nearest_reason": "both sell spoken-English practice",
+  "criteria": [
+   {
+    "key": "founder",
+    "points": 5,
+    "evidence": "Vaibhav Koul and Akshit Aggarwal; earlier roles not public in what I checked",
+    "source_url": "https://tracxn.com/d/companies/peerup/__HJKxTlCuxypiApeUICsH6Nk_qAVT1AyP2lnEp4FXWek"
+   },
+   {
+    "key": "round_timing",
+    "points": 5,
+    "evidence": "Backed by Misfits Capital in 2024 and Deshpande Startups; amounts not disclosed",
+    "source_url": "https://www.misfits.capital/portfolio/peerup"
+   },
+   {
+    "key": "who",
+    "points": 15,
+    "evidence": "First-time English speakers outside the big cities",
+    "source_url": null
+   },
+   {
+    "key": "traction",
+    "points": 12,
+    "evidence": "4.7M installs since late 2023, about 19 reviews a day",
+    "source_url": null
+   },
+   {
+    "key": "new_category",
+    "points": 5,
+    "evidence": "Talking to real partners, with AI feedback on top",
+    "source_url": "https://www.misfits.capital/portfolio/peerup"
+   },
+   {
+    "key": "model",
+    "points": 10,
+    "evidence": "App",
+    "source_url": null
+   },
+   {
+    "key": "ai",
+    "points": 2,
+    "evidence": "AI gives feedback; people are the product",
+    "source_url": "https://www.misfits.capital/portfolio/peerup"
+   }
+  ],
+  "summary": "Strong growth on little disclosed money. It competes with Stimuler, which Lightspeed led in April 2025.",
+  "checked": [
+   "Google Play",
+   "Investor's page",
+   "Tracxn"
+  ]
+ },
+ {
+  "company": "novio: UPI Credit Card for All",
+  "day": "2026-12-22",
+  "confidence": "medium",
+  "nearest_deal": "Uni",
+  "nearest_reason": "cards for people banks turn away",
+  "criteria": [
+   {
+    "key": "founder",
+    "points": 25,
+    "evidence": "Founders built Transerv, acquired by Indiabulls",
+    "source_url": "https://m.dailyhunt.in/news/india/english/inc42-epaper-inc/credilio+bags+100+cr+for+fdbacked+credit+card+business+novio-newsid-n710272128"
+   },
+   {
+    "key": "round_timing",
+    "points": 5,
+    "evidence": "Rs 100 crore Series A in April 2026, led by Cornerstone; past the first cheque",
+    "source_url": "https://www.novio.in/newsroom/series-a-2026/"
+   },
+   {
+    "key": "who",
+    "points": 15,
+    "evidence": "Tier 2 to 5 customers with no credit history",
+    "source_url": "https://www.novio.in/newsroom/series-a-2026/"
+   },
+   {
+    "key": "traction",
+    "points": 12,
+    "evidence": "Over 200,000 card customers, per the company",
+    "source_url": "https://www.novio.in/newsroom/"
+   },
+   {
+    "key": "new_category",
+    "points": 5,
+    "evidence": "Deposit-backed cards exist; UPI-first is newer",
+    "source_url": null
+   },
+   {
+    "key": "model",
+    "points": 10,
+    "evidence": "Fintech distribution",
+    "source_url": null
+   },
+   {
+    "key": "ai",
+    "points": 0,
+    "evidence": "No AI in the product yet",
+    "source_url": null
+   }
+  ],
+  "summary": "Good founders and the right customer, but priced at Rs 300 crore before its Series A and not an AI company, which matters for the new fund.",
+  "checked": [
+   "Company newsroom",
+   "Press coverage of the round"
+  ]
+ },
+ {
+  "company": "August, Your 24/7 Health AI",
+  "day": "2026-12-22",
+  "confidence": "high",
+  "nearest_deal": "SuperLiving",
+  "nearest_reason": "AI health companion, now aimed at the US",
+  "criteria": [
+   {
+    "key": "founder",
+    "points": 5,
+    "evidence": "Anuruddh Mishra; earlier roles not public in what I checked",
+    "source_url": "https://indianstartupnews.com/funding/iit-bhu-alumnus-anuruddh-mishras-august-ai-raises-12-million-to-take-on-us-healthcare-paperwork-12828862"
+   },
+   {
+    "key": "round_timing",
+    "points": 12,
+    "evidence": "$3M seed from Accel and Claypond in Oct 2025; $12M from Accel and Peak XV announced Nov 2026",
+    "source_url": "https://inc42.com/buzz/august-ai-raises-12-mn-to-expand-ai-healthcare-assistant-in-the-us/"
+   },
+   {
+    "key": "who",
+    "points": 10,
+    "evidence": "Users in 160 countries, focus on the US",
+    "source_url": "https://www.businesswire.com/news/home/20261116422330/en/August-AI-Can-Now-Make-the-Calls-Fight-the-Medical-Bills-and-Take-On-the-Unpaid-Work-of-Being-a-Patient"
+   },
+   {
+    "key": "traction",
+    "points": 20,
+    "evidence": "Over 9 million users, per the company",
+    "source_url": "https://www.businesswire.com/news/home/20261116422330/en/August-AI-Can-Now-Make-the-Calls-Fight-the-Medical-Bills-and-Take-On-the-Unpaid-Work-of-Being-a-Patient"
+   },
+   {
+    "key": "new_category",
+    "points": 10,
+    "evidence": "Agent that phones clinics and insurers for the patient",
+    "source_url": "https://inc42.com/buzz/august-ai-raises-12-mn-to-expand-ai-healthcare-assistant-in-the-us/"
+   },
+   {
+    "key": "model",
+    "points": 10,
+    "evidence": "App subscription",
+    "source_url": null
+   },
+   {
+    "key": "ai",
+    "points": 5,
+    "evidence": "The agent is the product",
+    "source_url": null
+   }
+  ],
+  "summary": "Fits what Lightspeed describes almost word for word, but Accel and Peak XV already have it and the business is moving to the US.",
+  "checked": [
+   "Press release",
+   "Press coverage",
+   "Google Play"
+  ],
+  "thesis": {
+   "does_the_job": [
+    15,
+    "Phones clinics and insurers for the patient"
+   ],
+   "bharat_native": [
+    0,
+    "Now aimed at the US"
+   ]
+  }
+ }
+]
