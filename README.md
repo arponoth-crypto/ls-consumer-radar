@@ -6,14 +6,18 @@ Built by Anirudh Ponoth as part of an application to Lightspeed India's consumer
 
 ## What it does
 
-1. **Finds** companies from India App Store charts, about 45 Google Play searches, Inc42 and Entrackr funding news, and press reports of senior people leaving large consumer companies.
-2. **Cleans** the list: merges sightings of the same company and drops brands, incumbents, games and foreign apps.
+1. **Finds** companies from 12 India App Store category charts, about 45 searches on both Google Play and the App Store, funding news (Inc42, Entrackr and Google News searches for small rounds), and press reports of senior people leaving large consumer companies. Public launches without an app are added by hand in `data/launches.csv`.
+2. **Checks** each one before scoring (`lsradar/gates.py`): proof it's Indian, under 4 years old, a company and not a hobby app, bank or book, and still being used after 6 months. The board shows how many each check removed.
 3. **Scores** each company three ways, kept separate:
    - *Looks like past deals*: a 7-part rubric built from 24 Lightspeed India consumer deals since 2016.
    - *Fits what they want now*: seven checks taken from what Lightspeed India's partners wrote and said in 2026, each with its source (`thesis.yaml`).
    - *Momentum*: chart climbs, rating growth, install speed, review pace, shipping speed, recent rounds.
 4. **Publishes** the board, a page per company with the evidence for every point, category heat, and an exit watch.
 5. **Keeps score of itself**: the first day a company reaches the top 10 is logged in `data/ledger.csv`, and any later funding round is added to it.
+
+## What the first live run taught me
+
+The demo looked fine. The first real run (22 Dec 2026) put a British driving-theory app, Procreate and "BharatPe gets RBI approval" near the top. The causes: paid-app charts, no proof-of-India check, every app counting as a "new entrant" on day one, and headlines read as funding rounds without an amount. All four are fixed and each has a test in `tests/test_gates.py`. That run's data was thrown away and the ledger starts after it; the old files are still in the git history.
 
 ## Would it have been early enough?
 
@@ -54,7 +58,7 @@ Settings are in `config.yaml`. YouTube, Tavily and Anthropic keys are optional; 
 | --- | --- |
 | `rubric.yaml` | Past-deal rubric |
 | `thesis.yaml` | What Lightspeed India says it wants now, with sources |
-| `lsradar/` | Collectors, matching, scoring, page builder |
+| `lsradar/` | Collectors, checks, matching, scoring, page builder |
 | `data/` | Past deals, control group, lead-time dates, ledger, daily database |
 | `docs/` | The published board |
 | `tests/` | Tests, run before every daily job |

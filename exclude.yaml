@@ -43,6 +43,181 @@ names:
   - zepto
   - zerodha
   - zomato
+  # Already scaled, listed or foreign giants (added after the first live run)
+  - 1mg
+  - 5paisa
+  - acko
+  - adda247
+  - adidas
+  - airtel thanks
+  - angel one
+  - apna
+  - apollo 247
+  - astrotalk
+  - ather
+  - babbel
+  - bajaj finserv
+  - bharat gas
+  - bharat matrimony
+  - bharatpe
+  - book my show
+  - bookmyshow
+  - bounce
+  - bsnl
+  - bumble
+  - burger king
+  - byjus
+  - calm
+  - cars24
+  - citymall
+  - cleartrip
+  - country delight
+  - coursera
+  - crocs
+  - cult fit
+  - curefit
+  - dailyhunt
+  - dealshare
+  - decathlon
+  - delhivery
+  - dhan
+  - dominos
+  - doubtnut
+  - droom
+  - dunzo
+  - duolingo
+  - ease my trip
+  - easemytrip
+  - elsa
+  - et money
+  - exotel
+  - fi money
+  - firstcry
+  - fisdom
+  - flo
+  - freo
+  - furlenco
+  - gaana
+  - glance
+  - goibibo
+  - gullak
+  - headspace
+  - healthify
+  - healthifyme
+  - hike
+  - hinge
+  - hoichoi
+  - hotstar
+  - housing
+  - ikea
+  - indmoney
+  - internshala
+  - ixigo
+  - jar
+  - jeevansathi
+  - jiosaavn
+  - josh
+  - jupiter
+  - kfc
+  - khatabook
+  - kissht
+  - koo
+  - kreditbee
+  - kuku fm
+  - leap scholar
+  - leetcode
+  - licious
+  - lifestyle
+  - livspace
+  - m swasth
+  - magicbricks
+  - mamaearth
+  - max fashion
+  - mcdonalds
+  - medibuddy
+  - memrise
+  - milkbasket
+  - mobikwik
+  - moj
+  - money view
+  - moneyview
+  - mpl
+  - naukri
+  - navi
+  - netmeds
+  - nike
+  - nobroker
+  - noicefresh
+  - noise
+  - noisefit
+  - okcredit
+  - ola electric
+  - oyo
+  - pantaloons
+  - paytm money
+  - pepperfry
+  - pharmeasy
+  - physics wallah
+  - pizza hut
+  - plum
+  - pocket fm
+  - policybazaar
+  - porter
+  - practo
+  - pratilipi
+  - probo
+  - purplle
+  - pw
+  - quikr
+  - rebel foods
+  - redbus
+  - rummy
+  - rupeek
+  - shaadi
+  - sharechat
+  - shiprocket
+  - shoppers stop
+  - shopsy
+  - simpl
+  - simplilearn
+  - slice
+  - smallcase
+  - snapdeal
+  - sony liv
+  - spinny
+  - sri mandir
+  - starbucks
+  - strava
+  - sugar fit
+  - supr daily
+  - tata 1mg
+  - tata cliq
+  - tata neu
+  - testbook
+  - tinder
+  - tira
+  - toing
+  - toppr
+  - traya
+  - truefan
+  - turtlemint
+  - udemy
+  - umang
+  - unacademy
+  - upgrad
+  - vedantu
+  - vi
+  - wakefit
+  - westside
+  - winzo
+  - wynk
+  - yatra
+  - yulu
+  - zara
+  - zee5
+  - zivame
+  - zolve
+  - zoomcar
 developers:
   - google
   - meta platforms
@@ -58,3 +233,82 @@ developers:
   - jiostar
   - bytedance
   - tencent
+  - adani
+  - aditya birla
+  - airtel
+  - angel one
+  - ani technologies
+  - axis
+  - bajaj
+  - balaji
+  - bharti
+  - billionbrains
+  - bundl technologies
+  - byte dance
+  - canara
+  - dabur
+  - disney
+  - dreamplug
+  - eternal
+  - flipkart
+  - godrej
+  - hdfc
+  - hero
+  - hindustan unilever
+  - hyundai
+  - ibibo
+  - icici
+  - idfc
+  - iifl
+  - indiamart
+  - info edge
+  - infoedge
+  - itc
+  - jio
+  - justdial
+  - kotak
+  - l&t
+  - le travenues
+  - lic
+  - mahindra
+  - makemytrip
+  - manappuram
+  - marico
+  - maruti
+  - matrimony
+  - meesho
+  - mohalla tech
+  - muthoot
+  - myntra
+  - national health authority
+  - nestle
+  - netflix
+  - nextbillion
+  - nykaa
+  - one97
+  - pepsico
+  - pfizer
+  - phonepe
+  - roppen
+  - samsung
+  - sbi
+  - sharechat
+  - shriram
+  - sony
+  - star india
+  - swiggy
+  - tata
+  - times internet
+  - titan
+  - tvs
+  - unilever
+  - upstox
+  - viacom
+  - vodafone
+  - walmart
+  - xiaomi
+  - yes bank
+  - zee entertainment
+  - zepto
+  - zerodha
+  - zomato

@@ -26,13 +26,15 @@ budget:                    # the run stops calling Claude once any limit is reac
   max_input_tokens: 4000000
   max_output_tokens: 400000
 
-established_installs: 10000000      # skip apps this big without asking Claude
-established_ios_ratings: 200000
+established_installs: 5000000       # skip apps this big: Lightspeed usually arrives earlier
+established_ios_ratings: 50000
+max_age_months: 48                  # skip apps older than this, unless an early round was just reported
 
-shortlist_size: 25         # companies enriched and scored each day
+shortlist_size: 60         # companies whose reviews are read and scored in full each day
 funding_slots: 5           # shortlist places kept for companies with a round in the last 60 days
 board_size: 10             # companies shown on the board's front page
-play_details_cap: 400      # Play app pages fetched per run (about 1 second each)
+max_per_space: 2           # at most this many from one space (astrology, credit...) in the top 10
+play_details_cap: 1400     # Play app pages read per run (about 3 a second)
 rescore_after_days: 7      # re-score a company only if its facts changed or it is this old
 enrich_cache_days: 14      # re-run web searches for a company at most this often
 
@@ -43,8 +45,12 @@ tavily:
 sources:
   apple:
     enabled: true
-    charts: [top-free, top-paid]
+    # Free-app charts by category. The overall chart is all giants and the paid chart is mostly old foreign tools.
+    genres: {Health & Fitness: 6013, Finance: 6015, Education: 6017, Shopping: 6024, Lifestyle: 6012, Food & Drink: 6023,
+             Social Networking: 6005, Entertainment: 6016, Medical: 6020, Travel: 6003, Sports: 6004, News: 6009}
     limit: 100
+    search: true          # also run the search terms below on the App Store
+    search_limit: 30
   play:
     enabled: true
     hits_per_term: 30
@@ -107,7 +113,20 @@ sources:
     feeds:
       - https://inc42.com/feed/
       - https://entrackr.com/rss
-    keywords: [raises, raised, funding, seed, pre-seed, series a, bags, secures, nets, round]
+    keywords: [raises, raised, funding, seed, pre-seed, series a, bags, secures, nets, round, lands, picks up]
+    # Google News searches for small rounds. Only publishers that cover India are kept.
+    news_window_days: 60
+    news_searches:
+      - startup raises seed funding India
+      - startup raises pre-seed India
+      - startup raises "pre-Series A" India
+      - healthtech OR wellness startup raises seed India
+      - edtech OR learning startup raises seed India
+      - fintech OR wealthtech consumer startup raises seed India
+      - quick commerce OR fashion delivery startup raises India
+      - AI consumer app startup raises India seed
+      - home services OR beauty startup raises seed India
+      - content OR micro drama OR audio startup raises India
     # Small first-cheque funds. Their deals are the pool larger funds pick from next:
     # Better Capital was in Slikk and All In Capital in SuperLiving before Lightspeed.
     feeder_funds: [Better Capital, All In Capital, Kae Capital, India Quotient, Titan Capital, DeVC, Antler, 100X.VC,
@@ -123,18 +142,21 @@ sources:
                 Urban Company, Ola, Rapido, OYO, MakeMyTrip, Nykaa, Lenskart, Mamaearth, BigBasket, Dunzo, Cult.fit,
                 HealthifyMe, Pharmeasy, Policybazaar, Snabbit, Amazon Pay, Google Pay, Hotstar]
 
+  launches:
+    enabled: true          # hand-added public launches in data/launches.csv
+
 momentum_weights:        # missing signals count as zero
-  chart_rank_gain: 0.20  # India App Store rank gained over 7 days (new entrants count from 101)
+  chart_rank_gain: 0.15  # App Store category rank gained over 7 days; needs a week of history
+  chart_place: 0.10      # best App Store category rank today
   rating_growth: 0.20    # Play and App Store rating count, week on week
-  install_speed: 0.15    # Play installs per day since release (works from day one)
+  install_speed: 0.15    # Play installs per day since release, 10 a day to 10,000 a day (works from day one)
   install_jump: 0.05     # Play install band moved up in the last 7 days
   review_pace: 0.15      # how fast the newest 100 reviews arrived (works from day one)
   shipping_speed: 0.10   # app releases in the last 30 days; "ships fast" recurs in Lightspeed's posts
-  youtube_views: 0.05    # needs a key; Claude checks YouTube in the browser instead
   recent_funding: 0.10   # round reported in the last 60 days
 
 # Order of the board. My judgment, not a fitted model: the pattern score is the only
 # part with a back-test, and the thesis score reflects what they say they want now.
-priority_weights: {pattern: 0.45, thesis: 0.35, momentum: 0.20}
+priority_weights: {pattern: 0.40, thesis: 0.30, momentum: 0.30}
 
 eligible_stages: [unfunded, pre_seed, seed, series_a, unknown]
