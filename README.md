@@ -12,6 +12,7 @@ My own test showed app data mostly arrives after an investor has met the founder
 - **What gives a founder away** (`data/exits_study.csv`): 142 senior exits traced. Of 114 who left before 2026, 20 went on to start a company. Among the 13 who said they would, 9 did. Among the 33 who gave another reason, 1 did.
 - **Resignation letters** (`lsradar/collectors/filings.py`): Indian listed companies must file senior resignations, and since July 2023 the letters, with the stock exchange. The daily job reads them for 41 consumer internet companies and sorts them by the reason given. I read 74 by hand first: 4 mention a new venture, 9 point to pursuits of their own, and most say "personal reasons".
 - **The test that matters**: Mohit Gupta's exit from Zomato was filed on 18 November 2022. TechCrunch reported him pitching investors, Lightspeed India among them, on 17 July 2023. The filing came 34 weeks earlier.
+- **Letter plus registry**: Delhivery's COO wrote of "other entrepreneurial interests" in a letter filed on 8 August 2026. The company registry already listed him as a director of snack maker Ace Foods, which raised $5 million on 5 December with him as CEO. I found this while checking my own list, where he'd been wrongly marked as unfunded, so it shows what was findable and not a prediction.
 
 ## What it does
 
