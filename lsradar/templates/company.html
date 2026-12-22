@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ c.name }} · Consumer radar{% endblock %}
+{% block body %}
+<h2 style="font-size:22px;margin-top:6px">{{ c.name }} {% if c.ai %}<span class="pill ai">AI</span>{% endif %}</h2>
+<p>{{ c.one_line }}</p>
+<p class="muted">
+  {% if c.play_url %}<a href="{{ c.play_url }}">Google Play</a> · {% endif %}
+  {% if c.ios_url %}<a href="{{ c.ios_url }}">App Store</a> · {% endif %}
+  {% if c.website %}<a href="{{ c.website }}">Website</a> · {% endif %}
+  First seen {{ c.first_seen }}{% if c.released %} · Released {{ c.released }}{% endif %}
+</p>
+
+<div class="grid">
+  <div class="card"><div class="muted">Pattern score</div><div class="big">{{ c.total }}<span class="muted" style="font-size:15px"> / 100</span></div><span class="pill {{ c.verdict_css }}">{{ c.verdict }}</span> <span class="muted">{% if c.upside and c.upside > c.total %}up to {{ c.upside }} if the missing facts turn out well{% else %}confidence: {{ c.confidence }}{% endif %}</span></div>
+  <div class="card"><div class="muted">Fits what they want now</div><div class="big">{{ c.thesis_total }}<span class="muted" style="font-size:15px"> / 100</span></div><span class="muted">based on {{ c.thesis.coverage }}% of the checks</span></div>
+  <div class="card"><div class="muted">Momentum</div><div class="big">{{ c.momentum }}</div><span class="muted">0-100, from the signals below</span></div>
+  <div class="card"><div class="muted">Looks like</div><div style="font-size:19px;font-weight:600">{{ c.nearest or "-" }}</div><span class="muted">{{ c.nearest_reason }}</span></div>
+</div>
+
+{% if c.by_claude %}
+<h2>Claude's review</h2>
+<div class="card"><p>{{ c.claude_summary }}</p>{% if c.claude_checked %}<p class="muted">Checked in the browser: {{ c.claude_checked|join(", ") }}</p>{% endif %}</div>
+{% endif %}
+
+<h2>Rubric</h2>
+<table>
+  <tr><th>Criterion</th><th class="num">Points</th><th>Evidence</th></tr>
+  {% for k in c.criteria %}
+  <tr><td>{{ k.name }}</td><td class="num">{{ k.points }} / {{ k.max }}</td><td>{{ k.evidence }}{% if k.source_url %} <a href="{{ k.source_url }}">source</a>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+<p class="muted">Scored {{ c.scored_day }} by {{ c.model }} · rubric {{ c.rubric_hash }}{% if c.prompt_hash %} · prompt {{ c.prompt_hash }}{% endif %}</p>
+
+<h2>Fit with what Lightspeed India says it wants now</h2>
+<table>
+  <tr><th>What they've said</th><th class="num">Points</th><th>Evidence</th></tr>
+  {% for k in c.thesis.rows %}<tr><td>{{ k.name }} <a href="{{ k.source }}">source</a></td><td class="num">{% if k.points is none %}not known{% else %}{{ k.points }} / {{ k.max }}{% endif %}</td><td>{{ k.evidence }}</td></tr>{% endfor %}
+</table>
+{% for w in c.thesis.warnings %}<p><b>Warning: {{ w.name|lower }}.</b> {{ w.why }} <a href="{{ w.source }}">source</a></p>{% endfor %}
+
+<h2>Momentum signals</h2>
+<table>
+  <tr><th>Signal</th><th class="num">Score (0-1)</th></tr>
+  {% for name, v in c.momentum_parts %}<tr><td>{{ name }}</td><td class="num">{{ "%.2f"|format(v) }}</td></tr>{% else %}<tr><td colspan="2" class="muted">No momentum signals yet.</td></tr>{% endfor %}
+</table>
+<table style="margin-top:10px">
+  <tr><th>Date</th><th>Source</th><th>Signal</th><th class="num">Value</th></tr>
+  {% for s in c.history %}<tr><td>{{ s.day }}</td><td>{{ s.source }}</td><td>{{ s.kind }}</td><td class="num">{% if s.url %}<a href="{{ s.url }}">{{ "{:,.0f}".format(s.value) if s.value is not none else "" }}</a>{% else %}{{ "{:,.0f}".format(s.value) if s.value is not none else "" }}{% endif %}</td></tr>{% endfor %}
+</table>
+
+{% if c.review_note %}
+<h2>What the reviews say</h2>
+<div class="card">
+  <p><b>Who pays:</b> {{ c.review_note.who_pays }}</p>
+  <p><b>Why people come back:</b> {{ c.review_note.why_return }}</p>
+  {% if c.review_note.red_flags %}<p><b>Red flags:</b></p><ul class="tight">{% for f in c.review_note.red_flags %}<li>{{ f.flag }} ({{ f.count }} of {{ c.review_note.sample_size }}){% if f.quote %}: “{{ f.quote }}”{% endif %}</li>{% endfor %}</ul>{% else %}<p><b>Red flags:</b> none found in this sample.</p>{% endif %}
+  {% if c.evidence %}<p><b>Measured:</b> {{ c.evidence.habit_pct }}% describe regular use, {{ c.evidence.outcome_pct }}% name a result, {{ c.evidence.paying_pct }}% mention paying, {{ c.evidence.long_pct }}% are happy and 20+ words long, {{ c.evidence.indic_pct }}% are in Indian languages{% if c.evidence.reviews_per_day %}. About {{ c.evidence.reviews_per_day }} reviews a day{% endif %}.</p>{% endif %}
+  <p class="muted">From the {{ c.review_note.sample_size }} newest Google Play reviews.</p>
+</div>
+{% endif %}
+
+{% if c.founders or c.rounds %}
+<h2>Founders and funding</h2>
+<ul class="tight">
+  {% for f in c.founders %}<li><b>{{ f.name }}</b>: {{ f.background }}{% if f.source_url %} <a href="{{ f.source_url }}">source</a>{% endif %}</li>{% endfor %}
+  {% for r in c.rounds %}<li>{{ r.round or "Round" }}{% if r.amount_usd %} of ${{ "{:,.0f}".format(r.amount_usd) }}{% endif %}{% if r.date %}, {{ r.date }}{% endif %}{% if r.lead %}, led by {{ r.lead }}{% endif %}{% if r.source_url %} <a href="{{ r.source_url }}">source</a>{% endif %}</li>{% endfor %}
+</ul>
+{% endif %}
+{% if c.community_note %}<p><b>Community posts:</b> {{ c.community_note }}</p>{% endif %}
+{% endblock %}

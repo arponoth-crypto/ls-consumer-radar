@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Method · Consumer radar{% endblock %}
+{% block body %}
+<h2 style="margin-top:6px">How it works</h2>
+<p>A free scheduled job runs every morning. It reads India App Store charts, Google Play listings and reviews, Indian funding news, and press reports of senior people leaving big consumer companies. It merges sightings of the same company, drops brands, incumbents and foreign apps, and gives the rest three separate scores.</p>
+<table>
+  <tr><th>Score</th><th>Question it answers</th><th class="num">Weight in the ranking</th></tr>
+  <tr><td><b>Looks like past deals</b></td><td>How closely does it resemble the 24 Indian consumer companies Lightspeed backed since 2016?</td><td class="num">{{ "%.0f"|format(100 * weights.pattern) }}%</td></tr>
+  <tr><td><b>Fits what they want now</b></td><td>Does it match what Lightspeed India's partners have written and said in 2026?</td><td class="num">{{ "%.0f"|format(100 * weights.thesis) }}%</td></tr>
+  <tr><td><b>Momentum</b></td><td>Is it growing, shipping and getting reviewed faster than others right now?</td><td class="num">{{ "%.0f"|format(100 * weights.momentum) }}%</td></tr>
+</table>
+<p class="muted">The weights are my judgment, not a fitted model. 24 deals are far too few to train one.</p>
+
+<h2>Would it have been early enough?</h2>
+<p>Announcement dates flatter every sourcing tool, because investors meet founders long before the news. SuperLiving's founder said on <a href="{{ lead.contact_source }}">Lightspeed's own show</a> that they had been talking for almost {{ lead.contact_months }} months before the Series A. So for each recent deal I checked whether the first findable trace came more than {{ lead.contact_months }} months before the round.</p>
+<div class="scroll"><table>
+  <tr><th>Deal</th><th>First findable trace</th><th class="num">Months before the news</th><th class="num">Margin on an {{ lead.contact_months }}-month head start</th></tr>
+  {% for r in lead.rows %}<tr><td>{{ r.company }}</td><td>{% if r.signal %}{{ r.signal }}, {{ r.signal_day }}{% else %}<span class="muted">nothing dated</span>{% endif %}</td><td class="num">{{ r.before_announcement if r.before_announcement is not none else "-" }}</td><td class="num">{% if r.margin is none %}-{% elif r.margin > 0 %}<b style="color:var(--good)">+{{ r.margin }}</b>{% else %}<b style="color:var(--bad)">{{ r.margin }}</b>{% endif %}</td></tr>{% endfor %}
+</table></div>
+<p><b>{{ lead.easy }} of {{ lead.dated }}</b> left a trace 6+ months before the announcement. Only <b>{{ lead.strict }} of {{ lead.dated }}</b> did so before Lightspeed's likely first conversation. The misses are mostly founder bets with little or nothing public before the round, which is why the radar now watches exits too.</p>
+<p class="muted">Findable is not the same as noticed: a new app sits among thousands. The {{ lead.contact_months }} months comes from one founder's memory of one deal. Where a filing or cap table shows Lightspeed was in before the announcement, that earlier date is used; Oolka's (July 2024) comes from a single job listing I couldn't confirm.</p>
+
+<h2>Score 1: looks like past deals (rubric {{ rubric_hash }})</h2>
+<div class="scroll"><table>
+  <tr><th>Criterion</th><th class="num">Max</th><th>Levels</th></tr>
+  {% for c in criteria %}<tr><td>{{ c.name }}</td><td class="num">{{ c.max }}</td><td><ul class="tight">{% for l in c.levels %}<li><b>{{ l.points }}</b>: {{ l.rule }}</li>{% endfor %}</ul></td></tr>{% endfor %}
+</table></div>
+{% if backtest %}
+<h2>Does the rubric separate Lightspeed's picks?</h2>
+<table>
+  <tr><th>Group</th><th class="num">Companies</th><th class="num">Average score</th><th class="num">Scored 50+</th></tr>
+  {% for g in backtest.groups %}<tr><td>{{ g.label }}</td><td class="num">{{ g.n }}</td><td class="num">{{ "%.1f"|format(g.avg) }}</td><td class="num">{{ g.flagged }} of {{ g.n }}</td></tr>{% endfor %}
+</table>
+<p class="muted">Scored {{ backtest.day }} by {{ backtest.scorer }}, with names and investors hidden.</p>
+{% else %}
+<p>Scored by hand, Lightspeed's ten 2024-26 consumer deals average <b>64.9</b>, against <b>44.0</b> for 14 similar startups from the same years that other investors backed. Nine of ten Lightspeed deals passed 50, and three of the 14 others. <b>This was not blind:</b> the rubric was built from Lightspeed's deals, so treat it as a sanity check and not proof.</p>
+{% endif %}
+
+<h2>Score 2: fits what they want now</h2>
+<div class="scroll"><table>
+  <tr><th>What to look for</th><th class="num">Max</th><th>Why</th></tr>
+  {% for p in thesis.principles %}<tr><td>{{ p.name }}</td><td class="num">{{ p.max }}</td><td>{{ p.why }} <a href="{{ p.source }}">source</a></td></tr>{% endfor %}
+</table></div>
+<p class="muted">Checks that can't be made, such as habit when an app has few reviews, are left out of the total and not counted as zero.</p>
+
+<h2>What I chose not to score</h2>
+<ul class="tight">
+  <li><b>College.</b> Research on 4,500 founder profiles found wrongly picked founders had higher education prestige than rightly picked ones. <a href="https://vela.partners/blog/how-vcs-use-ai-to-find-startups">source</a></li>
+  <li><b>Follower counts and media attention</b>, for the same reason: they find people who are easy to find.</li>
+  <li><b>Missing facts.</b> An unknown founder shows as a range ("up to 82"), not as a weak founder.</li>
+</ul>
+
+<h2>Keeping it honest</h2>
+<p>The first day a company reaches the top 10, it goes into <code>data/ledger.csv</code> and the git history fixes the date. If it raises later, the ledger records how many months later. After a year that will say more than any back-test.</p>
+
+<h2>Limits</h2>
+<ul class="tight">
+  <li>Reviews are a stand-in for retention, which only the company knows. 100 reviews is a small, self-selected sample.</li>
+  <li>Founders are the biggest part of the pattern score and the hardest thing to find automatically, so the shortlist needs a person.</li>
+  <li>Google Play has no official API. The collector reads public pages slowly and could break if they change.</li>
+  <li>People who haven't announced anything are never listed here. That part of the work stays private.</li>
+</ul>
+{% endblock %}

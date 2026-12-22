@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block body %}
+<p>Run of <b>{{ day }}</b>{% if finished %}, finished {{ finished }} IST{% endif %}. {{ n_tracked }} companies tracked, {{ n_eligible }} eligible, {{ n_scored }} scored today.</p>
+<div class="status">
+  {% for s in sources %}<span class="{{ s.css }}">{{ s.name }}: {{ s.text }}</span>{% endfor %}
+</div>
+
+<h2>Today's top {{ top|length }}</h2>
+<label class="filter"><input type="checkbox" id="aiOnly"> Consumer AI only</label>
+<div class="scroll"><table id="board">
+  <tr><th>#</th><th>Company</th><th class="num">Priority</th><th class="num">Looks like past deals</th><th class="num">Fits what they want now</th><th class="num">Momentum</th><th>Closest past deal</th></tr>
+  {% for c in top %}
+  <tr data-ai="{{ 'yes' if c.ai else 'no' }}">
+    <td>{{ loop.index }}</td>
+    <td><a href="c/{{ c.id }}.html"><b>{{ c.name }}</b></a> {% if c.ai %}<span class="pill ai">AI</span>{% endif %}{% if c.by_claude %} <span class="pill match">Reviewed by Claude</span>{% endif %}<br><span class="muted">{{ c.one_line }}</span></td>
+    <td class="num"><b>{{ "%.0f"|format(c.priority) }}</b></td>
+    <td class="num">{{ c.total }}{% if c.upside and c.upside > c.total %}<br><span class="muted">up to {{ c.upside }}</span>{% endif %}</td>
+    <td class="num">{{ c.thesis_total }}{% if c.thesis.thin %}<br><span class="muted">thin evidence</span>{% endif %}</td>
+    <td class="num">{{ c.momentum }}</td>
+    <td>{% if c.nearest %}<b>{{ c.nearest }}</b><br><span class="muted">{{ c.nearest_reason }}</span>{% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">No scored companies yet.</td></tr>
+  {% endfor %}
+</table></div>
+<p class="muted">All scores are out of 100. "Up to" is what the score could reach if the facts we couldn't find, usually the founders, turned out well. Scores come from simple rules unless marked "Reviewed by Claude". <a href="method.html">How it works</a>.</p>
+
+{% if queue %}
+<h2>Worth a manual look</h2>
+<p class="muted">These score low only because the founder or funding history isn't public. A few minutes on LinkedIn could move them up.</p>
+<div class="scroll"><table>
+  <tr><th>Company</th><th class="num">Now</th><th class="num">Up to</th><th class="num">Fits what they want now</th></tr>
+  {% for c in queue %}<tr><td><a href="c/{{ c.id }}.html"><b>{{ c.name }}</b></a><br><span class="muted">{{ c.one_line }}</span></td><td class="num">{{ c.total }}</td><td class="num">{{ c.upside }}</td><td class="num">{{ c.thesis_total }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+
+{% if exits %}
+<h2>Exit watch: senior people leaving to start up</h2>
+<p class="muted">Press headlines from the last 90 days. In the lead-time test, exit news was the earliest signal for two of Lightspeed's founder bets.</p>
+<div class="scroll"><table>
+  <tr><th>Date</th><th>Leaving</th><th>Next step</th><th>Headline</th></tr>
+  {% for e in exits %}<tr><td style="white-space:nowrap">{{ e.day or e.found }}</td><td>{{ e.company }}</td><td style="white-space:nowrap">{% if e.starting_up %}<span class="pill strong">starting up</span>{% else %}<span class="muted">not stated</span>{% endif %}</td><td><a href="{{ e.url }}">{{ e.title }}</a> <span class="muted">{{ e.publisher }}</span></td></tr>{% endfor %}
+</table></div>
+{% endif %}
+
+{% if pool %}
+<h2>Small first rounds, last 9 months</h2>
+<div class="scroll"><table>
+  <tr><th>Date</th><th>Company</th><th>Round</th><th class="num">Amount</th><th>Investors named</th></tr>
+  {% for p in pool %}<tr><td style="white-space:nowrap">{{ p.day }}</td><td><a href="{{ p.url }}">{{ p.name }}</a></td><td>{{ p.round or "-" }}</td><td class="num">{% if p.amount %}${{ "{:,.0f}".format(p.amount) }}{% else %}-{% endif %}</td><td>{{ p.investors or "-" }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+
+{% if heat %}
+<h2>Category heat</h2>
+<p class="muted">New apps per Play search term: released in the last 6 months against the 6 months before. Read it as direction, since Play returns only the top results for each term.</p>
+<div class="scroll"><table>
+  <tr><th>Search term</th><th class="num">Last 6 months</th><th class="num">6 months before</th><th>Newest</th></tr>
+  {% for h in heat %}<tr><td>{{ h.term }}</td><td class="num">{{ h.new }}</td><td class="num">{{ h.before }}</td><td class="muted">{{ h.examples|join(", ") }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+
+{% if ledger_n %}<p class="muted">Prediction ledger: {{ ledger_n }} companies logged on the day they first reached the top 10; {{ ledger_hits }} have a funding round reported since.</p>{% endif %}
+
+{% if portfolio %}
+<h2>Sanity check: Lightspeed portfolio companies the radar also picked up</h2>
+<table>
+  <tr><th>Company</th><th class="num">Pattern</th><th class="num">Momentum</th></tr>
+  {% for c in portfolio %}<tr><td><a href="c/{{ c.id }}.html">{{ c.name }}</a></td><td class="num">{{ c.total if c.total is not none else "-" }}</td><td class="num">{{ c.momentum }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+<h2>Why companies were left out today</h2>
+<p class="muted">{% for reason, n in excluded %}{{ reason }}: {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+
+<script>
+document.getElementById('aiOnly').addEventListener('change', function (e) {
+  document.querySelectorAll('#board tr[data-ai]').forEach(function (tr) {
+    tr.style.display = (e.target.checked && tr.dataset.ai !== 'yes') ? 'none' : '';
+  });
+});
+</script>
+{% endblock %}

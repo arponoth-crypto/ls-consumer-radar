@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Digests · Consumer radar{% endblock %}
+{% block body %}
+<h2 style="margin-top:6px">Weekly digests</h2>
+<ul class="tight">{% for d in digests %}<li><a href="{{ d }}.md">{{ d }}</a></li>{% else %}<li class="muted">The first digest is written on the first Monday run.</li>{% endfor %}</ul>
+{% endblock %}
