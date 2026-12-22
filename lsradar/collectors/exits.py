@@ -19,7 +19,7 @@ _START = re.compile(r"(own (venture|company|startup|start-up|firm|thing)|new (ve
 _SENIOR = re.compile(r"\b(ceo|coo|cto|cpo|cmo|cbo|cxo|cfo|chief|vp|svp|president|head|director|co-?founder|founding|"
                      r"general manager|top (exec|deck)|senior (exec|leader))", re.I)
 _NOT = re.compile(r"(venture (capital|partner|debt)|joint venture|fund(ing)? round|\braises\b|\bipo filing\b|\bjoins?\b|\bto join\b|"
-                  r"independent director|board (seat|member))", re.I)
+                  r"independent director|board (seat|member)|talent tracker|\bdigest\b|editor.s picks|top (stories|news)|round-?up|weekly)", re.I)
 
 
 def classify(title: str, companies: list[str]) -> tuple[str, bool] | None:
@@ -43,43 +43,28 @@ def classify(title: str, companies: list[str]) -> tuple[str, bool] | None:
     return None
 
 
-_NAME = re.compile(r"\b([A-Z][a-z]+(?: [A-Z][a-z]+)+)\b")
-_ROLE = re.compile(r"\b(CEO|COO|CTO|CPO|CMO|CBO|CFO|chief|marketing director|director|head|VP|president|co-?founder)\b", re.I)
-_NOT_NAME = {"Amazon Pay", "Google Pay", "Physics Wallah", "Pocket FM", "Kuku FM", "Urban Company", "Business Officer", "Interim",
-             "Chief Executive", "Marketing Director", "Product Officer", "Technology Officer", "Artificial Intelligence"}
-_CAPS = {"ceo", "coo", "cto", "chief", "head", "india", "group", "marketing", "director", "interim", "who", "why", "new", "steps", "quits",
-         "resigns", "exits", "to", "after", "as", "walmart", "owned", "ipo", "officer", "business", "own", "venture", "step", "down", "set"}
+_ROLES = [("ceo", r"\b(ceo|chief executive|new boss|managing director)\b"), ("cto", r"\b(cto|technology officer|tech chief)\b"),
+          ("cfo", r"\b(cfo|finance (chief|officer))\b"), ("coo", r"\b(coo|operating officer)\b"), ("cmo", r"\b(cmo|marketing)\b"),
+          ("cpo", r"\b(cpo|product (head|officer|chief))\b"), ("ai", r"\bai (head|chief)\b"), ("cbo", r"\b(cbo|business officer)\b"),
+          ("cofounder", r"\bco-?founder\b")]
+_NAME = re.compile(r"\b([A-Z][a-z]+ [A-Z][a-z]+)\b")
 
 
 def group(found: list[dict]) -> list[dict]:
-    """One entry per departure. Forty papers covering one resignation is one signal, not forty."""
-    counts: dict[tuple, int] = {}
-    for f in found:
-        words = {w.lower() for w in f["company"].split()}
-        names = set()
-        for run_ in _NAME.findall(f["title"]):
-            parts = run_.split()
-            for a, b in zip(parts, parts[1:]):
-                if f"{a} {b}" not in _NOT_NAME and not {a.lower(), b.lower()} & (_CAPS | words):
-                    names.add(f"{a} {b}")
-        f["_names"] = names
-        for n in names:
-            counts[(f["company"], n)] = counts.get((f["company"], n), 0) + 1
+    """One entry per departure. Forty papers covering one resignation is one signal, not forty.
+    Headlines are joined when they name the same company and the same job."""
     groups: dict[tuple, list[dict]] = {}
-    for f in sorted(found, key=lambda x: x.get("day") or "", reverse=True):
-        named = sorted(f["_names"], key=lambda n: (-counts[(f["company"], n)], n))
-        person = named[0] if named else None
-        if person is None:  # no name in the headline: attach it to the busiest story at that company
-            near = sorted((k for k in counts if k[0] == f["company"]), key=lambda k: -counts[k])
-            person = near[0][1] if near else None
-        role = _ROLE.search(f["title"])
-        groups.setdefault((f["company"], person or (role.group(1).lower() if role else f["title"])), []).append(f)
+    for f in found:
+        role = next((r for r, rx in _ROLES if re.search(rx, f["title"], re.I)), None)
+        if role is None:
+            names = [n for n in _NAME.findall(f["title"]) if n.split()[0].lower() not in f["company"].lower().split()]
+            role = names[0] if names else f["title"]
+        groups.setdefault((f["company"], role), []).append(f)
     out = []
     for items in groups.values():
-        items.sort(key=lambda x: (not x["starting_up"], len(x["title"])))
+        items.sort(key=lambda x: (not x["starting_up"], not _NAME.search(x["title"]), len(x["title"])))
         best = dict(items[0], outlets=len(items), day=min((i["day"] for i in items if i.get("day")), default=None))
         best["starting_up"] = any(i["starting_up"] for i in items)
-        best.pop("_names", None)
         out.append(best)
     return sorted(out, key=lambda x: (not x["starting_up"], -(date_key(x.get("day")))))
 
