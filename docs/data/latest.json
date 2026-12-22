@@ -1,22 +1,26 @@
 {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "demo": false,
   "sources": {
     "App Store": {
       "state": "ok",
-      "text": "1992 apps"
+      "text": "1994 apps"
+    },
+    "Wide net": {
+      "state": "ok",
+      "text": "1410 new-company apps"
     },
     "Google Play": {
       "state": "ok",
-      "text": "1064 apps"
+      "text": "1021 apps"
     },
     "Funding news": {
       "state": "ok",
-      "text": "239 rounds from 332 headlines"
+      "text": "238 rounds from 331 headlines"
     },
     "Exit watch": {
       "state": "ok",
-      "text": "4 departures from 92 headlines"
+      "text": "4 departures from 91 headlines"
     },
     "Exchange filings": {
       "state": "ok",
@@ -28,11 +32,11 @@
     },
     "Triage": {
       "state": "ok",
-      "text": "61 new or changed"
+      "text": "1386 new or changed"
     },
     "Play details": {
       "state": "ok",
-      "text": "216 apps"
+      "text": "219 apps"
     },
     "YouTube": {
       "state": "skipped",
@@ -44,7 +48,7 @@
     },
     "Reviews": {
       "state": "ok",
-      "text": "37 apps"
+      "text": "36 apps"
     },
     "Claude reviews": {
       "state": "ok",
@@ -52,7 +56,7 @@
     },
     "Scoring": {
       "state": "ok",
-      "text": "2 scored (rules)"
+      "text": "35 scored (rules)"
     }
   },
   "top": [
@@ -93,16 +97,16 @@
       "nearest_reason": "same space: social; same users: bharat, vernacular"
     },
     {
-      "name": "AstroLokal",
-      "one_line": "AstroLokal connects you instantly with verified astrologers for live call and chat",
-      "priority": 50.4,
-      "total": 51,
-      "upside": 81,
-      "thesis_total": 30,
-      "verdict": "Match",
-      "momentum": "70",
-      "nearest": null,
-      "nearest_reason": ""
+      "name": "Melooha: AI Astrology & Kundli",
+      "one_line": "Melooha is an AI-powered Vedic astrology app for real-life decisions",
+      "priority": 50.5,
+      "total": 48,
+      "upside": 78,
+      "thesis_total": 48,
+      "verdict": "Weak match",
+      "momentum": "56",
+      "nearest": "SuperLiving",
+      "nearest_reason": "same space: health; both AI-first"
     },
     {
       "name": "KnowBudy: AI Doubt Solver",
@@ -141,6 +145,18 @@
       "nearest_reason": "same space: learning; same users: bharat"
     },
     {
+      "name": "BabyBillion: Kids Learning App",
+      "one_line": "BabyBillion \u2013 Learning Videos for Kids",
+      "priority": 46.4,
+      "total": 60,
+      "upside": 90,
+      "thesis_total": 30,
+      "verdict": "Match",
+      "momentum": "45",
+      "nearest": "Seekho",
+      "nearest_reason": "same space: learning, video; same users: bharat, vernacular"
+    },
+    {
       "name": "Kavana - AI Chat Stories",
       "one_line": "Kavana is an AI interactive story app where you do not read the story, you are in it",
       "priority": 45.6,
@@ -155,7 +171,7 @@
     {
       "name": "Eaze App: Talk & Feel better",
       "one_line": "Eaze: Your Safe Space for Support Eaze is a dedicated emotional wellness platform designed for anyone seeking a compassionate ear\u2026",
-      "priority": 45.2,
+      "priority": 45.3,
       "total": 54,
       "upside": 84,
       "thesis_total": 51,
@@ -163,24 +179,12 @@
       "momentum": "28",
       "nearest": "ShareChat",
       "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
-    },
-    {
-      "name": "Hola: Talk It Out with AI",
-      "one_line": "Hola is an AI companion app for anyone who wants someone to talk to \u2014 anytime, about anything",
-      "priority": 43.1,
-      "total": 65,
-      "upside": 95,
-      "thesis_total": 57,
-      "verdict": "Match",
-      "momentum": "0",
-      "nearest": "ShareChat",
-      "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
     }
   ],
   "rivals": [
     {
       "name": "Disha: AI Health Coach",
-      "priority": 63.4,
+      "priority": 63.5,
       "competes_with": "SuperLiving"
     },
     {
@@ -209,6 +213,11 @@
       "competes_with": "Stimuler"
     },
     {
+      "name": "MedMitra AI",
+      "priority": 43.6,
+      "competes_with": "SuperLiving"
+    },
+    {
       "name": "ScoreUp: Credit Score Builder",
       "priority": 41.5,
       "competes_with": "Oolka"
@@ -222,11 +231,6 @@
       "name": "Otto Money: AI Wealth Advisor",
       "priority": 38.9,
       "competes_with": "Zomint"
-    },
-    {
-      "name": "NutriScan: Diet & Health Coach",
-      "priority": 38.7,
-      "competes_with": "SuperLiving"
     }
   ]
 }
