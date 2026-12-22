@@ -1,0 +1,18 @@
+# Lightspeed India's current consumer companies and what a direct rival looks like.
+# Funds rarely back two companies chasing the same customer for the same job, so a
+# rival is flagged and kept off the top 10. Each pattern is matched against the app's
+# name and first line. Wording and judgment are mine.
+- {company: Oolka, job: "improves your credit score or handles your loans", match: "credit score|cibil|credit report|loan (dispute|settlement)|settle your loan|improve (your )?credit"}
+- {company: Slikk, job: "fashion delivered within the hour or so", match: "fashion.{0,25}(min|hour)|(min|hour)s?.{0,25}fashion|style in \\d+|clothes in \\d+|try fashion"}
+- {company: Snabbit, job: "home help in minutes", match: "house ?help|(maid|domestic help|home help|cleaning).{0,30}(min|instant)|(min|instant).{0,30}(maid|help|cleaning)"}
+- {company: Bachatt, job: "small daily savings", match: "daily savings?|save (daily|every day)|savings? app|save (rs|₹) ?\\d+ (a|per) day|micro.?sav"}
+- {company: SuperLiving, job: "an AI health and wellness coach", match: "ai (health|wellness|weight|diet|nutrition|fitness)[a-z ]{0,20}(coach|companion|expert|guide|concierge|assistant)|(health|weight|wellness) coach"}
+- {company: Seekho, job: "short learning videos in Indian languages", match: "short (video|learning)[a-z ]{0,12}(learn|video|skill)|learn (with|from|through) (short )?videos|seekho.{0,20}video"}
+- {company: Trackk, job: "stock trading and investing for new traders", match: "(options?|f&o|stock|share|equity|intraday)[a-z ,&]{0,14}trading|trading app|demat"}
+- {company: Stable Money, job: "fixed deposits and fixed-return products", match: "fixed (deposit|return)|\\bfds?\\b|\\bbonds?\\b"}
+- {company: Zomint, job: "wealth advice with people plus AI", match: "wealth ?(tech|manage|advis)|(financial|investment|mutual fund) advis|ai (wealth|money) (manager|advis)"}
+- {company: Pocket FM, job: "audio series and stories", match: "audio (series|stories|book|drama|novel)|audiobooks?"}
+- {company: Apna, job: "jobs for blue- and grey-collar workers", match: "(blue|grey).?collar|find (local )?jobs|job search|jobs? near|naukri|rozgar"}
+- {company: Sumosave, job: "value groceries for middle India", match: "value grocer|discount grocer|cheapest grocer"}
+- {company: Emversity, job: "job-ready training for grey-collar roles", match: "(nursing|healthcare|hospitality) (training|skilling)|job.?ready (course|training)"}
+- {company: Foxy, job: "beauty shopping", match: "beauty (shopping|store|products)|makeup (shop|store)"}

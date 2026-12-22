@@ -12,8 +12,9 @@ Built by Anirudh Ponoth as part of an application to Lightspeed India's consumer
    - *Looks like past deals*: a 7-part rubric built from 24 Lightspeed India consumer deals since 2016.
    - *Fits what they want now*: seven checks taken from what Lightspeed India's partners wrote and said in 2026, each with its source (`thesis.yaml`).
    - *Momentum*: chart climbs, rating growth, install speed, review pace, shipping speed, recent rounds.
-4. **Publishes** the board, a page per company with the evidence for every point, category heat, and an exit watch.
-5. **Keeps score of itself**: the first day a company reaches the top 10 is logged in `data/ledger.csv`, and any later funding round is added to it.
+4. **Flags rivals**: a company that competes head-on with a Lightspeed portfolio company is listed separately, since a fund rarely backs both (`conflicts.yaml`).
+5. **Publishes** the board, a page per company with the evidence for every point, category heat, and an exit watch.
+6. **Keeps score of itself**: the first day a company reaches the top 10 is logged in `data/ledger.csv`, and any later funding round is added to it.
 
 ## What the first live run taught me
 
@@ -57,6 +58,7 @@ Settings are in `config.yaml`. YouTube, Tavily and Anthropic keys are optional; 
 | Path | What's there |
 | --- | --- |
 | `rubric.yaml` | Past-deal rubric |
+| `conflicts.yaml` | What a direct rival of each Lightspeed company looks like |
 | `thesis.yaml` | What Lightspeed India says it wants now, with sources |
 | `lsradar/` | Collectors, checks, matching, scoring, page builder |
 | `data/` | Past deals, control group, lead-time dates, ledger, daily database |

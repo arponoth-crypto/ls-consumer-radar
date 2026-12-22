@@ -26,7 +26,7 @@ budget:                    # the run stops calling Claude once any limit is reac
   max_input_tokens: 4000000
   max_output_tokens: 400000
 
-established_installs: 5000000       # skip apps this big: Lightspeed usually arrives earlier
+established_installs: 10000000      # skip apps this big: Lightspeed usually arrives earlier
 established_ios_ratings: 50000
 max_age_months: 48                  # skip apps older than this, unless an early round was just reported
 
