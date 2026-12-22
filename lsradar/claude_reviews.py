@@ -9,7 +9,8 @@ Entries look like:
      "criteria": [{"key": "founder", "points": 20, "evidence": "...", "source_url": "..."}, ...],
      "nearest_deal": "Bachatt", "nearest_reason": "daily savings for Bharat users",
      "summary": "One paragraph on why it fits and what worries us",
-     "checked": ["Play page", "YouTube", "Instagram"]}
+     "checked": ["Play page", "YouTube", "Instagram"],
+     "thesis": {"bharat_native": [12, "Coach speaks Hindi on WhatsApp"]}}   # optional: facts the listing leaves out
 
 A Claude review is shown on the board in place of the rule score for 21 days.
 """
@@ -51,16 +52,16 @@ def apply(conn, settings, day: str) -> int:
         if not name or not rday or not r.get("criteria"):
             continue
         cid = find_company(conn, name) or upsert_company(conn, rday, name, source="claude review")
-        exists = conn.execute("SELECT 1 FROM scores WHERE company_id=? AND day=? AND model=?", (cid, rday, MODEL_LABEL)).fetchone()
-        if exists:
-            continue
+        exists = conn.execute("SELECT id FROM scores WHERE company_id=? AND day=? AND model=?", (cid, rday, MODEL_LABEL)).fetchone()
+        if exists:  # an edited review replaces its earlier version
+            conn.execute("DELETE FROM scores WHERE id=?", (exists["id"],))
         criteria, total = finalize(r["criteria"])
         conn.execute(
             """INSERT INTO scores(company_id, day, rubric_hash, facts_hash, total, verdict, criteria_json, nearest_deal,
                nearest_reason, confidence, model, prompt_hash, momentum) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (cid, rday, rubric.load()["hash"], "claude-review", total, rubric.verdict(total), json.dumps(criteria),
              r.get("nearest_deal"), r.get("nearest_reason"), r.get("confidence", "medium"), MODEL_LABEL,
-             json.dumps({"summary": r.get("summary"), "checked": r.get("checked", [])}), None),
+             json.dumps({"summary": r.get("summary"), "checked": r.get("checked", []), "thesis": r.get("thesis", {})}), None),
         )
         added += 1
     return added

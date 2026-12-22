@@ -19,7 +19,7 @@ CR_TO_USD = 115_000
 _VERB = r"(?:raises|raised|bags|secures|nets|gets|closes|picks up|lands|scores|receives|garners)"
 _ROUND = re.compile(r"(pre-?\s?seed|pre-?\s?series [a-c]|\bseed\b|series [a-h]\b|\bbridge\b|\bangel\b)", re.I)
 _MONEY_WORDS = re.compile(r"\b(funding|round|investment|capital)\b", re.I)
-_LEAD_IN = re.compile(r"^(\[?(exclusive|update|updated|breaking|funding alert|scoop)\]?\s*[:|-]?\s*)+", re.I)
+_LEAD_IN = re.compile(r"^([\[{(]?(exclusive|update|updated|breaking|funding alert|scoop)[\]})]?\s*[:|-]?\s*)+", re.I)
 _PLACE = re.compile(r"^[A-Z][A-Za-z ]{2,20}[- ](based|headquartered)\s+", re.I)
 # Words that end the description part of a headline: "Healthcare startup | Zoomedo".
 _MARKERS = (" startup ", " platform ", " app ", " brand ", " company ", " firm ", " marketplace ", " fintech ", " edtech ",

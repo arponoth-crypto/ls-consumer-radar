@@ -12,6 +12,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from . import claude_reviews, conflicts, gates, heat, leadtime, ledger, rubric, thesis
 from .db import days_before, signal_history
 from .heuristics import dedupe_rounds
+from .news import feeders_in
 from .triage import alive, eligible
 
 env = Environment(loader=FileSystemLoader(Path(__file__).parent / "templates"), autoescape=select_autoescape(["html"]))
@@ -28,6 +29,25 @@ def upside(criteria: list[dict]) -> int:
     """Points a company could still gain if the facts we couldn't find turned out well.
     Missing facts are not evidence against a company, so the board shows the range."""
     return sum(c["max"] - c["points"] for c in criteria if any(u in (c.get("evidence") or "") for u in _UNKNOWN))
+
+
+LABELS = {
+    "installs_play": "Google Play installs", "install_band": "Google Play install band", "rating_count_play": "Google Play ratings",
+    "rating_count_ios": "App Store ratings", "chart_rank": "App Store category rank", "review_pace": "Reviews a day",
+    "app_updated": "App updated on", "momentum": "Momentum score", "youtube_views": "YouTube views",
+    "install_speed": "Install speed", "chart_place": "App Store category place", "chart_rank_gain": "App Store rank gained",
+    "rating_growth": "Rating growth", "install_jump": "Moved up an install band", "shipping_speed": "Shipping speed", "recent_funding": "Recent round",
+}
+
+
+def signal_row(s: dict) -> dict:
+    """A stored signal in words, for the company page."""
+    v = s["value"]
+    if s["kind"] == "app_updated" and v:
+        shown = date.fromordinal(int(v)).isoformat()
+    else:
+        shown = "" if v is None else (f"{v:.1f}" if s["kind"] == "review_pace" else f"{v:,.0f}")
+    return {**s, "label": LABELS.get(s["kind"], s["kind"]), "shown": shown}
 
 
 def short_name(name: str) -> str:
@@ -71,7 +91,8 @@ def _company_view(conn, row, score_row) -> dict:
     view["conflict"] = conflicts.find(row["name"], tri.get("one_line"))
     ev = conn.execute("SELECT evidence_json FROM review_evidence WHERE company_id=?", (row["id"],)).fetchone()
     view["evidence"] = json.loads(ev["evidence_json"]) if ev else None
-    view["thesis"] = thesis.score(tags, row["description"], view["evidence"])
+    extra = json.loads(score_row["prompt_hash"] or "{}") if score_row is not None and score_row["model"] == claude_reviews.MODEL_LABEL else {}
+    view["thesis"] = thesis.score(tags, row["description"], view["evidence"], extra.get("thesis"))
     view["thesis_total"] = view["thesis"]["total"]
     if score_row is not None:
         crit = json.loads(score_row["criteria_json"])
@@ -89,7 +110,6 @@ def _company_view(conn, row, score_row) -> dict:
             "by_claude": score_row["model"] == claude_reviews.MODEL_LABEL,
         })
         if view["by_claude"]:
-            extra = json.loads(score_row["prompt_hash"] or "{}")
             view["prompt_hash"] = None
             view["claude_summary"], view["claude_checked"] = extra.get("summary"), extra.get("checked", [])
     return view
@@ -141,7 +161,8 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     on_board = {c["id"] for c in top}
     # Worth a manual look: weak score only because the founder or round couldn't be found.
     queue = sorted((c for c in candidates if c["id"] not in on_board and not c["conflict"] and not c.get("by_claude") and c.get("upside", 0) >= 70),
-                   key=lambda c: (-c["upside"], -c["priority"]))[:10]
+                   key=lambda c: (-c["upside"], -c["priority"]))
+    queue = spread(queue, 10, settings.config.get("max_per_space", 2))
     book = [] if demo else ledger.update(conn, settings.data_dir / "ledger.csv", day, top)
     exits = [dict(r) for r in conn.execute("SELECT * FROM exits WHERE COALESCE(day, found)>=? ORDER BY starting_up DESC, COALESCE(day, found) DESC LIMIT 12",
                                            (days_before(day, 90),))]
@@ -150,10 +171,15 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     names = {r["id"]: r for r in rows}
     for r in conn.execute("SELECT * FROM funding_rounds WHERE day>=? AND (amount_usd IS NULL OR amount_usd<=3000000) ORDER BY day DESC, amount_usd DESC, round DESC", (days_before(day, 270),)):
         c = names.get(r["company_id"])
-        if c is not None and r["company_id"] not in pooled and eligible(c, settings)[0] and not c["is_ls_portfolio"]:
+        t = json.loads(c["triage_json"] or "{}") if c is not None else {}
+        if (c is not None and r["company_id"] not in pooled and not c["excluded_reason"] and not c["gate_reason"] and not c["is_ls_portfolio"]
+                and t.get("is_consumer") is not False and t.get("kind") != "d2c_brand" and t.get("stage_guess") != "later"):
             pooled.add(r["company_id"])
-            pool.append({"name": c["name"], "round": r["round"], "amount": r["amount_usd"], "day": r["day"], "url": r["url"],
-                         "investors": ", ".join(json.loads(r["investors"] or "[]"))})
+            inv = ", ".join(json.loads(r["investors"] or "[]"))
+            pool.append({"feeder": bool(feeders_in(f"{inv} {r['headline']}", settings.source("funding").get("feeder_funds", []))),
+                         "unclear": t.get("is_consumer") is None, "headline": r["headline"], "name": c["name"], "round": r["round"], "amount": r["amount_usd"], "day": r["day"], "url": r["url"],
+                         "investors": inv})
+    pool.sort(key=lambda p: (p["unclear"], not p["feeder"]))  # stable: newest first inside each group
 
     sources = []
     for name, st in run_status.items():
@@ -164,7 +190,7 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     (docs / "index.html").write_text(env.get_template("index.html").render(
         root="", top=top, portfolio=portfolio, sources=sources, excluded=excluded.most_common(8),
         n_tracked=len(rows), n_eligible=sum(1 for r in rows if eligible(r, settings)[0]), n_scored=scored_today, held=held, rivals=rivals[:10], newborn=spread(newborn, 10, 3), n_newborn=len(newborn),
-        finished=finished, queue=queue, exits=exits, pool=pool[:12], heat=heat.table(conn, day)[:10], ledger_n=len(book),
+        finished=finished, queue=queue, exits=exits, pool=pool[:16], heat=heat.table(conn, day)[:10], ledger_n=len(book),
         ledger_hits=sum(1 for b in book if b["round_reported"]), **common), encoding="utf-8")
 
     # A card for every scored company (board, portfolio and the rest), so links never break.
@@ -175,7 +201,10 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
         v = _company_view(conn, row, last)
         m = momentum.get(row["id"])
         v["momentum_parts"] = sorted((m[1] if m else {}).items(), key=lambda x: -x[1])
-        v["history"] = list(reversed(signal_history(conn, row["id"], 30, day)))[:40]
+        v["momentum_parts"] = [(LABELS.get(k, k), x) for k, x in v["momentum_parts"]]
+        if m:
+            v["momentum"] = f"{m[0]:.0f}"
+        v["history"] = [signal_row(s) for s in reversed(signal_history(conn, row["id"], 30, day)) if s["kind"] != "momentum"][:40]
         note = conn.execute("SELECT note_json FROM review_notes WHERE company_id=? ORDER BY day DESC LIMIT 1", (row["id"],)).fetchone()
         v["review_note"] = json.loads(note["note_json"]) if note else None
         enr = conn.execute("SELECT facts_json FROM enrichment WHERE company_id=?", (row["id"],)).fetchone()
@@ -208,7 +237,7 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
 
 
 def write_digest(path: Path, day: str, top: list[dict]) -> None:
-    lines = [f"# Lightspeed consumer radar: week of {day}", "",
+    lines = [f"# Consumer radar: week of {day}", "",
              "The companies that most resemble Lightspeed India's past consumer deals this week.", ""]
     for i, c in enumerate(top, 1):
         lines.append(f"{i}. **{c['name']}** ({c['total']}, {c['verdict']}; momentum {c['momentum']}): {c['one_line']}. "

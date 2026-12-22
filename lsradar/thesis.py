@@ -39,8 +39,9 @@ def _band(pct: int, full: int, mx: int) -> int:
     return round(mx * min(pct / full, 1))
 
 
-def score(tags: dict, description: str, ev: dict | None) -> dict:
-    """tags: triage tags. ev: evidence.measure() output, or None when there aren't enough reviews."""
+def score(tags: dict, description: str, ev: dict | None, checked: dict | None = None) -> dict:
+    """tags: triage tags. ev: evidence.measure() output, or None when there aren't enough reviews.
+    checked: {key: [points, evidence, source]} facts a review confirmed that the store listing leaves out."""
     text = description or ""
     mx = {p["key"]: p["max"] for p in load()["principles"]}
     rows: dict[str, tuple[int | None, str]] = {}
@@ -74,11 +75,15 @@ def score(tags: dict, description: str, ev: dict | None) -> dict:
     else:
         rows["habit"] = rows["outcome"] = (None, "too few reviews to tell")
 
+    for k, v in (checked or {}).items():
+        if k in rows:
+            rows[k] = (min(int(v[0]), mx[k]), v[1])
+
     known = {k: v[0] for k, v in rows.items() if v[0] is not None}
     possible = sum(mx[k] for k in known)
     total = round(100 * sum(known.values()) / possible) if possible else 0
     coverage = round(100 * possible / sum(mx.values()))
-    warnings = [w for w in load().get("warnings", []) if w["key"] == "horizontal" and _HORIZONTAL.search(text)]
+    warnings = [w for w in load().get("warnings", []) if w["key"] == "horizontal" and not hit and _HORIZONTAL.search(text)]
     return {
         "total": total, "coverage": coverage, "thin": coverage < load().get("min_coverage", 50),
         "rows": [{"key": p["key"], "name": p["name"], "max": p["max"], "points": rows[p["key"]][0],

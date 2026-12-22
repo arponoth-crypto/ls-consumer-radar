@@ -34,21 +34,24 @@ def burst_flag(reviews: list[dict]) -> dict | None:
 
 def heuristic_note(reviews: list[dict]) -> dict:
     texts = [(r["content"] or "").lower() for r in reviews]
+    # Complaints only count from unhappy reviewers: "no crashes at all" is praise.
+    unhappy = [(r["content"] or "") for r in reviews if (r["score"] or 0) <= 3]
 
     def count(pattern: str) -> int:
         return sum(1 for t in texts if re.search(pattern, t))
 
     pay = count(r"(subscri|premium|paid|price|expensive|charge|plan|order)")
     flags = []
-    for label, pat in [("Money or refund complaints", r"(refund|money|deducted|scam|fraud|cheat)"),
-                       ("Crashes or bugs", r"(crash|bug|not working|error|hang)")]:
-        n = count(pat)
+    for label, pat in [("Money or refund complaints", r"\b(refund|money|deducted|scam|fraud|cheat)"),
+                       ("Crashes or bugs", r"\b(crash\w*|bugs?|not working|errors?|hangs?|hanging)\b")]:
+        hits = [t for t in unhappy if re.search(pat, t, re.I)]
+        n = len(hits)
         if n:
-            q = next((r["content"] for r, t in zip(reviews, texts) if re.search(pat, t)), "")
+            q = hits[0]
             flags.append({"flag": label, "count": n, "quote": " ".join(q.split()[:12])})
     return {
         "who_pays": f"{pay} of {len(reviews)} reviews mention paying, plans or prices" if pay else "no sign of paying users",
-        "why_return": f"{count(r'(daily|every day|habit|love|helpful|useful|best)')} of {len(reviews)} reviews praise regular use",
+        "why_return": f"{count(r'(daily|every day|habit|love|helpful|useful|best)')} of {len(reviews)} reviews call it helpful or say they use it often",
         "red_flags": flags, "sample_size": len(reviews),
     }
 
