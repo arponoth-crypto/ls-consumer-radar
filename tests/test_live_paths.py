@@ -110,11 +110,18 @@ class FakeHttp:
 
 
 def test_apple_collector_parses_feed_and_lookup():
-    feed = {"feed": {"results": [{"id": "111", "name": "Alpha", "artistName": "A Ltd", "url": "u1", "releaseDate": "2026-01-02"},
-                                 {"id": "222", "name": "Beta", "artistName": "B Ltd", "url": "u2"}]}}
+    def entry(i, name, dev):
+        return {"im:name": {"label": name}, "im:artist": {"label": dev}, "id": {"label": "u", "attributes": {"im:id": i}},
+                "im:releaseDate": {"label": "2026-01-02T00:00:00-07:00"}}
+
+    feed = {"feed": {"entry": [entry("111", "Alpha", "A Ltd"), entry("222", "Beta", "B Ltd")]}}
+    found = {"results": [{"trackId": 222, "trackName": "Beta", "sellerName": "BETA PRIVATE LIMITED", "releaseDate": "2026-03-01T00:00:00Z"},
+                         {"trackId": 333, "trackName": "Gamma", "sellerName": "GAMMA PRIVATE LIMITED"}]}
     lookup = {"results": [{"trackId": 111, "description": "d", "primaryGenreName": "Finance", "userRatingCount": 50}]}
-    http = FakeHttp({"marketingtools": feed, "lookup": lookup})
-    out = {a["ios_id"]: a for a in apple.collect(http, {"charts": ["top-free", "top-paid"], "limit": 100})}
+    http = FakeHttp({"topfreeapplications": feed, "lookup": lookup, "itunes.apple.com/search": found})
+    out = {a["ios_id"]: a for a in apple.collect(http, {"genres": {"Finance": 6015}, "limit": 100}, "in", ["salon at home"], pause=0)}
+    assert out["333"]["terms"] == ["salon at home"] and out["333"]["signals"] == []
+    assert out["222"]["developer"] == "BETA PRIVATE LIMITED"
     assert out["111"]["best_rank"] == 1 and out["222"]["best_rank"] == 2
     kinds = [s[0] for s in out["111"]["signals"]]
     assert kinds == ["chart_rank", "rating_count_ios"]

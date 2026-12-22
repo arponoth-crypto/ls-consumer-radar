@@ -80,6 +80,10 @@ def test_momentum_counts_new_chart_entrant_and_rating_growth():
     conn = db.connect(":memory:")
     cid = upsert_company(conn, "2026-12-22", "Test App", "Dev", play_id="x")
     db.add_signal(conn, cid, "apple", "chart_rank", 20, "2026-12-22")
+    # On the first day of charts every app looks new, so the gain isn't counted yet.
+    assert "chart_rank_gain" not in momentum.components(conn, cid, "2026-12-22")
+    other = upsert_company(conn, "2026-12-15", "Older App", "Dev2", play_id="y")
+    db.add_signal(conn, other, "apple", "chart_rank", 5, "2026-12-15")
     db.add_signal(conn, cid, "play", "rating_count_play", 1000, "2026-12-15")
     db.add_signal(conn, cid, "play", "rating_count_play", 1500, "2026-12-22")
     value, parts = momentum.score(conn, cid, "2026-12-22", {"chart_rank_gain": 0.5, "rating_growth": 0.5})
