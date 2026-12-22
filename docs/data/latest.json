@@ -8,15 +8,15 @@
     },
     "Google Play": {
       "state": "ok",
-      "text": "1058 apps"
+      "text": "1061 apps"
     },
     "Funding news": {
       "state": "ok",
-      "text": "18 rounds from 27 headlines"
+      "text": "241 rounds from 332 headlines"
     },
     "Exit watch": {
-      "state": "failed",
-      "text": "failed (RuntimeError)"
+      "state": "ok",
+      "text": "4 departures from 92 headlines"
     },
     "Launches": {
       "state": "ok",
@@ -24,11 +24,11 @@
     },
     "Triage": {
       "state": "ok",
-      "text": "51 new or changed"
+      "text": "23 new or changed"
     },
     "Play details": {
       "state": "ok",
-      "text": "176 apps"
+      "text": "177 apps"
     },
     "YouTube": {
       "state": "skipped",
@@ -40,7 +40,7 @@
     },
     "Reviews": {
       "state": "ok",
-      "text": "37 apps"
+      "text": "35 apps"
     },
     "Claude reviews": {
       "state": "ok",
@@ -48,38 +48,38 @@
     },
     "Scoring": {
       "state": "ok",
-      "text": "2 scored (rules)"
+      "text": "5 scored (rules)"
     }
   },
   "top": [
     {
       "name": "Tap Health: Blood Sugar Coach",
       "one_line": "Tap Health is India's trusted blood sugar tracker and diabetes management app \u2014 designed for the 10 crore+ Indians living with\u2026",
-      "priority": 57.9,
+      "priority": 58.5,
       "total": 77,
       "upside": 77,
       "thesis_total": 80,
       "verdict": "Strong match",
-      "momentum": "10",
+      "momentum": "12",
       "nearest": "SuperLiving",
       "nearest_reason": "AI coach for a health habit, but clinical: diabetes, not wellness"
     },
     {
       "name": "August, Your 24/7 Health AI",
       "one_line": "August is your personal, AI-powered healthcare companion designed to make your wellness journey simpler and more engaging",
-      "priority": 51.4,
+      "priority": 52.0,
       "total": 72,
       "upside": 92,
       "thesis_total": 54,
       "verdict": "Strong match",
-      "momentum": "21",
+      "momentum": "23",
       "nearest": "SuperLiving",
       "nearest_reason": "AI health companion, now aimed at the US"
     },
     {
       "name": "AskPandit: AI Astrology Chat",
       "one_line": "\u2b50 AskPandit \u2013 AI Astrology App | Kundli, Horoscope & Predictions Unlock the power of AI Astrology with AskPandit \u2014 your smart\u2026",
-      "priority": 50.3,
+      "priority": 50.6,
       "total": 63,
       "upside": 93,
       "thesis_total": 42,
@@ -87,6 +87,18 @@
       "momentum": "42",
       "nearest": "ShareChat",
       "nearest_reason": "same space: social; same users: bharat, vernacular"
+    },
+    {
+      "name": "AstroLokal",
+      "one_line": "AstroLokal connects you instantly with verified astrologers for live call and chat",
+      "priority": 50.4,
+      "total": 51,
+      "upside": 81,
+      "thesis_total": 30,
+      "verdict": "Match",
+      "momentum": "70",
+      "nearest": null,
+      "nearest_reason": ""
     },
     {
       "name": "KnowBudy: AI Doubt Solver",
@@ -101,64 +113,52 @@
       "nearest_reason": "same space: learning; same users: bharat"
     },
     {
-      "name": "AstroLokal",
-      "one_line": "AstroLokal connects you instantly with verified astrologers for live call and chat",
-      "priority": 50.0,
-      "total": 51,
-      "upside": 81,
-      "thesis_total": 30,
-      "verdict": "Match",
-      "momentum": "69",
-      "nearest": null,
-      "nearest_reason": ""
-    },
-    {
       "name": "novio: UPI Credit Card for All",
       "one_line": "RuPay Credit Cards for Every UPI User From daily chai to groceries to movie tickets, now everyone uses UPI. While 45 crore+\u2026",
-      "priority": 48.5,
+      "priority": 49.0,
       "total": 72,
       "upside": 72,
       "thesis_total": 57,
       "verdict": "Strong match",
-      "momentum": "9",
+      "momentum": "10",
       "nearest": "Uni",
       "nearest_reason": "cards for people banks turn away"
     },
     {
       "name": "JEET AI: JEE & NEET AI Tutor",
       "one_line": "Jeet AI is your personal AI tutor for NEET, JEE and Foundation",
-      "priority": 47.8,
+      "priority": 48.2,
       "total": 57,
       "upside": 87,
       "thesis_total": 54,
       "verdict": "Match",
-      "momentum": "29",
+      "momentum": "31",
       "nearest": "Teachmint",
       "nearest_reason": "same space: learning; same users: bharat"
     },
     {
-      "name": "Kavana - AI Chat Stories",
-      "one_line": "Kavana is an AI interactive story app where you do not read the story, you are in it",
-      "priority": 45.6,
-      "total": 60,
-      "upside": 80,
-      "thesis_total": 23,
-      "verdict": "Match",
-      "momentum": "49",
-      "nearest": "Pocket FM",
-      "nearest_reason": "serial fiction, but you play it instead of listening"
-    },
-    {
       "name": "Eaze App: Talk & Feel better",
       "one_line": "Eaze: Your Safe Space for Support Eaze is a dedicated emotional wellness platform designed for anyone seeking a compassionate ear\u2026",
-      "priority": 43.8,
+      "priority": 45.2,
       "total": 54,
       "upside": 84,
       "thesis_total": 51,
       "verdict": "Match",
-      "momentum": "23",
+      "momentum": "28",
       "nearest": "ShareChat",
       "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
+    },
+    {
+      "name": "Kavana - AI Chat Stories",
+      "one_line": "Kavana is an AI interactive story app where you do not read the story, you are in it",
+      "priority": 45.1,
+      "total": 60,
+      "upside": 80,
+      "thesis_total": 23,
+      "verdict": "Match",
+      "momentum": "47",
+      "nearest": "Pocket FM",
+      "nearest_reason": "serial fiction, but you play it instead of listening"
     },
     {
       "name": "Hola: Talk It Out with AI",
@@ -176,12 +176,12 @@
   "rivals": [
     {
       "name": "Disha: AI Health Coach",
-      "priority": 62.1,
+      "priority": 63.5,
       "competes_with": "SuperLiving"
     },
     {
       "name": "PeerUp: English Speaking App",
-      "priority": 52.8,
+      "priority": 52.6,
       "competes_with": "Stimuler"
     },
     {
@@ -190,28 +190,28 @@
       "competes_with": "Oolka"
     },
     {
-      "name": "TalkDrill: English Speaking AI",
-      "priority": 44.1,
-      "competes_with": "Stimuler"
-    },
-    {
       "name": "SaveSage\u00ae: Credit Card Points",
-      "priority": 44.0,
+      "priority": 45.5,
       "competes_with": "Oolka"
     },
     {
       "name": "WealthQ",
-      "priority": 43.4,
+      "priority": 44.4,
       "competes_with": "Zomint"
     },
     {
+      "name": "TalkDrill: English Speaking AI",
+      "priority": 44.0,
+      "competes_with": "Stimuler"
+    },
+    {
       "name": "PowerUp Money: Mutual Funds",
-      "priority": 41.4,
+      "priority": 41.3,
       "competes_with": "Zomint"
     },
     {
       "name": "ScoreUp: Credit Score Builder",
-      "priority": 39.9,
+      "priority": 40.7,
       "competes_with": "Oolka"
     },
     {
@@ -221,7 +221,7 @@
     },
     {
       "name": "NutriScan: Diet & Health Coach",
-      "priority": 38.6,
+      "priority": 38.7,
       "competes_with": "SuperLiving"
     }
   ]
