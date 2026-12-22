@@ -144,6 +144,8 @@ sources:
 
   filings:
     enabled: true
+    fetch: false             # BSE doesn't answer GitHub's servers (tried 22 Dec 2026), so filings are read in a browser and
+                             # added to data/filings_seed.csv. Set to true to run the collector from your own computer.
     window_days: 10          # overlaps on purpose: the letter can follow the first notice by a week
     # Listed consumer internet companies and their BSE codes. Each code was checked against the name BSE returns.
     companies: {Eternal: 543320, Swiggy: 544285, Meesho: 544632, Nykaa: 543384, Paytm: 543396, Policybazaar: 543390, Delhivery: 543529,
