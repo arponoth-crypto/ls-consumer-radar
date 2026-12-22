@@ -15,7 +15,7 @@
       "company": "Trackk",
       "signal": "app release",
       "signal_day": "2022-08-18",
-      "announced": "2026-05-20",
+      "announced": "2026-05-18",
       "in_by": "2026-02-19",
       "in_source": "Inc42 cap table as of 19 Feb 2026",
       "before_announcement": 45.0,
@@ -71,11 +71,11 @@
       "signal": "founder's exit in the news",
       "signal_day": "2023-08-26",
       "announced": "2024-04-19",
-      "in_by": "2023-10-27",
-      "in_source": "Nominee director appointment (Tofler)",
+      "in_by": "2023-10-20",
+      "in_source": "Nominee director appointed in October 2023 (20th per TheCompanyCheck, 27th per Tofler)",
       "before_announcement": 7.8,
-      "before_in": 2.0,
-      "margin": -6.0
+      "before_in": 1.8,
+      "margin": -6.2
     },
     {
       "company": "Bachatt",
