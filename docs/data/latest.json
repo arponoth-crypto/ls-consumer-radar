@@ -4,23 +4,23 @@
   "sources": {
     "App Store": {
       "state": "ok",
-      "text": "1995 apps"
+      "text": "1992 apps"
     },
     "Google Play": {
       "state": "ok",
-      "text": "1058 apps"
+      "text": "1043 apps"
     },
     "Funding news": {
       "state": "ok",
-      "text": "238 rounds from 329 headlines"
+      "text": "237 rounds from 327 headlines"
     },
     "Exit watch": {
       "state": "ok",
       "text": "4 departures from 92 headlines"
     },
     "Exchange filings": {
-      "state": "failed",
-      "text": "failed (RuntimeError)"
+      "state": "ok",
+      "text": "74 exits, read by hand"
     },
     "Launches": {
       "state": "ok",
@@ -28,11 +28,11 @@
     },
     "Triage": {
       "state": "ok",
-      "text": "82 new or changed"
+      "text": "68 new or changed"
     },
     "Play details": {
       "state": "ok",
-      "text": "189 apps"
+      "text": "215 apps"
     },
     "YouTube": {
       "state": "skipped",
@@ -52,7 +52,7 @@
     },
     "Scoring": {
       "state": "ok",
-      "text": "2 scored (rules)"
+      "text": "1 scored (rules)"
     }
   },
   "top": [
@@ -83,7 +83,7 @@
     {
       "name": "AskPandit: AI Astrology Chat",
       "one_line": "\u2b50 AskPandit \u2013 AI Astrology App | Kundli, Horoscope & Predictions Unlock the power of AI Astrology with AskPandit \u2014 your smart\u2026",
-      "priority": 50.6,
+      "priority": 50.5,
       "total": 63,
       "upside": 93,
       "thesis_total": 42,
@@ -131,7 +131,7 @@
     {
       "name": "JEET AI: JEE & NEET AI Tutor",
       "one_line": "Jeet AI is your personal AI tutor for NEET, JEE and Foundation",
-      "priority": 48.2,
+      "priority": 48.3,
       "total": 57,
       "upside": 87,
       "thesis_total": 54,
@@ -143,12 +143,12 @@
     {
       "name": "Kavana - AI Chat Stories",
       "one_line": "Kavana is an AI interactive story app where you do not read the story, you are in it",
-      "priority": 45.4,
+      "priority": 45.6,
       "total": 60,
       "upside": 80,
       "thesis_total": 24,
       "verdict": "Match",
-      "momentum": "47",
+      "momentum": "48",
       "nearest": "Pocket FM",
       "nearest_reason": "serial fiction, but you play it instead of listening"
     },
@@ -209,14 +209,14 @@
       "competes_with": "Stimuler"
     },
     {
+      "name": "ScoreUp: Credit Score Builder",
+      "priority": 41.5,
+      "competes_with": "Oolka"
+    },
+    {
       "name": "PowerUp Money: Mutual Funds",
       "priority": 41.3,
       "competes_with": "Zomint"
-    },
-    {
-      "name": "ScoreUp: Credit Score Builder",
-      "priority": 40.7,
-      "competes_with": "Oolka"
     },
     {
       "name": "Otto Money: AI Wealth Advisor",
