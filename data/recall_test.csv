@@ -1,0 +1,35 @@
+sample,startup,first_round_news,app_released,old_list,people,apps_before,note
+fair,DevDham,2024-01-02,,no,no,no,
+fair,Mave Health,2024-04-03,,no,no,no,
+fair,Troovy,2024-04-04,,no,no,no,
+fair,SkinInspired,2024-07-15,,no,no,no,
+fair,Icanheal,2024-07-16,,no,no,no,
+fair,Ninecamp Ventures,2024-07-17,,no,no,no,
+fair,Lifetime Health,2024-07-18,2024-06-24,no,no,yes,app 24 days before the round
+fair,Tuco,2024-09-24,,no,no,no,
+fair,The Health Factory,2024-09-25,,no,no,no,
+fair,Flent,2024-09-25,,no,no,no,
+fair,First Coffee,2024-09-26,,no,no,no,
+fair,LehLah,2025-04-01,2022-10-17,no,no,yes,
+fair,Stance Health,2025-04-02,2026-03-10,no,no,no,app came after the round
+fair,InnerGize,2025-04-02,,no,no,no,
+fair,Alienkind,2025-04-04,,no,no,no,
+fair,Escape Plan,2025-07-22,,no,no,no,
+fair,Plazza,2025-09-27,2024-11-19,no,yes,yes,"Aman Priyadarshi, Zomato, in the news in 2023"
+fair,Frex,2025-12-08,,no,no,no,
+fair,Lumov Health,2025-12-08,,no,no,no,
+fair,NeoSapien,2025-12-11,2025-02-22,no,no,yes,seller name differs from the brand
+fair,The Stack,2026-01,,no,no,no,
+fair,Cent,2026-03-06,,yes,yes,no,"Anshul Khandelwal, Ola Electric CMO; common name, so only because he was already on my list"
+fair,LNGVTY,2026-07-20,,no,no,no,
+fair,Foundry,2026-10-13,,no,no,no,
+fair,Circle,2026-10-14,2026-07-17,no,no,yes,seller name differs from the brand
+lightspeed,Stable Money,2023-02-13,2023-07-31,no,no,no,app came after the round
+lightspeed,Emversity,2024-04-18,,yes,yes,no,"Vivek Sinha, Unacademy COO; common name"
+lightspeed,Slikk,2024-09-04,2024-08-25,no,no,yes,nine days before the first reported round
+lightspeed,Snabbit,2025-01-21,2024-09-05,no,no,yes,seller name differs from the brand
+lightspeed,Bachatt,2025-04-24,2025-03-13,no,no,yes,seller name differs from the brand
+lightspeed,Trackk,2025-08-12,2022-08-18,no,no,yes,seller name differs from the brand
+lightspeed,SuperLiving,2025-09-18,2025-02-08,no,no,yes,"sold under the founder's own name, so the register join alone would miss it"
+lightspeed,Oolka,2025-09-24,2024-04-04,yes,yes,yes,"Utkrishta Kumar, Meesho CXO; seller name differs from the brand"
+lightspeed,Zomint,2026-10-07,2026-09-22,no,no,yes,two weeks before the round
