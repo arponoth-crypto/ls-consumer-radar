@@ -12,7 +12,7 @@
   {% for c in top %}
   <tr data-ai="{{ 'yes' if c.ai else 'no' }}">
     <td>{{ loop.index }}</td>
-    <td><a href="c/{{ c.id }}.html"><b>{{ c.name }}</b></a> {% if c.ai %}<span class="pill ai">AI</span>{% endif %}{% if c.by_claude %} <span class="pill match">Reviewed by Claude</span>{% endif %}<br><span class="muted">{{ c.one_line }}</span></td>
+    <td><a href="c/{{ c.id }}.html"><b>{{ c.short }}</b></a> {% if c.ai %}<span class="pill ai">AI</span>{% endif %}{% if c.by_claude %} <span class="pill match">Reviewed by Claude</span>{% endif %}<br><span class="muted">{{ c.one_line }}</span></td>
     <td class="num"><b>{{ "%.0f"|format(c.priority) }}</b></td>
     <td class="num">{{ c.total }}{% if c.upside and c.upside > c.total %}<br><span class="muted">up to {{ c.upside }}</span>{% endif %}</td>
     <td class="num">{{ c.thesis_total }}{% if c.thesis.thin %}<br><span class="muted">thin evidence</span>{% endif %}</td>
@@ -24,6 +24,7 @@
   {% endfor %}
 </table></div>
 <p class="muted">All scores are out of 100. "Up to" is what the score could reach if the facts we couldn't find, usually the founders, turned out well. Scores come from simple rules unless marked "Reviewed by Claude". <a href="method.html">How it works</a>.</p>
+{% if held %}<p class="muted">Held back to keep the page varied (at most two per space): {% for c in held %}<a href="c/{{ c.id }}.html">{{ c.short }}</a> ({{ "%.0f"|format(c.priority) }}){% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
 
 {% if queue %}
 <h2>Worth a manual look</h2>
@@ -39,7 +40,7 @@
 <p class="muted">Press headlines from the last 90 days. In the lead-time test, exit news was the earliest signal for two of Lightspeed's founder bets.</p>
 <div class="scroll"><table>
   <tr><th>Date</th><th>Leaving</th><th>Next step</th><th>Headline</th></tr>
-  {% for e in exits %}<tr><td style="white-space:nowrap">{{ e.day or e.found }}</td><td>{{ e.company }}</td><td style="white-space:nowrap">{% if e.starting_up %}<span class="pill strong">starting up</span>{% else %}<span class="muted">not stated</span>{% endif %}</td><td><a href="{{ e.url }}">{{ e.title }}</a> <span class="muted">{{ e.publisher }}</span></td></tr>{% endfor %}
+  {% for e in exits %}<tr><td style="white-space:nowrap">{{ e.day or e.found }}</td><td>{{ e.company }}</td><td style="white-space:nowrap">{% if e.starting_up %}<span class="pill strong">starting up</span>{% else %}<span class="muted">not stated</span>{% endif %}</td><td><a href="{{ e.url }}">{{ e.title }}</a> <span class="muted">{{ e.publisher }}{% if e.outlets and e.outlets > 1 %} and {{ e.outlets - 1 }} more{% endif %}</span></td></tr>{% endfor %}
 </table></div>
 {% endif %}
 
@@ -53,7 +54,7 @@
 
 {% if heat %}
 <h2>Category heat</h2>
-<p class="muted">New apps per Play search term: released in the last 6 months against the 6 months before. Read it as direction, since Play returns only the top results for each term.</p>
+<p class="muted">New apps per search term on Google Play and the App Store: released in the last 6 months against the 6 months before. Read it as direction, since the stores return only the top results for each term.</p>
 <div class="scroll"><table>
   <tr><th>Search term</th><th class="num">Last 6 months</th><th class="num">6 months before</th><th>Newest</th></tr>
   {% for h in heat %}<tr><td>{{ h.term }}</td><td class="num">{{ h.new }}</td><td class="num">{{ h.before }}</td><td class="muted">{{ h.examples|join(", ") }}</td></tr>{% endfor %}
