@@ -4,19 +4,19 @@
   "sources": {
     "App Store": {
       "state": "ok",
-      "text": "1997 apps"
+      "text": "1996 apps"
     },
     "Google Play": {
       "state": "ok",
-      "text": "1068 apps"
+      "text": "1058 apps"
     },
     "Funding news": {
       "state": "ok",
-      "text": "242 rounds from 333 headlines"
+      "text": "18 rounds from 27 headlines"
     },
     "Exit watch": {
-      "state": "ok",
-      "text": "7 departures from 94 headlines"
+      "state": "failed",
+      "text": "failed (RuntimeError)"
     },
     "Launches": {
       "state": "ok",
@@ -24,11 +24,11 @@
     },
     "Triage": {
       "state": "ok",
-      "text": "2386 new or changed"
+      "text": "51 new or changed"
     },
     "Play details": {
       "state": "ok",
-      "text": "192 apps"
+      "text": "176 apps"
     },
     "YouTube": {
       "state": "skipped",
@@ -42,23 +42,39 @@
       "state": "ok",
       "text": "37 apps"
     },
+    "Claude reviews": {
+      "state": "ok",
+      "text": "6 added"
+    },
     "Scoring": {
       "state": "ok",
-      "text": "60 scored (rules)"
+      "text": "2 scored (rules)"
     }
   },
   "top": [
     {
-      "name": "PeerUp: English Speaking App",
-      "one_line": "Scared to speak English",
-      "priority": 52.0,
-      "total": 52,
-      "upside": 82,
-      "thesis_total": 62,
-      "verdict": "Match",
-      "momentum": "42",
-      "nearest": "Teachmint",
-      "nearest_reason": "same space: learning"
+      "name": "Tap Health: Blood Sugar Coach",
+      "one_line": "Tap Health is India's trusted blood sugar tracker and diabetes management app \u2014 designed for the 10 crore+ Indians living with\u2026",
+      "priority": 57.9,
+      "total": 77,
+      "upside": 77,
+      "thesis_total": 80,
+      "verdict": "Strong match",
+      "momentum": "10",
+      "nearest": "SuperLiving",
+      "nearest_reason": "AI coach for a health habit, but clinical: diabetes, not wellness"
+    },
+    {
+      "name": "August, Your 24/7 Health AI",
+      "one_line": "August is your personal, AI-powered healthcare companion designed to make your wellness journey simpler and more engaging",
+      "priority": 51.4,
+      "total": 72,
+      "upside": 92,
+      "thesis_total": 54,
+      "verdict": "Strong match",
+      "momentum": "21",
+      "nearest": "SuperLiving",
+      "nearest_reason": "AI health companion, now aimed at the US"
     },
     {
       "name": "AskPandit: AI Astrology Chat",
@@ -71,18 +87,6 @@
       "momentum": "42",
       "nearest": "ShareChat",
       "nearest_reason": "same space: social; same users: bharat, vernacular"
-    },
-    {
-      "name": "LeanR Fitness",
-      "one_line": "Leanr is a personal trainer and diet plan in one app, built for India",
-      "priority": 50.3,
-      "total": 53,
-      "upside": 83,
-      "thesis_total": 93,
-      "verdict": "Match",
-      "momentum": "4",
-      "nearest": null,
-      "nearest_reason": ""
     },
     {
       "name": "KnowBudy: AI Doubt Solver",
@@ -109,16 +113,40 @@
       "nearest_reason": ""
     },
     {
-      "name": "inXits: Mutual Fund",
-      "one_line": "About inXits inXits is India's intelligence-first wealth app, built by Ocean Finvest India Private Limited, a SEBI-Registered\u2026",
-      "priority": 45.3,
-      "total": 49,
-      "upside": 79,
-      "thesis_total": 80,
-      "verdict": "Weak match",
-      "momentum": "6",
-      "nearest": "Zomint",
-      "nearest_reason": "same space: wealth; same model (fintech); same users: metro"
+      "name": "novio: UPI Credit Card for All",
+      "one_line": "RuPay Credit Cards for Every UPI User From daily chai to groceries to movie tickets, now everyone uses UPI. While 45 crore+\u2026",
+      "priority": 48.5,
+      "total": 72,
+      "upside": 72,
+      "thesis_total": 57,
+      "verdict": "Strong match",
+      "momentum": "9",
+      "nearest": "Uni",
+      "nearest_reason": "cards for people banks turn away"
+    },
+    {
+      "name": "JEET AI: JEE & NEET AI Tutor",
+      "one_line": "Jeet AI is your personal AI tutor for NEET, JEE and Foundation",
+      "priority": 47.8,
+      "total": 57,
+      "upside": 87,
+      "thesis_total": 54,
+      "verdict": "Match",
+      "momentum": "29",
+      "nearest": "Teachmint",
+      "nearest_reason": "same space: learning; same users: bharat"
+    },
+    {
+      "name": "Kavana - AI Chat Stories",
+      "one_line": "Kavana is an AI interactive story app where you do not read the story, you are in it",
+      "priority": 45.6,
+      "total": 60,
+      "upside": 80,
+      "thesis_total": 23,
+      "verdict": "Match",
+      "momentum": "49",
+      "nearest": "Pocket FM",
+      "nearest_reason": "serial fiction, but you play it instead of listening"
     },
     {
       "name": "Eaze App: Talk & Feel better",
@@ -143,37 +171,18 @@
       "momentum": "0",
       "nearest": "ShareChat",
       "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
-    },
-    {
-      "name": "Kavana - AI Chat Stories",
-      "one_line": "Kavana is an AI interactive story app where you do not read the story, you are in it",
-      "priority": 42.8,
-      "total": 53,
-      "upside": 83,
-      "thesis_total": 23,
-      "verdict": "Match",
-      "momentum": "49",
-      "nearest": "Dpanda",
-      "nearest_reason": "same space: content; same users: metro"
-    },
-    {
-      "name": "Tap Health: Blood Sugar Coach",
-      "one_line": "Tap Health is India's trusted blood sugar tracker and diabetes management app \u2014 designed for the 10 crore+ Indians living with\u2026",
-      "priority": 40.6,
-      "total": 48,
-      "upside": 78,
-      "thesis_total": 61,
-      "verdict": "Weak match",
-      "momentum": "10",
-      "nearest": "SuperLiving",
-      "nearest_reason": "same space: health; both AI-first"
     }
   ],
   "rivals": [
     {
       "name": "Disha: AI Health Coach",
-      "priority": 51.8,
+      "priority": 62.1,
       "competes_with": "SuperLiving"
+    },
+    {
+      "name": "PeerUp: English Speaking App",
+      "priority": 52.8,
+      "competes_with": "Stimuler"
     },
     {
       "name": "FixMyScore : Credit Score App",
@@ -181,8 +190,13 @@
       "competes_with": "Oolka"
     },
     {
+      "name": "TalkDrill: English Speaking AI",
+      "priority": 44.1,
+      "competes_with": "Stimuler"
+    },
+    {
       "name": "SaveSage\u00ae: Credit Card Points",
-      "priority": 44.4,
+      "priority": 44.0,
       "competes_with": "Oolka"
     },
     {
