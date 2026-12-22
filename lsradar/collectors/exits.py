@@ -19,7 +19,7 @@ _START = re.compile(r"(own (venture|company|startup|start-up|firm|thing)|new (ve
 _SENIOR = re.compile(r"\b(ceo|coo|cto|cpo|cmo|cbo|cxo|cfo|chief|vp|svp|president|head|director|co-?founder|founding|"
                      r"general manager|top (exec|deck)|senior (exec|leader))", re.I)
 _NOT = re.compile(r"(venture (capital|partner|debt)|joint venture|fund(ing)? round|\braises\b|\bipo filing\b|\bjoins?\b|\bto join\b|"
-                  r"independent director|board (seat|member)|talent tracker|\bdigest\b|editor.s picks|top (stories|news)|round-?up|weekly)", re.I)
+                  r"independent director|board (seat|member)|talent tracker|\bdigest\b|\bshares?\b|\bstock\b|city exits|editor.s picks|top (stories|news)|round-?up|weekly)", re.I)
 
 
 def classify(title: str, companies: list[str]) -> tuple[str, bool] | None:
@@ -43,7 +43,7 @@ def classify(title: str, companies: list[str]) -> tuple[str, bool] | None:
     return None
 
 
-_ROLES = [("ceo", r"\b(ceo|chief executive|new boss|managing director)\b"), ("cto", r"\b(cto|technology officer|tech chief)\b"),
+_ROLES = [("ceo", r"\b(ceo|chief executive|new boss|managing director|(india|group|global) chief|chief [A-Z][a-z]+ [A-Z])"), ("cto", r"\b(cto|technology officer|tech chief)\b"),
           ("cfo", r"\b(cfo|finance (chief|officer))\b"), ("coo", r"\b(coo|operating officer)\b"), ("cmo", r"\b(cmo|marketing)\b"),
           ("cpo", r"\b(cpo|product (head|officer|chief))\b"), ("ai", r"\bai (head|chief)\b"), ("cbo", r"\b(cbo|business officer)\b"),
           ("cofounder", r"\bco-?founder\b")]
@@ -60,6 +60,11 @@ def group(found: list[dict]) -> list[dict]:
             names = [n for n in _NAME.findall(f["title"]) if n.split()[0].lower() not in f["company"].lower().split()]
             role = names[0] if names else f["title"]
         groups.setdefault((f["company"], role), []).append(f)
+    for key in [k for k in groups if k[1] not in dict(_ROLES)]:  # "Kalyan Krishnamurthy exits Flipkart" has no job title
+        home = next((k for k in groups if k[0] == key[0] and k != key and k[1] in dict(_ROLES)
+                     and any(key[1] in x["title"] for x in groups[k])), None)
+        if home:
+            groups[home] += groups.pop(key)
     out = []
     for items in groups.values():
         items.sort(key=lambda x: (not x["starting_up"], not _NAME.search(x["title"]), len(x["title"])))
