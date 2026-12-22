@@ -1,0 +1,168 @@
+{
+  "day": "2026-12-22",
+  "demo": false,
+  "sources": {
+    "App Store": {
+      "state": "ok",
+      "text": "199 apps"
+    },
+    "Google Play": {
+      "state": "ok",
+      "text": "1052 apps"
+    },
+    "Funding news": {
+      "state": "ok",
+      "text": "20 rounds from 27 headlines"
+    },
+    "Exit watch": {
+      "state": "ok",
+      "text": "97 headlines"
+    },
+    "Triage": {
+      "state": "ok",
+      "text": "957 new or changed"
+    },
+    "Play details": {
+      "state": "ok",
+      "text": "283 apps"
+    },
+    "YouTube": {
+      "state": "skipped",
+      "text": "no key"
+    },
+    "Web search": {
+      "state": "skipped",
+      "text": "no key"
+    },
+    "Reviews": {
+      "state": "ok",
+      "text": "0 apps"
+    },
+    "Scoring": {
+      "state": "ok",
+      "text": "25 scored (rules)"
+    }
+  },
+  "top": [
+    {
+      "name": "Bhagavad Gita For All | Video",
+      "one_line": "World's First & Only Video-Based Bhagavad Gita\nIn Hindi & English | #1 Bhagavad Gita App -",
+      "priority": 41.2,
+      "total": 55,
+      "upside": 97,
+      "thesis_total": 37,
+      "verdict": "Match",
+      "momentum": "18",
+      "nearest": "ShareChat",
+      "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
+    },
+    {
+      "name": "Claude by Anthropic",
+      "one_line": "Meet Claude, your AI problem solver and thinking partner",
+      "priority": 36.1,
+      "total": 44,
+      "upside": 86,
+      "thesis_total": 36,
+      "verdict": "Weak match",
+      "momentum": "18",
+      "nearest": "Zomint",
+      "nearest_reason": "same users: metro"
+    },
+    {
+      "name": "Streaks",
+      "one_line": "STREAKS",
+      "priority": 33.9,
+      "total": 39,
+      "upside": 81,
+      "thesis_total": 37,
+      "verdict": "Weak match",
+      "momentum": "17",
+      "nearest": "SuperLiving",
+      "nearest_reason": "same space: health, wellness"
+    },
+    {
+      "name": "Sticker Babai: Telugu Stickers",
+      "one_line": "The App features most of the funny and famous dialogues from Telugu Movies and must app fo",
+      "priority": 33.5,
+      "total": 48,
+      "upside": 90,
+      "thesis_total": 24,
+      "verdict": "Weak match",
+      "momentum": "17",
+      "nearest": "Seekho",
+      "nearest_reason": "same space: video; same users: bharat, vernacular"
+    },
+    {
+      "name": "iTablaPro",
+      "one_line": "Come sit down for a session with our Tabla Pro",
+      "priority": 31.3,
+      "total": 43,
+      "upside": 85,
+      "thesis_total": 24,
+      "verdict": "Weak match",
+      "momentum": "18",
+      "nearest": "Trackk",
+      "nearest_reason": "same users: genz"
+    },
+    {
+      "name": "Procreate Pocket",
+      "one_line": "App of the Year winner Procreate Pocket is the most feature-packed and versatile art app e",
+      "priority": 29.6,
+      "total": 39,
+      "upside": 81,
+      "thesis_total": 24,
+      "verdict": "Weak match",
+      "momentum": "18",
+      "nearest": "Teachmint",
+      "nearest_reason": "same space: learning"
+    },
+    {
+      "name": "BharatPe",
+      "one_line": "BharatPe",
+      "priority": 29.2,
+      "total": 48,
+      "upside": 80,
+      "thesis_total": 16,
+      "verdict": "Weak match",
+      "momentum": "10",
+      "nearest": "ShareChat",
+      "nearest_reason": "same model (platform); same users: bharat, vernacular"
+    },
+    {
+      "name": "Shadowrocket",
+      "one_line": "Rule based proxy utility client for iPhone/iPad",
+      "priority": 28.3,
+      "total": 39,
+      "upside": 81,
+      "thesis_total": 20,
+      "verdict": "Weak match",
+      "momentum": "19",
+      "nearest": "Dpanda",
+      "nearest_reason": "same users: metro"
+    },
+    {
+      "name": "Official DVSA Theory Test Kit",
+      "one_line": "Pass your Theory Test first time in 2027 using the ONLY OFFICIAL DVSA Theory Test Kit",
+      "priority": 27.9,
+      "total": 44,
+      "upside": 86,
+      "thesis_total": 13,
+      "verdict": "Weak match",
+      "momentum": "18",
+      "nearest": "Teachmint",
+      "nearest_reason": "same space: learning"
+    },
+    {
+      "name": "TypeDraw: Your Notebook",
+      "one_line": "TypeDraw brings the joy and simplicity of a paper notebook into the digital world, with sm",
+      "priority": 27.3,
+      "total": 37,
+      "upside": 79,
+      "thesis_total": 20,
+      "verdict": "Weak match",
+      "momentum": "18",
+      "nearest": "Snabbit",
+      "nearest_reason": "same model (ops service); same users: metro"
+    }
+  ]
+}

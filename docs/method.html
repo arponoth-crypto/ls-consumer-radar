@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method · Consumer radar</title>
+<style>
+  :root { --ink:#1b1f24; --quiet:#5b6470; --line:#e3e6ea; --bg:#fbfbfa; --accent:#2f6fd6; --good:#1f8a4c; --warn:#b26b00; --bad:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1040px; margin:0 auto; padding:28px 20px 60px; }
+  header.top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:18px; }
+  header.top h1 { font-size:22px; margin:0; }
+  header.top nav a { margin-left:14px; color:var(--quiet); text-decoration:none; }
+  header.top nav a:hover { color:var(--accent); }
+  .sub { color:var(--quiet); margin:4px 0 0; }
+  .banner { background:#fff4d6; border:1px solid #f0d58a; padding:10px 14px; border-radius:8px; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12.5px; color:var(--quiet); font-weight:600; background:#f6f7f8; }
+  tr:last-child td { border-bottom:none; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  a { color:var(--accent); }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line); color:var(--quiet); white-space:nowrap; }
+  .pill.strong { border-color:var(--good); color:var(--good); }
+  .pill.match { border-color:var(--accent); color:var(--accent); }
+  .pill.ai { border-color:#7a4cc2; color:#7a4cc2; }
+  .status { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+  .status span { font-size:12.5px; padding:3px 9px; border-radius:6px; background:#fff; border:1px solid var(--line); }
+  .status .ok { color:var(--good); } .status .fail { color:var(--bad); } .status .skip { color:var(--quiet); }
+  h2 { font-size:17px; margin:28px 0 10px; }
+  .muted { color:var(--quiet); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+  .big { font-size:30px; font-weight:700; }
+  label.filter { font-size:13px; color:var(--quiet); }
+  ul.tight { margin:6px 0; padding-left:18px; }
+  .scroll { overflow-x:auto; }
+  footer { margin-top:40px; color:var(--quiet); font-size:12.5px; border-top:1px solid var(--line); padding-top:12px; }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div>
+    <h1><a href="index.html" style="color:inherit;text-decoration:none">Consumer radar</a></h1>
+    <p class="sub">Indian consumer startups Lightspeed India might want to meet. An independent project by Anirudh Ponoth, not affiliated with Lightspeed.</p>
+  </div>
+  <nav><a href="index.html">Board</a><a href="method.html">Method</a><a href="digest/index.html">Digests</a></nav>
+</header>
+
+
+<h2 style="margin-top:6px">How it works</h2>
+<p>A free scheduled job runs every morning. It reads India App Store charts, Google Play listings and reviews, Indian funding news, and press reports of senior people leaving big consumer companies. It merges sightings of the same company, drops brands, incumbents and foreign apps, and gives the rest three separate scores.</p>
+<table>
+  <tr><th>Score</th><th>Question it answers</th><th class="num">Weight in the ranking</th></tr>
+  <tr><td><b>Looks like past deals</b></td><td>How closely does it resemble the 24 Indian consumer companies Lightspeed backed since 2016?</td><td class="num">45%</td></tr>
+  <tr><td><b>Fits what they want now</b></td><td>Does it match what Lightspeed India's partners have written and said in 2026?</td><td class="num">35%</td></tr>
+  <tr><td><b>Momentum</b></td><td>Is it growing, shipping and getting reviewed faster than others right now?</td><td class="num">20%</td></tr>
+</table>
+<p class="muted">The weights are my judgment, not a fitted model. 24 deals are far too few to train one.</p>
+
+<h2>Would it have been early enough?</h2>
+<p>Announcement dates flatter every sourcing tool, because investors meet founders long before the news. SuperLiving's founder said on <a href="https://www.youtube.com/watch?v=B1LDJF7UuUg">Lightspeed's own show</a> that they had been talking for almost 8 months before the Series A. So for each recent deal I checked whether the first findable trace came more than 8 months before the round.</p>
+<div class="scroll"><table>
+  <tr><th>Deal</th><th>First findable trace</th><th class="num">Months before the news</th><th class="num">Margin on an 8-month head start</th></tr>
+  <tr><td>Seekho</td><td>app release, 2020-07-16</td><td class="num">53.1</td><td class="num"><b style="color:var(--good)">+45.1</b></td></tr><tr><td>Trackk</td><td>app release, 2022-08-18</td><td class="num">45.0</td><td class="num"><b style="color:var(--good)">+34.1</b></td></tr><tr><td>SuperLiving</td><td>app release, 2025-02-08</td><td class="num">16.5</td><td class="num"><b style="color:var(--good)">+8.5</b></td></tr><tr><td>Oolka</td><td>founder&#39;s exit in the news, 2023-10-17</td><td class="num">23.3</td><td class="num"><b style="color:var(--good)">+1.5</b></td></tr><tr><td>Snabbit</td><td>app release, 2024-09-05</td><td class="num">8.7</td><td class="num"><b style="color:var(--good)">+0.7</b></td></tr><tr><td>Slikk</td><td>app release, 2024-08-25</td><td class="num">6.7</td><td class="num"><b style="color:var(--bad)">-1.3</b></td></tr><tr><td>Emversity</td><td>founder&#39;s exit in the news, 2023-08-26</td><td class="num">7.8</td><td class="num"><b style="color:var(--bad)">-6.0</b></td></tr><tr><td>Bachatt</td><td>app release, 2025-03-13</td><td class="num">1.4</td><td class="num"><b style="color:var(--bad)">-6.6</b></td></tr><tr><td>Zomint</td><td>app release, 2026-09-22</td><td class="num">0.5</td><td class="num"><b style="color:var(--bad)">-7.5</b></td></tr><tr><td>Sumosave</td><td><span class="muted">nothing dated</span></td><td class="num">-</td><td class="num">-</td></tr>
+</table></div>
+<p><b>7 of 9</b> left a trace 6+ months before the announcement. Only <b>5 of 9</b> did so before Lightspeed's likely first conversation. The misses are mostly founder bets with little or nothing public before the round, which is why the radar now watches exits too.</p>
+<p class="muted">Findable is not the same as noticed: a new app sits among thousands. The 8 months comes from one founder's memory of one deal. Where a filing or cap table shows Lightspeed was in before the announcement, that earlier date is used; Oolka's (July 2024) comes from a single job listing I couldn't confirm.</p>
+
+<h2>Score 1: looks like past deals (rubric c3e7299616)</h2>
+<div class="scroll"><table>
+  <tr><th>Criterion</th><th class="num">Max</th><th>Levels</th></tr>
+  <tr><td>Founder pedigree</td><td class="num">25</td><td><ul class="tight"><li><b>25</b>: Repeat founder with an exit</li><li><b>20</b>: Senior operator at a scaled Indian consumer company</li><li><b>15</b>: Investor turned founder</li><li><b>12</b>: Domain expert, creator with an audience, or mid-level operator at a scaled consumer app</li><li><b>5</b>: First-time founder, or background not public</li></ul></td></tr><tr><td>Round timing</td><td class="num">15</td><td><ul class="tight"><li><b>15</b>: Small first round ($0.2-3M from angels or micro-funds) in the last 2-9 months</li><li><b>12</b>: Earlier round led by a tier-1 fund</li><li><b>10</b>: No outside round, but a strong founder</li><li><b>5</b>: No round and founder unknown</li></ul></td></tr><tr><td>Who it serves</td><td class="num">15</td><td><ul class="tight"><li><b>15</b>: Bharat, Tier-2+, vernacular or underserved users</li><li><b>10</b>: Gen Z, or global from day one</li><li><b>6</b>: Metro mass market</li></ul></td></tr><tr><td>Traction speed</td><td class="num">20</td><td><ul class="tight"><li><b>20</b>: 1M+ users or 100k+ paying within about 12-20 months, or 30%+ weekly organic growth</li><li><b>12</b>: Live with clear early traction</li><li><b>8</b>: Traction not public</li><li><b>4</b>: Pre-launch or beta</li></ul></td></tr><tr><td>New behaviour or category</td><td class="num">10</td><td><ul class="tight"><li><b>10</b>: Creates a category (India&#39;s first...)</li><li><b>5</b>: A better version of something that exists</li><li><b>0</b>: Copycat</li></ul></td></tr><tr><td>Non-linear model, not a brand</td><td class="num">10</td><td><ul class="tight"><li><b>10</b>: App, platform, marketplace or fintech distribution</li><li><b>8</b>: Operations-heavy full-stack service</li><li><b>4</b>: Owned retail</li><li><b>0</b>: Consumer brand</li></ul></td></tr><tr><td>AI-native</td><td class="num">5</td><td><ul class="tight"><li><b>5</b>: AI is the product</li><li><b>2</b>: AI is a feature</li><li><b>0</b>: No AI</li></ul></td></tr>
+</table></div>
+
+<p>Scored by hand, Lightspeed's ten 2024-26 consumer deals average <b>64.9</b>, against <b>44.0</b> for 14 similar startups from the same years that other investors backed. Nine of ten Lightspeed deals passed 50, and three of the 14 others. <b>This was not blind:</b> the rubric was built from Lightspeed's deals, so treat it as a sanity check and not proof.</p>
+
+
+<h2>Score 2: fits what they want now</h2>
+<div class="scroll"><table>
+  <tr><th>What to look for</th><th class="num">Max</th><th>Why</th></tr>
+  <tr><td>AI is the product</td><td class="num">25</td><td>The new India fund is reported to be dedicated to AI companies, so a non-AI company starts behind. <a href="https://techcrunch.com/2026/09/24/lightspeed-targets-250m-for-new-india-fund-focusing-on-early-stage-ai/">source</a></td></tr><tr><td>Does the job for the user</td><td class="num">15</td><td>They favour products that act for the user (send the letter, book the test, coach the plan) over ones that only inform. <a href="https://lsip.substack.com/p/partnering-with-oolka">source</a></td></tr><tr><td>Built for Bharat, not translated</td><td class="num">15</td><td>Indian-language, voice-first products for people outside the top 10%, designed from scratch. <a href="https://lsip.substack.com/p/building-for-indias-next-300-million">source</a></td></tr><tr><td>Fits how people earn</td><td class="num">10</td><td>Small, frequent prices suit users without a monthly salary. <a href="https://lsip.substack.com/p/building-for-indias-next-300-million">source</a></td></tr><tr><td>In a space they are writing about</td><td class="num">10</td><td>Health, learning, content, and fintech beyond payments and broking come up again and again. <a href="https://lsip.substack.com/p/india-fintech-field-notes">source</a></td></tr><tr><td>People come back (from reviews)</td><td class="num">15</td><td>Their SuperLiving memo called rising retention and time spent the strongest signal. Retention isn&#39;t public, so this counts reviewers who describe regular use. <a href="https://lsip.substack.com/p/the-investment-memo-superliving">source</a></td></tr><tr><td>Users report a result (from reviews)</td><td class="num">10</td><td>They ask what outcome a company owns. This counts reviewers who name a concrete result. <a href="https://lsip.substack.com/p/indias-ai-health-opportunity-starts">source</a></td></tr>
+</table></div>
+<p class="muted">Checks that can't be made, such as habit when an app has few reviews, are left out of the total and not counted as zero.</p>
+
+<h2>What I chose not to score</h2>
+<ul class="tight">
+  <li><b>College.</b> Research on 4,500 founder profiles found wrongly picked founders had higher education prestige than rightly picked ones. <a href="https://vela.partners/blog/how-vcs-use-ai-to-find-startups">source</a></li>
+  <li><b>Follower counts and media attention</b>, for the same reason: they find people who are easy to find.</li>
+  <li><b>Missing facts.</b> An unknown founder shows as a range ("up to 82"), not as a weak founder.</li>
+</ul>
+
+<h2>Keeping it honest</h2>
+<p>The first day a company reaches the top 10, it goes into <code>data/ledger.csv</code> and the git history fixes the date. If it raises later, the ledger records how many months later. After a year that will say more than any back-test.</p>
+
+<h2>Limits</h2>
+<ul class="tight">
+  <li>Reviews are a stand-in for retention, which only the company knows. 100 reviews is a small, self-selected sample.</li>
+  <li>Founders are the biggest part of the pattern score and the hardest thing to find automatically, so the shortlist needs a person.</li>
+  <li>Google Play has no official API. The collector reads public pages slowly and could break if they change.</li>
+  <li>People who haven't announced anything are never listed here. That part of the work stays private.</li>
+</ul>
+
+<footer>Built by Anirudh Ponoth. Scores use public information to compare companies with Lightspeed India's past consumer deals and published thesis; they are not predictions or investment advice. Not affiliated with Lightspeed.</footer>
+</main>
+</body>
+</html>

@@ -1,5 +1,230 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Consumer radar</title></head>
-<body style="font-family:system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px">
-<h1>Consumer radar</h1><p>The first daily run hasn't finished yet. This page is replaced by the board after it does.</p>
-<p>An independent project by Anirudh Ponoth. Not affiliated with Lightspeed.</p>
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consumer radar for Lightspeed India</title>
+<style>
+  :root { --ink:#1b1f24; --quiet:#5b6470; --line:#e3e6ea; --bg:#fbfbfa; --accent:#2f6fd6; --good:#1f8a4c; --warn:#b26b00; --bad:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1040px; margin:0 auto; padding:28px 20px 60px; }
+  header.top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:18px; }
+  header.top h1 { font-size:22px; margin:0; }
+  header.top nav a { margin-left:14px; color:var(--quiet); text-decoration:none; }
+  header.top nav a:hover { color:var(--accent); }
+  .sub { color:var(--quiet); margin:4px 0 0; }
+  .banner { background:#fff4d6; border:1px solid #f0d58a; padding:10px 14px; border-radius:8px; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12.5px; color:var(--quiet); font-weight:600; background:#f6f7f8; }
+  tr:last-child td { border-bottom:none; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  a { color:var(--accent); }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line); color:var(--quiet); white-space:nowrap; }
+  .pill.strong { border-color:var(--good); color:var(--good); }
+  .pill.match { border-color:var(--accent); color:var(--accent); }
+  .pill.ai { border-color:#7a4cc2; color:#7a4cc2; }
+  .status { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+  .status span { font-size:12.5px; padding:3px 9px; border-radius:6px; background:#fff; border:1px solid var(--line); }
+  .status .ok { color:var(--good); } .status .fail { color:var(--bad); } .status .skip { color:var(--quiet); }
+  h2 { font-size:17px; margin:28px 0 10px; }
+  .muted { color:var(--quiet); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+  .big { font-size:30px; font-weight:700; }
+  label.filter { font-size:13px; color:var(--quiet); }
+  ul.tight { margin:6px 0; padding-left:18px; }
+  .scroll { overflow-x:auto; }
+  footer { margin-top:40px; color:var(--quiet); font-size:12.5px; border-top:1px solid var(--line); padding-top:12px; }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div>
+    <h1><a href="index.html" style="color:inherit;text-decoration:none">Consumer radar</a></h1>
+    <p class="sub">Indian consumer startups Lightspeed India might want to meet. An independent project by Anirudh Ponoth, not affiliated with Lightspeed.</p>
+  </div>
+  <nav><a href="index.html">Board</a><a href="method.html">Method</a><a href="digest/index.html">Digests</a></nav>
+</header>
+
+
+<p>Run of <b>2026-12-22</b>, finished 14:58 IST. 1195 companies tracked, 872 eligible, 25 scored today.</p>
+<div class="status">
+  <span class="ok">App Store: 199 apps</span><span class="ok">Google Play: 1052 apps</span><span class="ok">Funding news: 20 rounds from 27 headlines</span><span class="ok">Exit watch: 97 headlines</span><span class="ok">Triage: 957 new or changed</span><span class="ok">Play details: 283 apps</span><span class="skip">YouTube: no key</span><span class="skip">Web search: no key</span><span class="ok">Reviews: 0 apps</span><span class="ok">Scoring: 25 scored (rules)</span>
+</div>
+
+<h2>Today's top 10</h2>
+<label class="filter"><input type="checkbox" id="aiOnly"> Consumer AI only</label>
+<div class="scroll"><table id="board">
+  <tr><th>#</th><th>Company</th><th class="num">Priority</th><th class="num">Looks like past deals</th><th class="num">Fits what they want now</th><th class="num">Momentum</th><th>Closest past deal</th></tr>
+  
+  <tr data-ai="no">
+    <td>1</td>
+    <td><a href="c/13.html"><b>Bhagavad Gita For All | Video</b></a> <br><span class="muted">World&#39;s First &amp; Only Video-Based Bhagavad Gita
+In Hindi &amp; English | #1 Bhagavad Gita App -</span></td>
+    <td class="num"><b>41</b></td>
+    <td class="num">55<br><span class="muted">up to 97</span></td>
+    <td class="num">37</td>
+    <td class="num">18</td>
+    <td><b>ShareChat</b><br><span class="muted">same space: social; same model (platform); same users: bharat, vernacular</span></td>
+  </tr>
+  
+  <tr data-ai="yes">
+    <td>2</td>
+    <td><a href="c/9.html"><b>Claude by Anthropic</b></a> <span class="pill ai">AI</span><br><span class="muted">Meet Claude, your AI problem solver and thinking partner</span></td>
+    <td class="num"><b>36</b></td>
+    <td class="num">44<br><span class="muted">up to 86</span></td>
+    <td class="num">36</td>
+    <td class="num">18</td>
+    <td><b>Zomint</b><br><span class="muted">same users: metro</span></td>
+  </tr>
+  
+  <tr data-ai="no">
+    <td>3</td>
+    <td><a href="c/115.html"><b>Streaks</b></a> <br><span class="muted">STREAKS</span></td>
+    <td class="num"><b>34</b></td>
+    <td class="num">39<br><span class="muted">up to 81</span></td>
+    <td class="num">37</td>
+    <td class="num">17</td>
+    <td><b>SuperLiving</b><br><span class="muted">same space: health, wellness</span></td>
+  </tr>
+  
+  <tr data-ai="no">
+    <td>4</td>
+    <td><a href="c/113.html"><b>Sticker Babai: Telugu Stickers</b></a> <br><span class="muted">The App features most of the funny and famous dialogues from Telugu Movies and must app fo</span></td>
+    <td class="num"><b>34</b></td>
+    <td class="num">48<br><span class="muted">up to 90</span></td>
+    <td class="num">24</td>
+    <td class="num">17</td>
+    <td><b>Seekho</b><br><span class="muted">same space: video; same users: bharat, vernacular</span></td>
+  </tr>
+  
+  <tr data-ai="no">
+    <td>5</td>
+    <td><a href="c/112.html"><b>iTablaPro</b></a> <br><span class="muted">Come sit down for a session with our Tabla Pro</span></td>
+    <td class="num"><b>31</b></td>
+    <td class="num">43<br><span class="muted">up to 85</span></td>
+    <td class="num">24</td>
+    <td class="num">18</td>
+    <td><b>Trackk</b><br><span class="muted">same users: genz</span></td>
+  </tr>
+  
+  <tr data-ai="no">
+    <td>6</td>
+    <td><a href="c/110.html"><b>Procreate Pocket</b></a> <br><span class="muted">App of the Year winner Procreate Pocket is the most feature-packed and versatile art app e</span></td>
+    <td class="num"><b>30</b></td>
+    <td class="num">39<br><span class="muted">up to 81</span></td>
+    <td class="num">24</td>
+    <td class="num">18</td>
+    <td><b>Teachmint</b><br><span class="muted">same space: learning</span></td>
+  </tr>
+  
+  <tr data-ai="no">
+    <td>7</td>
+    <td><a href="c/1179.html"><b>BharatPe</b></a> <br><span class="muted">BharatPe</span></td>
+    <td class="num"><b>29</b></td>
+    <td class="num">48<br><span class="muted">up to 80</span></td>
+    <td class="num">16</td>
+    <td class="num">10</td>
+    <td><b>ShareChat</b><br><span class="muted">same model (platform); same users: bharat, vernacular</span></td>
+  </tr>
+  
+  <tr data-ai="no">
+    <td>8</td>
+    <td><a href="c/106.html"><b>Shadowrocket</b></a> <br><span class="muted">Rule based proxy utility client for iPhone/iPad</span></td>
+    <td class="num"><b>28</b></td>
+    <td class="num">39<br><span class="muted">up to 81</span></td>
+    <td class="num">20</td>
+    <td class="num">19</td>
+    <td><b>Dpanda</b><br><span class="muted">same users: metro</span></td>
+  </tr>
+  
+  <tr data-ai="no">
+    <td>9</td>
+    <td><a href="c/111.html"><b>Official DVSA Theory Test Kit</b></a> <br><span class="muted">Pass your Theory Test first time in 2027 using the ONLY OFFICIAL DVSA Theory Test Kit</span></td>
+    <td class="num"><b>28</b></td>
+    <td class="num">44<br><span class="muted">up to 86</span></td>
+    <td class="num">13</td>
+    <td class="num">18</td>
+    <td><b>Teachmint</b><br><span class="muted">same space: learning</span></td>
+  </tr>
+  
+  <tr data-ai="no">
+    <td>10</td>
+    <td><a href="c/109.html"><b>TypeDraw: Your Notebook</b></a> <br><span class="muted">TypeDraw brings the joy and simplicity of a paper notebook into the digital world, with sm</span></td>
+    <td class="num"><b>27</b></td>
+    <td class="num">37<br><span class="muted">up to 79</span></td>
+    <td class="num">20</td>
+    <td class="num">18</td>
+    <td><b>Snabbit</b><br><span class="muted">same model (ops service); same users: metro</span></td>
+  </tr>
+  
+</table></div>
+<p class="muted">All scores are out of 100. "Up to" is what the score could reach if the facts we couldn't find, usually the founders, turned out well. Scores come from simple rules unless marked "Reviewed by Claude". <a href="method.html">How it works</a>.</p>
+
+
+<h2>Worth a manual look</h2>
+<p class="muted">These score low only because the founder or funding history isn't public. A few minutes on LinkedIn could move them up.</p>
+<div class="scroll"><table>
+  <tr><th>Company</th><th class="num">Now</th><th class="num">Up to</th><th class="num">Fits what they want now</th></tr>
+  <tr><td><a href="c/116.html"><b>Prompts AI - AI Tools</b></a><br><span class="muted">&#34;Prompts&#34; is an artificial intelligence-powered application that offers a variety of promp</span></td><td class="num">41</td><td class="num">83</td><td class="num">13</td></tr><tr><td><a href="c/107.html"><b>Cashbook-Daily expense tracker</b></a><br><span class="muted">Cashbook is a pocket ledger for iPhone and iPad—log in seconds, understand your month at a</span></td><td class="num">39</td><td class="num">81</td><td class="num">16</td></tr><tr><td><a href="c/100.html"><b>ROLLIE&#39;S: 35mm Film Camera</b></a><br><span class="muted">A little camera shop in your pocket</span></td><td class="num">39</td><td class="num">81</td><td class="num">13</td></tr><tr><td><a href="c/101.html"><b>Money Manager (Remove Ads)</b></a><br><span class="muted">“Money Manager” is an optimized application for personal account management</span></td><td class="num">39</td><td class="num">81</td><td class="num">13</td></tr><tr><td><a href="c/102.html"><b>ProCamera. Raw+ Manual Camera</b></a><br><span class="muted">THE ORIGINAL: ProCamera is the ultimate photo and video app for photography enthusiasts, c</span></td><td class="num">39</td><td class="num">81</td><td class="num">13</td></tr><tr><td><a href="c/104.html"><b>HappyCow - Vegan Food Near You</b></a><br><span class="muted">Discover the Best Vegan and Vegetarian Restaurants Anywhere!
+
+For over 25 years, HappyCow </span></td><td class="num">39</td><td class="num">81</td><td class="num">13</td></tr><tr><td><a href="c/105.html"><b>AnkiMobile Flashcards</b></a><br><span class="muted">Your decks, wherever you go! AnkiMobile is the official Anki app for iPhone and iPad, the </span></td><td class="num">39</td><td class="num">81</td><td class="num">13</td></tr><tr><td><a href="c/108.html"><b>PeakFinder</b></a><br><span class="muted">The mountains are calling! Explore more mountains than any mountaineer! PeakFinder makes i</span></td><td class="num">39</td><td class="num">81</td><td class="num">13</td></tr><tr><td><a href="c/114.html"><b>iShala</b></a><br><span class="muted">iShala is an Indian music mobile app that provides flawless accompaniment for classical mu</span></td><td class="num">39</td><td class="num">81</td><td class="num">13</td></tr><tr><td><a href="c/103.html"><b>HTTPS Only for Safari</b></a><br><span class="muted">• Available on all your devices, on iOS, iPad and macOS •
+
+When visiting a website, a pers</span></td><td class="num">39</td><td class="num">81</td><td class="num">0</td></tr>
+</table></div>
+
+
+
+<h2>Exit watch: senior people leaving to start up</h2>
+<p class="muted">Press headlines from the last 90 days. In the lead-time test, exit news was the earliest signal for two of Lightspeed's founder bets.</p>
+<div class="scroll"><table>
+  <tr><th>Date</th><th>Leaving</th><th>Next step</th><th>Headline</th></tr>
+  <tr><td style="white-space:nowrap">2026-12-18</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="pill strong">starting up</span></td><td><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxNOEtzVUJnUmh2TFQ2dHdqLUZmVU9hVVBzY2pTU0pZS2VsY2FGb2QzYi0zN1dGMzhRcUdCMDZDTU43SW10ckVDeUN4TTgwXzNkQm9JSFN6c1FieHJWSXJrdURkVVY3bjhDemdISjB0R1ZaSkVEQWN1R1dqZDdoQklPa1pkQ3ZBdTA?oc=5">Amazon Pay India CEO Vikas Bansal quits to start his own venture</a> <span class="muted">MediaNama</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="pill strong">starting up</span></td><td><a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxOemlaMDUyYzdNN2hQb1RPem5Gc01VZFhCbnJQdEktb2pYQ3V5WXJkMnhLR2xyemhZT24xVXZUQzBQUWNRTXdkV3J0dW1qTTl6SEVfVG1ua1c3cWlHa1N1MDFSVnY0OEcydnBFNjVtckxtZVU4Qk5tYUFzREZueXBKUnpZbHVnVF9TcFJnMGtZVVBKS2R1MC1kaGh2VTk3V2tRQy1KQThiRUxWZ0VMbVZyeGstVE8xbzVmTXBjR2Nndm8xbnFRc1VSVWZPZmNLM1hqb1U40gHYAUFVX3lxTE5ybXBhYU5QVmphNFhLaHh2M05sVHJUcS1RTW1GNFpXUXJ5QmVIVk1DSXRYS21mRVdQYllIV1RSazkxZnJ3UDNjMVRFTVFaWDExMmpaNWI4QjBNZDNLZWJaNUo0V0pIaTYyUHpEYjN6VDNQNmp3ZG5oN1lrdGZfWUFwUG9YVS1oY1AyQ3RyQWpVWS1MYWJkREVub1lLWmZBNE5NUFZLXzV2cFV4a1NBVndHczhKYno2dlNjQ2ZuUFRHX2xZNjd0R241WW5CNGN4c2k1Xzh6cUN3Sg?oc=5">Amazon Pay India CEO quits, plans AI-fintech startup</a> <span class="muted">The Times of India</span></td></tr><tr><td style="white-space:nowrap">2026-12-16</td><td>Meesho</td><td style="white-space:nowrap"><span class="pill strong">starting up</span></td><td><a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxQc1Y1X0xHVjdXU2M0V3dLakJtY2FZc2ZhUGJzb1J3MnhEc1lab0hVQXYwY3hnOFBmQkl2NjljYURGSllCSUZkWDhwdlJZeXVzT19oSFc0cVAxd1paS3ItMGJ1ZmduUmNzdldjM0lrdFpBSDNuR2JpcE9ZTEFuR19SOUpWLVhwNUwxME1PR1V1bFJfS0NpUEEtS2NOaFZnNDlVbldybmQtYms3SkZabEtqbTkyeUpRQ2daNk9RbXl5em9KeDV2ZWMweDYxYlRiOHdZQ3JYWV9lQk1oR2lUbTdz0gHkAUFVX3lxTFA2MlV6RGlkWXctN01BS3pyUDRLaXJYdjRweDJxb3ZqWUtrZ3ZEY2JBdFg0UVBFU0xsRGF3SUE4QzVTajZsV1VOdTVTSWFjNEwyQ1FwbVMyTmI2RFdaUE9QdHhxTGliOUd5LWl2bGlrQ1RaeERwVnNqUTBFbVhxV21LU2JkdzZPMnRLdlZnLWEtdlBVMW4tanR4YkdVSW1ZN28tT1dSWmhUUG1RTFRpVTdacHZkUzBhNnBiZUZYSFYzRVIwdE5kVF82bndEZW51VTR5YXYyTUtmSkU0Q1lfNzNjeUFLaw?oc=5">Meesho AI head Debdoot Mukherjee steps down to start own venture</a> <span class="muted">ET BrandEquity</span></td></tr><tr><td style="white-space:nowrap">2026-12-19</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMi7gFBVV95cUxQY1lPWEdfNDdZNzVHdk13ZlFCZkozbEJNLVE1TU11QUFFNDRadVk1RWJVRjJZeWFyZThRTHZJblRmWGxXX21xbkFEdDBPanZwMGdUemlDLTNhdWNtSXVnckdlMXg4ZjFFYWY0a3Vaem1UVUhuMzRHbXFuVXVYYjlqaHBNQjUwMkhFWlNmVXI2bkxlWUI0TE9SenMycWM4N05GaC1lYmNJb2NfWTVTS3FZSWxnVWlpY0NMcVh0cm1GQUMxS2ZKM3FmZ1dfSUZfQ1Y1akpUUDRhZzhLSm9qRW5VcVF6QVlfbnVKd1FRV3BB0gHuAUFVX3lxTFBjWU9YR180N1k3NUd2TXdmUUJmSjNsQk0tUTVNTXVBQUU0NFp1WTVFYlVGMll5YXJlOFFMdkluVGZYbFdfbXFuQUR0ME9qdnAwZ1R6aUMtM2F1Y21JdWdyR2UxeDhmMUVhZjRrdVp6bVRVSG4zNEdtcW5VdVhiOWpocE1CNTAySEVaU2ZVcjZuTGVZQjRMT1J6czJxYzg3TkZoLWViY0lvY19ZNVNLcVlJbGdVaWljQ0xxWHRybUZBQzFLZkozcWZnV19JRl9DVjVqSlRQNGFnOEtKb2pFblVxUXpBWV9udUp3UVFXcEE?oc=5">Talent Tracker: Former IPG CEO quits Omnicom; big moves at OpenAI, Amazon Pay, Tinder and Ogilvy</a> <span class="muted">BMI</span></td></tr><tr><td style="white-space:nowrap">2026-12-18</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE5MSTdSSWVqZWpSRzhHYU9fTnB6dkFoa3dHTGVsV3ZsRE5zNFJyUTlJNnlpTUhxa1M5Y005R0hjeVBzanl3b1VEVGUybm5RaktUWXBDVFpKX0tibHlYMk5LODJKNFZYRFByQ1NGMk5hb3RNZnJraU51SVMwazZENUU?oc=5">Amazon Pay&#39;s India CEO resigns</a> <span class="muted">Reuters</span></td></tr><tr><td style="white-space:nowrap">2026-12-18</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxPbzJtQVZLSThyN3NtOWhLcVoyMlN3RjVHSWlUUnBjbVY0dDN3QUMwM2xDT1NzdzlscmdNMUJSMnYyY0M3WFRNRUZ1eTdfM3dQV1BET0gyR3N5dGNQZTIzaV9OenUtVkhrRXNHSVdNUVRXX1cxeGRRTFk0bTI4UnNkNGp6eUJ1WXY5aEI1Z0ctd3V3bTBlaTE5YkdoTWYyekhXeUc2endweXhPQzlMSFRJeGdPQkduRUVIY0Z0NkdZY1FObEM4dnZ1NTRyNGNic2VMUjViNWZiZzFyZFQyX1dsZDNxXzLSAeoBQVVfeXFMUHk5MDZoQkcycGg0dzZReldsbUZZQ1o2MTBzekcyMGlROGk4TDAtQUlIeHE0dFh2Q2pmRURsSGxLMDNRR2lnOGF3TWNwUmtGT1BQVVNYT1dkbWwxMi13RkdQdGo0dDdDa2dhOURIa2FjLUFYVnpySTl3MlJEdkhkUjJ2d3E1Y1FPNEdFZm5CbnhRMzlyQ2JQUGthbUFSSHVTOGZTbFFZWG91UHd3dDBiTVpXMWw2Mmo2RXZ1NmN6T01GdmQ2SHJSVjZFVUlZSnpDUFdiWkNyQlJncFJvWFdEMGpobmowN21RaWlB?oc=5">Amazon Pay CEO Vikas Bansal steps down to pursue outside opportunity</a> <span class="muted">ET BrandEquity</span></td></tr><tr><td style="white-space:nowrap">2026-12-18</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQc1VKZm9XOUhyX01LQXY1WnJHX2pMWktvdU5vOG16emg1dnp3bUUxdjAwNXFVb3dvOGdoMmtCOUlXbVd5RW8xYnBac0R0c1pyUTFyUl80dUlqMXFUdXo4XzZJck12NDFVMElPeEE3clJncjZid1hhLVFhbzBpQTN6a2RmWlJBV1pGR29JT1dzamN4WXJneTY4OHJaczZ6cTVQajQzNjFWbjhlbEVaQ0E4Qw?oc=5">Amazon Pay India CEO Vikas Bansal steps down | Financial Express Mumbai - newspaper</a> <span class="muted">Magzter</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxPWG5SMWM4c28zSUlwajBlYW5BaGJRR1lncy1qYkdzYmxieXFXNWYybklvY0VJTFo1RDJvVWlZMmtLT1hlSTY1UWJQaDhkbnBFUmgzNXRkZE5EMW5aRExMZzBwMDk4dGxwUHdaY1NDWkY2NmpwMHJnaFJ3Wkc2ZExILTJZVnptOHFyUWhiN0c4WXQ3NXhhbmM5MnFCQVVHQkExZzdzRDdxZ2Rydm1yZHdMR015ejnSAboBQVVfeXFMT2YxcjRkX3QwNUNKYU1XMW5nWVpmX2JoTmI3amtIelNXc29LNXJKd0M4anllX0c3MzVLVFFTVTBMWWtVblBvUkhEdW12QmZkOXduaXV6elg0ZUNMbjlrOUtyOVdKaGZKOHhYTnYtSlBMMkRxSEhPSkJUTzBlRWNnbzU5UHU1aFRDQlBuei1vR2RHY2ZWeVRZR3VXY2w0M0dpb2JnN3Y4b01qY1JIWlU5REZSNHpmTXhfNHh3?oc=5">Amazon Pay India CEO Vikas Bansal quits, company yet to name successor</a> <span class="muted">Firstpost</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxOanp4WGNKR0ZUMHF4cmRuVjBNekR3Y195V1IzQUZQeFZXd0JqLTNBT1FLTXJQNzRNMFFfVDk4S24zVi1OQ2JoM1pvdGFsc1poOUFSU1BZRUpEbFYwTWp6d3Z3dk1vV2FMMXVUYjNNZDh3dk9PMmxpSjdIVzlobkotZFlNbWY5OUJWOHV5N3ViNVV1aU5MSUUyVFN1SExXT2hfNUExWFhfSmdzdXI2aEh2QnpEa2hidW5QV0RQedIBwgFBVV95cUxQaHJUeWQ2N3pBdGRLVjJQbEhUVHhZSkkzNE4tRjFyZTJidDRBX0tKV2RMSk1hcUd2MFVackpQZ1ZmdXFlNTlUTGNxeG9WVVczbUs3OUR3dU9OYzEtZjdfX1NJOHFfeHlhR0xlM05IamlUQ3AxOHplQUdXTWZxVk1lYkRlUWlncEF3UERJVzFYMS1ZT3RGX2RTOU5nWnBULXJGTFdjS2ZJVGhKQXVBWkdaM2pVZHV3UWgxdEotclZWd0E3QQ?oc=5">Amazon Pay India CEO Vikas Bansal resigns</a> <span class="muted">The Economic Times</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxQQVo5cnU5Ni1SUjVJbUFSWGVQbENGcHZjMGJsd2o0ZFNpVEIzY2N6Z24yUTRsREdmeThIcmE1bUp5NUhjaWp5XzJMYndDbVZJdTJLWDM4bU5nTFMtZ3lRMkc5eXNabUc1WDRyUDVEQTJyeXotMHZqQ1p1LVZfRHFZVXphZzd1VUNfRTFwbHcwcmR1RXVyZXhEUmtQOGNJcEpXam03clppMk1qVnBpLVZFeXZvRlBCbXhpUWI1WFBjeUQ1eHdTd2Rqa0tjc1M5b0otZTBSeVd3WHEyWGdPSl9z0gHkAUFVX3lxTE1MOUt4VlItZlpDOUVpNGRVYS1CWVFWMGctSVNxOVBqYUpFbklTa211eWdycE41b1VTdXFyMHo0QmFFZmczYVlYSDdJbE9LcW4wa1l4UVpDWnNBTjl1VjREV3RWbkhpcE9uaXVzTFB2Y3Q0aEZLcFV1R2l6LXNyako2V1Y1a0tfdDNHalB5bW5kLU9peWlFWjcyR25EbnVMSVJ5al8xU0FBVWFycl9TQXlUMFVUNFdnZkxPZHQ3TFAza1dIVmZiemJBNlRDSE9iTzBhQ21hamFvSXdvcG9zUnU2OUZteQ?oc=5">Amazon Pay India CEO Vikas Bansal resigns: What the company said</a> <span class="muted">The Times of India</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdHhQY2phTmxPdnR6UGppX1E2RjVUdmVrNGpUOTlvVHNZWmIzNEk2eVNfOUFSMmx2NzY2LU54VlA1cVdQTzVoRm1hdGx3WXJWdlBmaG9LUUoxZlhXMjE0RUhrMUtsWXFhZVpkQkJiTmJLRTZnc2hIYzhiMTBSbVREektrQWNZOTNYb0xJSld4UkZENlg4VWlDOGktUjZYQjdxUTBsTkNiNTZqSUdXMUFxWDBnb0FpY0twbVAzZHFhc1_SAcYBQVVfeXFMUC0tYzEzTUxpb0pBbWVFbHNjRm9BOTlYNmZYTnJYTVhTU0xjYlJNckZhRG5sXzhDb2FRSnVEN3lNLU1adms5UVE4dEFyN24tc2prY3lvVHRRWmpuVEMtMXh2cU9EZ1MtRVppR3AyUnRyWDNsV25DVmE0dlF6QWREbjd3d1dNNW5YTkJBMXBtVEdNYmM4Qlc5eHdRME1UY0RZc1FzNWY3RjdsTEI1Q2R2Q1NDU2ZkOE9hUVJMYUJfeWE5NlhsQ1V3?oc=5">Amazon Pay India CEO Vikas Bansal steps down amid widening FY26 losses</a> <span class="muted">The Week</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxOcm45VE5pU0c4MHBqTGd2bVRselR0V1U2b3dKM3lTOEQ3VVZ4VUJ0ZEN1eFVqSDNqUUo5UnhoVlVuNkMzeVZzV2ptS3NiOGxFWnVkQUR3SS1kcDR0Z0t3ZHlvc1kwV0ZyMVVFV0dRV0tjdVlYY2pvZXcwQThTWUFlYU45OA?oc=5">Amazon Pay India chief Vikas Bansal resigns</a> <span class="muted">Indian Television Dot Com</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxNQUhvbzA1WndyZGZDZTRDUjJxempmQTRyb1JwdG1sdFE4TzV3UFFvZnR1bko4U1NJZmRWcHY4d3paYjlGVzdEeklvckhUcmJBdjdXODEzN1BtTzBvb0pzU013TW9RRWFoa0JmeTJGcVMxOVVCRUNubG1SeGNVN00xTks5SklETlFvUk5INV9qdTZpOFBGckJ2eXU1ZTJqR2kxcGdFUzBuUXRMbTdRRG1CLVA5MjRoUkQwVWxoWG92eldzUnJpYmR1X1ZB0gHQAUFVX3lxTE9uX1hrT0hJLVVlS0F1Qk02Zko3Wk9NRjlBWDlkelB3cS1TdGdHZXluSHRqaWlLSGRoTXExWmdKQWZxV1JqR3hWU1FiVk5oSGg3eGNJODNmTHA5bUM5VUl4TER1NmZGSFlkYWZ2VFN2RzNxQnBwQXducmYzbXE3c3lfSWFzY3RBMmtoRWcxRUU3YVVyYTFxaUFQZ2FyYnpMUXZxbTFKeXdURmFFUWFGQUNmWWo4Vnc4cGhfbDQ0X2lTYjlNdzFjNzkxNUNfdTR5cjg?oc=5">Amazon Pay India CEO Vikas Bansal quits; Mahendra Nerurkar to oversee operations</a> <span class="muted">The Financial Express</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9CNzEwcmRwVFIxZ2hWVzN0eUp4UnVIbDl6Wl9HRkJqaUYyYkIwS0l2eC1GNUpZblRtbkg5Ny1LUFlCZnN4cXFYRXI2M0p5Zk9NbWQ0VTktN3hDR1J2UUNvRVhPR2RJd0w0UXZ5SWdqMm80d2VZdEE?oc=5">Amazon Pay India CEO Vikas Bansal Exits to Pursue Outside Role as Company Weighs Succession</a> <span class="muted">BigGo Finance</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxPRHZKWjNoUFBKV09rRVduSFZZSW82eG1vTXlDUnh1SGVEYWlnbXJ5bk1VSEZrMk1hZzJWM05Zb0RYU0hzVlNVMU83bHJCV2liamZkYUNfTW53LUt2V0lQOUdBTzQzWWtGMXVqbGFpbDg4NF95V0cwLWdfLTF5cWFtZ0RodXZJNWZEVmNJMGEyVTMyOXZVeTNKSzdNbkx5RGJlYkxUbzVDd1diakM4eGljRGh2TkdLSWNIdHVkZzIzWkVsWVI0dklkNGk3QnHSAdIBQVVfeXFMTkpsWmQ3QjFkM29aaEhqV1lLN0FGdmxoQU9DUDlYQ0RHd0dzUzhYMEkxQkRNNEZuUXVWZHhzV2tyT3hzZFhRcm1NZjExLXRYRWFBNXlEV1c4U1cxRzM5SHdlekUyR081d2hucktaelVub3pGZjBiRnVoTEU1OUJ3QVpaM3RuWUxmNS1WVFRxLURpbVllazJjbVcydVg0RkpIU0Z6Z2ZFbkNaQ1VwaUhOakV2VEl4VnNwU3lrMUcxU2s1bUFYZ0JPaThsaVBDem1oUFpB?oc=5">Amazon Pay CEO Vikas Bansal Steps Down, Mahendra Nerurkar To Oversee Leadership Transition</a> <span class="muted">Free Press Journal</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQVm1FNGwtMjNKZDRLRnY1RnBURFVzdGJ3YkxnX0dSV2EyX0QzQW42aGhlUlg2Q0RKN3M2N2F2NTlsTy05YXdHYmlPLUI0OXF1Uk9VaEkwUXlLc19UWjhzdFN0RGVUNDVWWU5TY2oxSW1jb1lyeFk0VFVfd3FZbWJ2akFEOFlBSUpuUnB6QkVIVTdaNGdRVU9EaGVORzNBME11eTBoc056bGFtU2VI?oc=5">Amazon.com stock: Amazon Pay India CEO resigns</a> <span class="muted">AD HOC NEWS</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxNZTRlbVk4cWdkc2t1cEJWNDFzcUFpRkNZaWszU2owdVFOR3BNUjdMMFdOeS0zb19HMGVmVlByck1wQjJRMWNWMjRVWUdFeDg5T3d0ZnRhM215WVRjczdhdFlXS0EwZ2NhR1R4NzRxTXpQTWxoaTRJNmU1R0x4d2c0WWIwdWJBYlIzYlBsYktNV0VzNHB2Q3lUN09sZDVZWURfb2t3T2t6NzZPV2VFNEFYT3JkNnhfcXlTRnQ5Wm9LVnF4Q2o0Q3dnVTQ2QkoyZnF3WVFJ0gHYAUFVX3lxTE5kaW1VY2RFOGtscVhEQTJrbnpRdlM3eHVlZFRLb1pSVDlYV2VfZmpfdXBnTHQzdzZHNDJoaVhuRFVFSGstTTZmbEpCd18tMU5QdXR0LUg1MER1cGZrZXl2X3c4RVNvaUlXNDFEU3A4VGhYbGNoNkp5R0FxYUZ6YlM5Sm12SHVPYUlIb0xYZ21kaDdVWEtDOVNmbk85TldFTDNCQmp0TTdwVW1kR1h2SGpIXzB5d0NncExRNU44X1RJRUN1VHlkRFNQRWtEeVA4LXZGZW9HNFJtQQ?oc=5">Vikas Bansal resigns as Amazon Pay CEO to pursue opportunity outside</a> <span class="muted">Business Standard</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE8wRFBMb2tWczFOanRHZV9wa19iTGVVZkJrWXAyRFNpLUhIZE9mMVZ2dFJFNFg5RzBfMnRiNEVTODJsR2JzVl92OC1TUmp0Y0dqZXdlM1FWOWx2Z1gwVlhxa1A0WTRDbjNDWDdNZ2ZDcnB4VDdJNnRj?oc=5">Amazon Pay India CEO Vikas Bansal steps down</a> <span class="muted">YourStory.com</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZHlNWjNIVDFVNkdVRVBnbVJWZGhBdzBGYnN2QWl0eEdHeXlaOUxBdDBTeG9iV2k5UHU1cmg1UEdsTmFpN3NKUmRyTFZ1NzhWVWFPMS1JWXpTRzJUS1AyRnA4NFlfc3NCaEJuNGJybUJTaDZaYlYxLWJqamp6clRRTm1xUlNRdnRoQUVtMERzMEtxMXZUSE1IWWExamV1NmJuTHpnS004WHdXMXVPMlJvY0tDSEVlSmYw0gG_AUFVX3lxTE5XUEl0RXFTdU5jbjMxVDdFNlFSYUZDUVNBdDdwZzBiMFdjUmpVdFI0NDQ0OS1pMlhSZjdTWHlvbmttcE9UeTNVYmQzZWdJTzJ4RzM1bGNSa1NDQjBWU21TRmlVdkxsM3N6TDFNQlJtZFFucjdtZXJjdFU2bExfTTlCQk1zaGpFa2c3eGlYSVJlRHBXS0cwVnVTZWp2Tm1wWng3T05BdHVpUWgtTlhuNzctMHNoMU4xQ3N3TVZrbjJz?oc=5">Amazon Pay&#39;s India CEO Vikas Bansal resigns</a> <span class="muted">BusinessLine</span></td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td>Amazon Pay</td><td style="white-space:nowrap"><span class="muted">not stated</span></td><td><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ZcWk2R1drUW5Da21oRzByanJWM1dnVDh2WmdnTllvdV9BVjdnNFlWU2E5dHBlQzE2TjczWS1SVldOeGF2MnBvc3hoMTZJcVdETlFJQmNKR3pBcl9BcDFSZFB1STg3dFFh?oc=5">Vikas Bansal Steps Down as Amazon Pay India CEO After 10 Years</a> <span class="muted">Elets BFSI</span></td></tr>
+</table></div>
+
+
+
+<h2>Small first rounds, last 9 months</h2>
+<div class="scroll"><table>
+  <tr><th>Date</th><th>Company</th><th>Round</th><th class="num">Amount</th><th>Investors named</th></tr>
+  <tr><td style="white-space:nowrap">2026-12-22</td><td><a href="https://entrackr.com/snippets/healthcare-startup-zoomedo-raises-pre-seed-round-led-by-utkarsh-classes-founders-12934429">Zoomedo</a></td><td>pre-seed</td><td class="num">-</td><td>Utkarsh Classes founders</td></tr><tr><td style="white-space:nowrap">2026-12-21</td><td><a href="https://inc42.com/buzz/bharatpe-secures-rbi-approval-for-in-store-and-online-payment-aggregation/">BharatPe</a></td><td>-</td><td class="num">-</td><td>-</td></tr><tr><td style="white-space:nowrap">2026-12-21</td><td><a href="https://inc42.com/buzz/house-of-brands-kharesiya-raises-%e2%82%b920-cr-from-faad-nandan-capital/">House Of Brands Kharesiya</a></td><td>-</td><td class="num">$2,300,000</td><td>-</td></tr><tr><td style="white-space:nowrap">2026-12-21</td><td><a href="https://entrackr.com/snippets/bharatpe-secures-rbi-final-authorisation-for-offline-and-online-pa-businesses-12933002">BharatPe</a></td><td>-</td><td class="num">-</td><td>-</td></tr><tr><td style="white-space:nowrap">2026-12-21</td><td><a href="https://entrackr.com/snippets/kharesiya-brands-raises-rs-20-cr-in-maiden-funding-round-12932119">Kharesiya Brands</a></td><td>-</td><td class="num">$2,300,000</td><td>-</td></tr><tr><td style="white-space:nowrap">2026-12-21</td><td><a href="https://entrackr.com/snippets/pet-care-brand-nootie-raises-rs-113-cr-led-by-kairon-capital-12931691">Nootie</a></td><td>-</td><td class="num">$1,299,500</td><td>Kairon Capital</td></tr><tr><td style="white-space:nowrap">2026-12-18</td><td><a href="https://entrackr.com/exclusive/exclusive-wealthq-raises-rs-22-cr-in-seed-round-led-by-chiratae-ventures-12921429">WealthQ</a></td><td>seed</td><td class="num">$2,530,000</td><td>Chiratae Ventures</td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td><a href="https://entrackr.com/snippets/plutasai-raises-rs-125-cr-in-seed-round-led-by-next-bharat-ventures-12918659">Plutas.ai</a></td><td>seed</td><td class="num">$1,437,500</td><td>Next Bharat Ventures</td></tr><tr><td style="white-space:nowrap">2026-12-17</td><td><a href="https://entrackr.com/snippets/incore-semiconductors-raises-series-a-round-from-enrission-india-capital-peak-xv-12917399">InCore Semiconductors</a></td><td>Series A</td><td class="num">-</td><td>-</td></tr><tr><td style="white-space:nowrap">2026-12-16</td><td><a href="https://entrackr.com/snippets/spacerelays-raises-rs-858-cr-in-pre-seed-round-led-by-campus-fund-12914544">SpaceRelays</a></td><td>pre-seed</td><td class="num">$986,700</td><td>Campus Fund</td></tr>
+</table></div>
+
+
+
+<h2>Category heat</h2>
+<p class="muted">New apps per Play search term: released in the last 6 months against the 6 months before. Read it as direction, since Play returns only the top results for each term.</p>
+<div class="scroll"><table>
+  <tr><th>Search term</th><th class="num">Last 6 months</th><th class="num">6 months before</th><th>Newest</th></tr>
+  <tr><td>beauty services at home</td><td class="num">4</td><td class="num">2</td><td class="muted">BEYOMO Home Salon Services, GlowCare - Salon at Home, Velesia: Salon at Home</td></tr><tr><td>AI companion hindi</td><td class="num">5</td><td class="num">7</td><td class="muted">DashTalk: AI Girlfriend Calls, Mivora AI: AI Companion Chat, Mira - AI Chat &amp; Companion</td></tr>
+</table></div>
+
+
+<p class="muted">Prediction ledger: 10 companies logged on the day they first reached the top 10; 0 have a funding round reported since.</p>
+
+
+<h2>Sanity check: Lightspeed portfolio companies the radar also picked up</h2>
+<table>
+  <tr><th>Company</th><th class="num">Pattern</th><th class="num">Momentum</th></tr>
+  <tr><td><a href="c/84.html">Snabbit: House Help in 10 min</a></td><td class="num">-</td><td class="num">15</td></tr><tr><td><a href="c/250.html">Slikk: Fashion in 60 Mins</a></td><td class="num">-</td><td class="num">-</td></tr><tr><td><a href="c/275.html">Bachatt: FD, Mutual Fund, Gold</a></td><td class="num">-</td><td class="num">-</td></tr><tr><td><a href="c/292.html">Stable Money: FDs &amp; Bonds</a></td><td class="num">-</td><td class="num">9</td></tr><tr><td><a href="c/452.html">Seekho: Short Learning Videos</a></td><td class="num">-</td><td class="num">-</td></tr><tr><td><a href="c/481.html">Pocket FM: Audio Dramas</a></td><td class="num">-</td><td class="num">-</td></tr><tr><td><a href="c/543.html">apna - Search Job, Vacancy App</a></td><td class="num">-</td><td class="num">-</td></tr><tr><td><a href="c/1001.html">Uni: GoldX &amp; UPI Credit Card</a></td><td class="num">-</td><td class="num">-</td></tr>
+</table>
+
+
+<h2>Why companies were left out today</h2>
+<p class="muted">10,000,000+ installs, likely established: 135 · d2c brand: 42 · not an Indian company: 42 · 100,000,000+ installs, likely established: 28 · on the exclude list: 26 · developer on the exclude list: 20 · 1,000,000,000+ installs, likely established: 2 · 303,946 App Store ratings, likely established: 1</p>
+
+<script>
+document.getElementById('aiOnly').addEventListener('change', function (e) {
+  document.querySelectorAll('#board tr[data-ai]').forEach(function (tr) {
+    tr.style.display = (e.target.checked && tr.dataset.ai !== 'yes') ? 'none' : '';
+  });
+});
+</script>
+
+<footer>Built by Anirudh Ponoth. Scores use public information to compare companies with Lightspeed India's past consumer deals and published thesis; they are not predictions or investment advice. Not affiliated with Lightspeed.</footer>
+</main>
+</body>
+</html>
