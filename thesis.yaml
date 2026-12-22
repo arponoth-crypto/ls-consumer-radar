@@ -1,0 +1,46 @@
+# What Lightspeed India says it wants NOW, from its own posts and interviews.
+# rubric.yaml looks backwards (what they funded). This file looks forwards.
+# Every line carries its source. Wording is mine, not Lightspeed's.
+version: 1
+min_coverage: 50      # below this share of checkable points, show the score as "thin evidence"
+principles:
+  - key: ai_native
+    name: AI is the product
+    max: 25
+    why: The new India fund is reported to be dedicated to AI companies, so a non-AI company starts behind.
+    source: https://techcrunch.com/2026/09/24/lightspeed-targets-250m-for-new-india-fund-focusing-on-early-stage-ai/
+  - key: does_the_job
+    name: Does the job for the user
+    max: 15
+    why: They favour products that act for the user (send the letter, book the test, coach the plan) over ones that only inform.
+    source: https://lsip.substack.com/p/partnering-with-oolka
+  - key: bharat_native
+    name: Built for Bharat, not translated
+    max: 15
+    why: Indian-language, voice-first products for people outside the top 10%, designed from scratch.
+    source: https://lsip.substack.com/p/building-for-indias-next-300-million
+  - key: cash_flow
+    name: Fits how people earn
+    max: 10
+    why: Small, frequent prices suit users without a monthly salary.
+    source: https://lsip.substack.com/p/building-for-indias-next-300-million
+  - key: space
+    name: In a space they are writing about
+    max: 10
+    why: Health, learning, content, and fintech beyond payments and broking come up again and again.
+    source: https://lsip.substack.com/p/india-fintech-field-notes
+  - key: habit
+    name: People come back (from reviews)
+    max: 15
+    why: Their SuperLiving memo called rising retention and time spent the strongest signal. Retention isn't public, so this counts reviewers who describe regular use.
+    source: https://lsip.substack.com/p/the-investment-memo-superliving
+  - key: outcome
+    name: Users report a result (from reviews)
+    max: 10
+    why: They ask what outcome a company owns. This counts reviewers who name a concrete result.
+    source: https://lsip.substack.com/p/indias-ai-health-opportunity-starts
+warnings:
+  - key: horizontal
+    name: General-purpose assistant
+    why: Their fintech note doubts horizontal assistants and super apps, and the SuperLiving memo names the big AI labs as the main risk.
+    source: https://lsip.substack.com/p/india-fintech-field-notes

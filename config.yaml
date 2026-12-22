@@ -1,0 +1,140 @@
+# Settings for the daily run. Edit freely; every run reads this file fresh.
+#
+# No API keys are needed. With no keys the job uses free sources and rule-based
+# scoring, and Claude reviews the top companies in chat (data/claude_reviews.json).
+# A YouTube key (free) adds video views; an Anthropic key (paid) switches triage
+# and scoring to the Claude API. Both are optional.
+
+country: in          # App store storefront
+lang: en
+
+models:
+  cheap: claude-haiku-5-5     # triage, funding news, review notes
+  scorer: claude-sonnet-5-5   # rubric scoring of the shortlist
+
+# USD per million tokens, used only to estimate cost in the run log.
+prices:
+  claude-haiku-5-5: {input: 0.10, output: 0.50}
+  claude-sonnet-5-5: {input: 2.00, output: 10.00}
+
+use_batch: false           # Batch API halves token prices but can take up to an hour per step; turn on once runs are stable
+batch_wait_minutes: 50     # with batches on: after this, the top companies are scored with normal calls instead
+llm_workers: 4             # parallel normal calls
+
+budget:                    # the run stops calling Claude once any limit is reached
+  max_cost_usd: 2.00       # estimated from the prices above
+  max_input_tokens: 4000000
+  max_output_tokens: 400000
+
+established_installs: 10000000      # skip apps this big without asking Claude
+established_ios_ratings: 200000
+
+shortlist_size: 25         # companies enriched and scored each day
+funding_slots: 5           # shortlist places kept for companies with a round in the last 60 days
+board_size: 10             # companies shown on the board's front page
+play_details_cap: 400      # Play app pages fetched per run (about 1 second each)
+rescore_after_days: 7      # re-score a company only if its facts changed or it is this old
+enrich_cache_days: 14      # re-run web searches for a company at most this often
+
+tavily:
+  searches_per_company: 3
+  max_new_companies_per_day: 10   # keeps usage inside the free 1,000 searches a month
+
+sources:
+  apple:
+    enabled: true
+    charts: [top-free, top-paid]
+    limit: 100
+  play:
+    enabled: true
+    hits_per_term: 30
+    reviews_per_app: 100
+    # Play Store keyword searches used to discover apps. Aim at consumer
+    # categories where Lightspeed has invested or might.
+    search_terms:
+      - 10 minute delivery
+      - home services at home
+      - fashion delivery 60 minutes
+      - daily savings app
+      - credit score improve app
+      - fixed deposit app
+      - gold savings app
+      - trading app for beginners
+      - AI companion hindi
+      - health coach app hindi
+      - learning app hindi
+      - short videos learn skills
+      - audio stories app
+      - micro drama app
+      - astrology app
+      - jobs app hindi
+      - beauty services at home
+      - pet care app
+      - baby care app
+      - salon booking app
+      - value grocery app
+      - wedding planning app
+      - fitness at home india
+      - language learning hindi
+      - kids learning live classes
+      # added from Lightspeed India's own 2026 posts (thesis.yaml)
+      - AI health coach india
+      - diabetes care app india
+      - AI doctor hindi
+      - pregnancy care app hindi
+      - kids nutrition app india
+      - AI tutor hindi
+      - NEET JEE AI doubt solver
+      - AI English speaking partner
+      - insurance app india
+      - mutual fund advisor app
+      - loan EMI manager india
+      - gold loan app
+      - voice shopping hindi
+      - kirana shop app hindi
+      - temple pilgrimage travel app
+      - AI astrologer hindi
+      - parents care app india
+      - book a cook at home
+      - house help in minutes
+      - AI stylist try on india
+  youtube:
+    enabled: true
+    max_searches_per_run: 60      # the API allows 100 searches a day
+    window_days: 14               # count views on videos published in this window
+  funding:
+    enabled: true
+    feeds:
+      - https://inc42.com/feed/
+      - https://entrackr.com/rss
+    keywords: [raises, raised, funding, seed, pre-seed, series a, bags, secures, nets, round]
+    # Small first-cheque funds. Their deals are the pool larger funds pick from next:
+    # Better Capital was in Slikk and All In Capital in SuperLiving before Lightspeed.
+    feeder_funds: [Better Capital, All In Capital, Kae Capital, India Quotient, Titan Capital, DeVC, Antler, 100X.VC,
+                   Eximius, First Cheque, Huddle, 2am VC, Gemba Capital, Sauce VC, Multiply Ventures, AdvantEdge,
+                   Kettleborough, WEH Ventures, Venture Catalysts, Point One Capital, Untitled Ventures, Sparrow Capital]
+  exits:
+    enabled: true
+    window_days: 30
+    companies_per_query: 8
+    # Large consumer companies whose senior people tend to start companies.
+    companies: [Zepto, Swiggy, Zomato, Blinkit, Meesho, Flipkart, Myntra, CRED, PhonePe, Paytm, Groww, Zerodha, Razorpay,
+                Navi, Jupiter, Unacademy, Byju's, Physics Wallah, Vedantu, Pocket FM, Kuku FM, ShareChat, Dream11, MPL,
+                Urban Company, Ola, Rapido, OYO, MakeMyTrip, Nykaa, Lenskart, Mamaearth, BigBasket, Dunzo, Cult.fit,
+                HealthifyMe, Pharmeasy, Policybazaar, Snabbit, Amazon Pay, Google Pay, Hotstar]
+
+momentum_weights:        # missing signals count as zero
+  chart_rank_gain: 0.20  # India App Store rank gained over 7 days (new entrants count from 101)
+  rating_growth: 0.20    # Play and App Store rating count, week on week
+  install_speed: 0.15    # Play installs per day since release (works from day one)
+  install_jump: 0.05     # Play install band moved up in the last 7 days
+  review_pace: 0.15      # how fast the newest 100 reviews arrived (works from day one)
+  shipping_speed: 0.10   # app releases in the last 30 days; "ships fast" recurs in Lightspeed's posts
+  youtube_views: 0.05    # needs a key; Claude checks YouTube in the browser instead
+  recent_funding: 0.10   # round reported in the last 60 days
+
+# Order of the board. My judgment, not a fitted model: the pattern score is the only
+# part with a back-test, and the thesis score reflects what they say they want now.
+priority_weights: {pattern: 0.45, thesis: 0.35, momentum: 0.20}
+
+eligible_stages: [unfunded, pre_seed, seed, series_a, unknown]

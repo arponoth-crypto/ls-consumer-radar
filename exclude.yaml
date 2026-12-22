@@ -1,0 +1,60 @@
+# Companies the board should never pick: incumbents, big tech, government apps.
+# Matching is on the normalised name or the developer name, case-insensitive.
+# Add a line whenever a wrong company shows up on the board.
+names:
+  - aadhaar
+  - airtel
+  - ajio
+  - amazon
+  - bigbasket
+  - blinkit
+  - chatgpt
+  - cred
+  - digilocker
+  - dream11
+  - flipkart
+  - gemini
+  - google maps
+  - groww
+  - instagram
+  - irctc
+  - jio
+  - jiohotstar
+  - lenskart
+  - makemytrip
+  - meesho
+  - myntra
+  - netflix
+  - nykaa
+  - ola
+  - paytm
+  - phonepe
+  - rapido
+  - snapchat
+  - spotify
+  - swiggy
+  - telegram
+  - truecaller
+  - uber
+  - upstox
+  - urban company
+  - whatsapp
+  - youtube
+  - zepto
+  - zerodha
+  - zomato
+developers:
+  - google
+  - meta platforms
+  - instagram
+  - openai
+  - microsoft
+  - apple
+  - amazon
+  - uidai
+  - government of india
+  - national informatics centre
+  - reliance
+  - jiostar
+  - bytedance
+  - tencent

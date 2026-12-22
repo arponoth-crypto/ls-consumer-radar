@@ -1,0 +1,60 @@
+# The Lightspeed-pattern rubric, copied from the "Rubric" tab of the Sheet
+# "Lightspeed India consumer deals: pattern database". Its hash is stored with
+# every score, so changing a word here starts a new rubric version.
+version: 1
+thresholds: {strong: 70, match: 50}
+criteria:
+  - key: founder
+    name: Founder pedigree
+    max: 25
+    levels:
+      - {points: 25, rule: "Repeat founder with an exit"}
+      - {points: 20, rule: "Senior operator at a scaled Indian consumer company"}
+      - {points: 15, rule: "Investor turned founder"}
+      - {points: 12, rule: "Domain expert, creator with an audience, or mid-level operator at a scaled consumer app"}
+      - {points: 5, rule: "First-time founder, or background not public"}
+  - key: round_timing
+    name: Round timing
+    max: 15
+    levels:
+      - {points: 15, rule: "Small first round ($0.2-3M from angels or micro-funds) in the last 2-9 months"}
+      - {points: 12, rule: "Earlier round led by a tier-1 fund"}
+      - {points: 10, rule: "No outside round, but a strong founder"}
+      - {points: 5, rule: "No round and founder unknown"}
+  - key: who
+    name: Who it serves
+    max: 15
+    levels:
+      - {points: 15, rule: "Bharat, Tier-2+, vernacular or underserved users"}
+      - {points: 10, rule: "Gen Z, or global from day one"}
+      - {points: 6, rule: "Metro mass market"}
+  - key: traction
+    name: Traction speed
+    max: 20
+    levels:
+      - {points: 20, rule: "1M+ users or 100k+ paying within about 12-20 months, or 30%+ weekly organic growth"}
+      - {points: 12, rule: "Live with clear early traction"}
+      - {points: 8, rule: "Traction not public"}
+      - {points: 4, rule: "Pre-launch or beta"}
+  - key: new_category
+    name: New behaviour or category
+    max: 10
+    levels:
+      - {points: 10, rule: "Creates a category (India's first...)"}
+      - {points: 5, rule: "A better version of something that exists"}
+      - {points: 0, rule: "Copycat"}
+  - key: model
+    name: Non-linear model, not a brand
+    max: 10
+    levels:
+      - {points: 10, rule: "App, platform, marketplace or fintech distribution"}
+      - {points: 8, rule: "Operations-heavy full-stack service"}
+      - {points: 4, rule: "Owned retail"}
+      - {points: 0, rule: "Consumer brand"}
+  - key: ai
+    name: AI-native
+    max: 5
+    levels:
+      - {points: 5, rule: "AI is the product"}
+      - {points: 2, rule: "AI is a feature"}
+      - {points: 0, rule: "No AI"}
