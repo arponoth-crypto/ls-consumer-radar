@@ -9,7 +9,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import claude_reviews, conflicts, gates, heat, leadtime, ledger, people, rubric, thesis
+from . import claude_reviews, conflicts, gates, heat, leadtime, ledger, people, registry, rubric, thesis
 from .db import days_before, signal_history
 from .heuristics import dedupe_rounds
 from .news import feeders_in
@@ -192,7 +192,7 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     listed = {f["person"] for f in open_now}
     study = people.study()
     (docs / "people.html").write_text(env.get_template("people.html").render(
-        root="", founders=open_now, study=study, finder=people.finder_links(), counts=people.letter_counts(conn),
+        root="", founders=open_now, study=study, cases=[] if demo else registry.cases(), deals=registry.against_deals(), finder=people.finder_links(), counts=people.letter_counts(conn),
         letters=[] if demo else [x for x in people.letters(conn, day) if not any(p in x["person"] or x["person"] in p for p in listed)],
         **common), encoding="utf-8")
     (docs / "index.html").write_text(env.get_template("index.html").render(
@@ -227,7 +227,7 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     machine = json.loads(tm_path.read_text()) if tm_path.exists() else None
     bt_path = settings.data_dir / "backtest_results.json"
     backtest = json.loads(bt_path.read_text()) if bt_path.exists() else None
-    (docs / "method.html").write_text(env.get_template("method.html").render(study=study, 
+    (docs / "method.html").write_text(env.get_template("method.html").render(study=study, deals=registry.against_deals(),
         root="", criteria=rubric.load()["criteria"], rubric_hash=rubric.load()["hash"], backtest=backtest,
         shortlist=settings.config.get("shortlist_size", 25), lead=leadtime.run(), thesis=thesis.load(), machine=machine,
         weights=weights, **common), encoding="utf-8")
