@@ -1,6 +1,8 @@
 """Tests for version 2: thesis fit, review evidence, exits, heat, ledger, lead time, founder watch."""
 from datetime import date, datetime, timedelta
 
+import pytest
+
 from lsradar import db, evidence, founders, heat, leadtime, ledger, momentum, news, thesis
 from lsradar.collectors import exits
 from lsradar.heuristics import triage
@@ -106,6 +108,21 @@ def test_heat_ledger_and_momentum(tmp_path):
     comps = momentum.components(conn, 1, "2026-12-22")
     assert comps["review_pace"] == 1.0
     assert comps["shipping_speed"] == 0.5
+
+
+def test_install_growth_needs_two_weeks_and_rewards_doubling(tmp_path):
+    conn = db.connect(tmp_path / "g.db")
+    _company(conn, 1, "Fast", "2026-06-01")
+    db.add_signal(conn, 1, "play", "installs_play", 100_000, "2026-12-01")
+    db.add_signal(conn, 1, "play", "installs_play", 200_000, "2026-12-31")
+    assert momentum.components(conn, 1, "2026-12-31", "2026-06-01")["install_growth"] == 1.0
+    assert "install_growth" not in momentum.components(conn, 1, "2026-12-10", "2026-06-01")
+
+
+def test_time_machine_speed_scale():
+    from lsradar.timemachine import speed
+    assert speed(10_000, "2026-01-01", "2026-04-11") == pytest.approx(33.3, abs=0.1)  # 100 a day
+    assert speed(0, "2026-01-01", "2026-04-11") == 0
 
 
 def test_leadtime_matches_the_published_claim():
