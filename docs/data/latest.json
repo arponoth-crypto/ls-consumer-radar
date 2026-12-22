@@ -8,11 +8,11 @@
     },
     "Google Play": {
       "state": "ok",
-      "text": "1043 apps"
+      "text": "1064 apps"
     },
     "Funding news": {
       "state": "ok",
-      "text": "237 rounds from 327 headlines"
+      "text": "239 rounds from 332 headlines"
     },
     "Exit watch": {
       "state": "ok",
@@ -28,11 +28,11 @@
     },
     "Triage": {
       "state": "ok",
-      "text": "68 new or changed"
+      "text": "61 new or changed"
     },
     "Play details": {
       "state": "ok",
-      "text": "215 apps"
+      "text": "216 apps"
     },
     "YouTube": {
       "state": "skipped",
@@ -44,7 +44,7 @@
     },
     "Reviews": {
       "state": "ok",
-      "text": "36 apps"
+      "text": "37 apps"
     },
     "Claude reviews": {
       "state": "ok",
@@ -52,7 +52,7 @@
     },
     "Scoring": {
       "state": "ok",
-      "text": "1 scored (rules)"
+      "text": "2 scored (rules)"
     }
   },
   "top": [
