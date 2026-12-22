@@ -40,7 +40,7 @@
 <p class="muted">These score low only because the founder or funding history isn't public. A few minutes on LinkedIn could move them up.</p>
 <div class="scroll"><table>
   <tr><th>Company</th><th class="num">Now</th><th class="num">Up to</th><th class="num">Fits what they want now</th></tr>
-  {% for c in queue %}<tr><td><a href="c/{{ c.id }}.html"><b>{{ c.name }}</b></a><br><span class="muted">{{ c.one_line }}</span></td><td class="num">{{ c.total }}</td><td class="num">{{ c.upside }}</td><td class="num">{{ c.thesis_total }}</td></tr>{% endfor %}
+  {% for c in queue %}<tr><td><a href="c/{{ c.id }}.html"><b>{{ c.short }}</b></a><br><span class="muted">{{ c.one_line }}</span></td><td class="num">{{ c.total }}</td><td class="num">{{ c.upside }}</td><td class="num">{{ c.thesis_total }}</td></tr>{% endfor %}
 </table></div>
 {% endif %}
 
@@ -54,10 +54,11 @@
 {% endif %}
 
 {% if pool %}
-<h2>Small first rounds, last 9 months</h2>
+<h2>Small first rounds</h2>
+<p class="muted">Recent rounds of $3 million or less. "First-cheque fund" marks small funds whose companies larger funds look at next: Better Capital was in Slikk before Lightspeed.</p>
 <div class="scroll"><table>
   <tr><th>Date</th><th>Company</th><th>Round</th><th class="num">Amount</th><th>Investors named</th></tr>
-  {% for p in pool %}<tr><td style="white-space:nowrap">{{ p.day }}</td><td><a href="{{ p.url }}">{{ p.name }}</a></td><td>{{ p.round or "-" }}</td><td class="num">{% if p.amount %}${{ "{:,.0f}".format(p.amount) }}{% else %}-{% endif %}</td><td>{{ p.investors or "-" }}</td></tr>{% endfor %}
+  {% for p in pool %}<tr><td style="white-space:nowrap">{{ p.day }}</td><td><a href="{{ p.url }}">{{ p.name }}</a>{% if p.feeder %} <span class="pill strong">first-cheque fund</span>{% endif %}{% if p.unclear %}<br><span class="muted">headline doesn't say what it does</span>{% endif %}</td><td>{{ p.round or "-" }}</td><td class="num">{% if p.amount %}${{ "{:,.0f}".format(p.amount) }}{% else %}-{% endif %}</td><td>{{ p.investors or "-" }}</td></tr>{% endfor %}
 </table></div>
 {% endif %}
 
@@ -82,11 +83,8 @@
 {% if ledger_n %}<p class="muted">Prediction ledger: {{ ledger_n }} companies logged on the day they first reached the top 10; {{ ledger_hits }} have a funding round reported since.</p>{% endif %}
 
 {% if portfolio %}
-<h2>Sanity check: Lightspeed portfolio companies the radar also picked up</h2>
-<table>
-  <tr><th>Company</th><th class="num">Pattern</th><th class="num">Momentum</th></tr>
-  {% for c in portfolio %}<tr><td><a href="c/{{ c.id }}.html">{{ c.name }}</a></td><td class="num">{{ c.total if c.total is not none else "-" }}</td><td class="num">{{ c.momentum }}</td></tr>{% endfor %}
-</table>
+<h2>Sanity check</h2>
+<p>Today's sweep also ran into {{ portfolio|length }} companies Lightspeed already owns: {% for c in portfolio %}{{ c.short }}{% if not loop.last %}, {% endif %}{% endfor %}. They are left off the board. It means the search covers the right ground, not that it would have found them early.</p>
 {% endif %}
 
 <h2>Why companies were left out today</h2>

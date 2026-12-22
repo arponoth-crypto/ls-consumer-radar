@@ -17,6 +17,8 @@
   <div class="card"><div class="muted">Looks like</div><div style="font-size:19px;font-weight:600">{{ c.nearest or "-" }}</div><span class="muted">{{ c.nearest_reason }}</span></div>
 </div>
 
+{% if c.conflict %}<p><span class="pill match">Competes with {{ c.conflict.company }}</span> <span class="muted">Both: {{ c.conflict.job }}. {{ c.conflict.company }} is a Lightspeed company.</span></p>{% endif %}
+
 {% if c.by_claude %}
 <h2>Claude's review</h2>
 <div class="card"><p>{{ c.claude_summary }}</p>{% if c.claude_checked %}<p class="muted">Checked in the browser: {{ c.claude_checked|join(", ") }}</p>{% endif %}</div>
@@ -45,7 +47,7 @@
 </table>
 <table style="margin-top:10px">
   <tr><th>Date</th><th>Source</th><th>Signal</th><th class="num">Value</th></tr>
-  {% for s in c.history %}<tr><td>{{ s.day }}</td><td>{{ s.source }}</td><td>{{ s.kind }}</td><td class="num">{% if s.url %}<a href="{{ s.url }}">{{ "{:,.0f}".format(s.value) if s.value is not none else "" }}</a>{% else %}{{ "{:,.0f}".format(s.value) if s.value is not none else "" }}{% endif %}</td></tr>{% endfor %}
+  {% for s in c.history %}<tr><td>{{ s.day }}</td><td>{{ s.source }}</td><td>{{ s.label }}</td><td class="num">{% if s.url %}<a href="{{ s.url }}">{{ s.shown }}</a>{% else %}{{ s.shown }}{% endif %}</td></tr>{% endfor %}
 </table>
 
 {% if c.review_note %}
