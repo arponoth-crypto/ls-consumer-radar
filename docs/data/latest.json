@@ -8,15 +8,15 @@
     },
     "Google Play": {
       "state": "ok",
-      "text": "1058 apps"
+      "text": "1068 apps"
     },
     "Funding news": {
       "state": "ok",
-      "text": "239 rounds from 329 headlines"
+      "text": "242 rounds from 333 headlines"
     },
     "Exit watch": {
       "state": "ok",
-      "text": "10 departures from 97 headlines"
+      "text": "7 departures from 94 headlines"
     },
     "Launches": {
       "state": "ok",
@@ -24,11 +24,11 @@
     },
     "Triage": {
       "state": "ok",
-      "text": "2366 new or changed"
+      "text": "2386 new or changed"
     },
     "Play details": {
       "state": "ok",
-      "text": "781 apps"
+      "text": "192 apps"
     },
     "YouTube": {
       "state": "skipped",
@@ -40,7 +40,7 @@
     },
     "Reviews": {
       "state": "ok",
-      "text": "35 apps"
+      "text": "37 apps"
     },
     "Scoring": {
       "state": "ok",
@@ -49,124 +49,166 @@
   },
   "top": [
     {
-      "name": "AskPandit: AI Astrology Chat",
-      "one_line": "\u2b50 AskPandit \u2013 AI Astrology App | Kundli, Horoscope & Predictions Unlock the power of AI Astrology with AskPandit \u2014 your smart\u2026",
-      "priority": 49.6,
-      "total": 63,
-      "upside": 93,
-      "thesis_total": 52,
-      "verdict": "Match",
-      "momentum": "29",
-      "nearest": "ShareChat",
-      "nearest_reason": "same space: social; same users: bharat, vernacular"
-    },
-    {
-      "name": "Astro AI: Astrology & Kundli",
-      "one_line": "Astro AI is a Vedic astrology app with an AI astrologer who reads your own janam kundli",
-      "priority": 49.6,
-      "total": 53,
-      "upside": 83,
-      "thesis_total": 84,
-      "verdict": "Match",
-      "momentum": "11",
-      "nearest": "ShareChat",
-      "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
-    },
-    {
-      "name": "LeanR Fitness",
-      "one_line": "Leanr is a personal trainer and diet plan in one app, built for India",
-      "priority": 49.1,
-      "total": 53,
-      "upside": 95,
-      "thesis_total": 93,
-      "verdict": "Match",
-      "momentum": "0",
-      "nearest": "ShareChat",
-      "nearest_reason": "same model (platform); same users: bharat, vernacular"
-    },
-    {
-      "name": "Disha: AI Health Coach",
-      "one_line": "Disha: AI Health Coach Your personalised wellness companion for diet, fitness, and lifestyle guidance",
-      "priority": 49.0,
-      "total": 56,
-      "upside": 86,
-      "thesis_total": 43,
-      "verdict": "Match",
-      "momentum": "46",
-      "nearest": "SuperLiving",
-      "nearest_reason": "same space: health, wellness; both AI-first"
-    },
-    {
-      "name": "Hola: Talk It Out with AI",
-      "one_line": "Hola is an AI companion app for anyone who wants someone to talk to \u2014 anytime, about anything",
-      "priority": 47.3,
-      "total": 65,
-      "upside": 95,
-      "thesis_total": 71,
-      "verdict": "Match",
-      "momentum": "0",
-      "nearest": "ShareChat",
-      "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
-    },
-    {
-      "name": "MyNaksh",
-      "one_line": "Kundli / Kundali, Astrology, Horoscope & Chat with Astrologer \u2013 MyNaksh Get accurate kundli / kundali, astrology predictions\u2026",
-      "priority": 47.2,
-      "total": 60,
-      "upside": 90,
-      "thesis_total": 37,
-      "verdict": "Match",
-      "momentum": "40",
-      "nearest": "Apna",
-      "nearest_reason": "same space: jobs; same users: bharat, vernacular"
-    },
-    {
       "name": "PeerUp: English Speaking App",
       "one_line": "Scared to speak English",
-      "priority": 47.2,
+      "priority": 52.0,
       "total": 52,
       "upside": 82,
       "thesis_total": 62,
       "verdict": "Match",
-      "momentum": "26",
-      "nearest": "Trackk",
-      "nearest_reason": "same users: genz"
+      "momentum": "42",
+      "nearest": "Teachmint",
+      "nearest_reason": "same space: learning"
     },
     {
-      "name": "JEET AI: JEE & NEET AI Tutor",
-      "one_line": "Jeet AI is your personal AI tutor for NEET, JEE and Foundation",
-      "priority": 46.5,
-      "total": 57,
-      "upside": 87,
-      "thesis_total": 54,
+      "name": "AskPandit: AI Astrology Chat",
+      "one_line": "\u2b50 AskPandit \u2013 AI Astrology App | Kundli, Horoscope & Predictions Unlock the power of AI Astrology with AskPandit \u2014 your smart\u2026",
+      "priority": 50.3,
+      "total": 63,
+      "upside": 93,
+      "thesis_total": 42,
       "verdict": "Match",
-      "momentum": "25",
+      "momentum": "42",
+      "nearest": "ShareChat",
+      "nearest_reason": "same space: social; same users: bharat, vernacular"
+    },
+    {
+      "name": "LeanR Fitness",
+      "one_line": "Leanr is a personal trainer and diet plan in one app, built for India",
+      "priority": 50.3,
+      "total": 53,
+      "upside": 83,
+      "thesis_total": 93,
+      "verdict": "Match",
+      "momentum": "4",
+      "nearest": null,
+      "nearest_reason": ""
+    },
+    {
+      "name": "KnowBudy: AI Doubt Solver",
+      "one_line": "KnowBudy (Know Budy) is your AI doubt solver and homework helper for Class 1 to 12, JEE and NEET. Stuck on a question",
+      "priority": 50.2,
+      "total": 53,
+      "upside": 83,
+      "thesis_total": 84,
+      "verdict": "Match",
+      "momentum": "13",
+      "nearest": "Teachmint",
+      "nearest_reason": "same space: learning; same users: bharat"
+    },
+    {
+      "name": "AstroLokal",
+      "one_line": "AstroLokal connects you instantly with verified astrologers for live call and chat",
+      "priority": 50.0,
+      "total": 51,
+      "upside": 81,
+      "thesis_total": 30,
+      "verdict": "Match",
+      "momentum": "69",
+      "nearest": null,
+      "nearest_reason": ""
+    },
+    {
+      "name": "inXits: Mutual Fund",
+      "one_line": "About inXits inXits is India's intelligence-first wealth app, built by Ocean Finvest India Private Limited, a SEBI-Registered\u2026",
+      "priority": 45.3,
+      "total": 49,
+      "upside": 79,
+      "thesis_total": 80,
+      "verdict": "Weak match",
+      "momentum": "6",
+      "nearest": "Zomint",
+      "nearest_reason": "same space: wealth; same model (fintech); same users: metro"
+    },
+    {
+      "name": "Eaze App: Talk & Feel better",
+      "one_line": "Eaze: Your Safe Space for Support Eaze is a dedicated emotional wellness platform designed for anyone seeking a compassionate ear\u2026",
+      "priority": 43.8,
+      "total": 54,
+      "upside": 84,
+      "thesis_total": 51,
+      "verdict": "Match",
+      "momentum": "23",
       "nearest": "ShareChat",
       "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
     },
     {
-      "name": "Upbeat Together: Walk & Habits",
-      "one_line": "Getting healthier is easier when someone walks beside you",
-      "priority": 46.4,
-      "total": 53,
+      "name": "Hola: Talk It Out with AI",
+      "one_line": "Hola is an AI companion app for anyone who wants someone to talk to \u2014 anytime, about anything",
+      "priority": 43.1,
+      "total": 65,
       "upside": 95,
-      "thesis_total": 84,
+      "thesis_total": 57,
       "verdict": "Match",
       "momentum": "0",
+      "nearest": "ShareChat",
+      "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
+    },
+    {
+      "name": "Kavana - AI Chat Stories",
+      "one_line": "Kavana is an AI interactive story app where you do not read the story, you are in it",
+      "priority": 42.8,
+      "total": 53,
+      "upside": 83,
+      "thesis_total": 23,
+      "verdict": "Match",
+      "momentum": "49",
+      "nearest": "Dpanda",
+      "nearest_reason": "same space: content; same users: metro"
+    },
+    {
+      "name": "Tap Health: Blood Sugar Coach",
+      "one_line": "Tap Health is India's trusted blood sugar tracker and diabetes management app \u2014 designed for the 10 crore+ Indians living with\u2026",
+      "priority": 40.6,
+      "total": 48,
+      "upside": 78,
+      "thesis_total": 61,
+      "verdict": "Weak match",
+      "momentum": "10",
       "nearest": "SuperLiving",
-      "nearest_reason": "same space: health, wellness; same users: bharat; both AI-first"
+      "nearest_reason": "same space: health; both AI-first"
+    }
+  ],
+  "rivals": [
+    {
+      "name": "Disha: AI Health Coach",
+      "priority": 51.8,
+      "competes_with": "SuperLiving"
     },
     {
       "name": "FixMyScore : Credit Score App",
-      "one_line": "FixMyScore is India's dedicated credit score repair and improvement app \u2014 built for the 160 million Indians who are\u2026",
-      "priority": 46.3,
-      "total": 57,
-      "upside": 87,
-      "thesis_total": 62,
-      "verdict": "Match",
-      "momentum": "16",
-      "nearest": "Oolka",
-      "nearest_reason": "same space: credit, fintech; same model (fintech); both AI-first"
+      "priority": 51.4,
+      "competes_with": "Oolka"
+    },
+    {
+      "name": "SaveSage\u00ae: Credit Card Points",
+      "priority": 44.4,
+      "competes_with": "Oolka"
+    },
+    {
+      "name": "WealthQ",
+      "priority": 43.4,
+      "competes_with": "Zomint"
+    },
+    {
+      "name": "PowerUp Money: Mutual Funds",
+      "priority": 41.4,
+      "competes_with": "Zomint"
+    },
+    {
+      "name": "ScoreUp: Credit Score Builder",
+      "priority": 39.9,
+      "competes_with": "Oolka"
+    },
+    {
+      "name": "Otto Money: AI Wealth Advisor",
+      "priority": 38.9,
+      "competes_with": "Zomint"
+    },
+    {
+      "name": "NutriScan: Diet & Health Coach",
+      "priority": 38.6,
+      "competes_with": "SuperLiving"
     }
   ]
 }
