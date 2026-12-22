@@ -8,7 +8,7 @@ from datetime import date
 from .db import days_before, signal_on_or_before
 
 
-NEEDS_HISTORY = {"chart_rank_gain", "rating_growth", "install_jump"}
+NEEDS_HISTORY = {"chart_rank_gain": 7, "rating_growth": 7, "install_growth": 14}  # days on file before the signal means anything
 
 
 def _clip(x: float) -> float:
@@ -61,11 +61,14 @@ def components(conn, company_id: int, day: str, released: str | None = None) -> 
         except ValueError:
             pass
 
-    # Install band moved up in the last week.
-    band = signal_on_or_before(conn, company_id, "install_band", day)
-    band_old = signal_on_or_before(conn, company_id, "install_band", week_ago)
-    if band and band_old and band[0] > band_old[0]:
-        out["install_jump"] = 1.0
+    # Install growth: how much installs multiply per 30 days. Doubling in a month scores full marks.
+    # In the time-machine test every past deal with old store pages moved up an install band before its round.
+    if installs:
+        first = conn.execute("SELECT value, day FROM signals WHERE company_id=? AND kind='installs_play' AND day>=? AND day<=? ORDER BY day LIMIT 1",
+                             (company_id, days_before(day, 90), days_before(day, 14))).fetchone()
+        if first and first["value"]:
+            gap = (date.fromisoformat(day) - date.fromisoformat(first["day"])).days
+            out["install_growth"] = _clip((installs[0] / max(first["value"], 500)) ** (30 / gap) - 1)
 
     # YouTube views in the window: 1,000 views scores 0, 1,000,000 scores 1.
     yt = signal_on_or_before(conn, company_id, "youtube_views", day)
@@ -97,10 +100,10 @@ def components(conn, company_id: int, day: str, released: str | None = None) -> 
 def score(conn, company_id: int, day: str, weights: dict[str, float], released: str | None = None) -> tuple[float, dict]:
     comps = components(conn, company_id, day, released)
     usable = weights
-    if any(k in weights for k in NEEDS_HISTORY - set(comps)):
+    if any(k in weights for k in set(NEEDS_HISTORY) - set(comps)):
         first = conn.execute("SELECT MIN(day) AS d FROM signals WHERE kind IN ('rating_count_play','rating_count_ios','chart_rank')").fetchone()["d"]
-        if not first or first > days_before(day, 7):  # week one: nobody can have a week-on-week change yet
-            usable = {k: v for k, v in weights.items() if k not in NEEDS_HISTORY}
+        # Until there is enough history, nobody can score on these, so leave them out instead of counting zeros.
+        usable = {k: v for k, v in weights.items() if k in comps or k not in NEEDS_HISTORY or (first and first <= days_before(day, NEEDS_HISTORY[k]))}
     total_w = sum(usable.values()) or 1
     value = 100 * sum(weights.get(k, 0) * v for k, v in comps.items()) / total_w
     return round(value, 1), comps

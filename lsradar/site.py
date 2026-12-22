@@ -13,6 +13,7 @@ from . import claude_reviews, conflicts, gates, heat, leadtime, ledger, rubric, 
 from .db import days_before, signal_history
 from .heuristics import dedupe_rounds
 from .news import feeders_in
+from .settings import ROOT
 from .triage import alive, eligible
 
 env = Environment(loader=FileSystemLoader(Path(__file__).parent / "templates"), autoescape=select_autoescape(["html"]))
@@ -36,7 +37,7 @@ LABELS = {
     "rating_count_ios": "App Store ratings", "chart_rank": "App Store category rank", "review_pace": "Reviews a day",
     "app_updated": "App updated on", "momentum": "Momentum score", "youtube_views": "YouTube views",
     "install_speed": "Install speed", "chart_place": "App Store category place", "chart_rank_gain": "App Store rank gained",
-    "rating_growth": "Rating growth", "install_jump": "Moved up an install band", "shipping_speed": "Shipping speed", "recent_funding": "Recent round",
+    "rating_growth": "Rating growth", "install_growth": "Install growth", "shipping_speed": "Shipping speed", "recent_funding": "Recent round",
 }
 
 
@@ -215,11 +216,13 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
                            for r in conn.execute("SELECT * FROM funding_rounds WHERE company_id=? ORDER BY day DESC", (row["id"],))]
         (docs / "c" / f"{row['id']}.html").write_text(env.get_template("company.html").render(root="../", c=v, **common), encoding="utf-8")
 
+    tm_path = ROOT / "data" / "timemachine_results.json"
+    machine = json.loads(tm_path.read_text()) if tm_path.exists() else None
     bt_path = settings.data_dir / "backtest_results.json"
     backtest = json.loads(bt_path.read_text()) if bt_path.exists() else None
     (docs / "method.html").write_text(env.get_template("method.html").render(
         root="", criteria=rubric.load()["criteria"], rubric_hash=rubric.load()["hash"], backtest=backtest,
-        shortlist=settings.config.get("shortlist_size", 25), lead=leadtime.run(), thesis=thesis.load(),
+        shortlist=settings.config.get("shortlist_size", 25), lead=leadtime.run(), thesis=thesis.load(), machine=machine,
         weights=weights, **common), encoding="utf-8")
 
     if date.fromisoformat(day).weekday() == 0 or not any((docs / "digest").glob("*.md")):
