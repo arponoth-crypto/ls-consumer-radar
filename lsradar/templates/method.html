@@ -2,7 +2,7 @@
 {% block title %}Method · Consumer radar{% endblock %}
 {% block body %}
 <h2 style="margin-top:6px">How it works</h2>
-<p>A free scheduled job runs every morning. It reads 12 India App Store category charts, runs about 45 searches on Google Play and the App Store, and reads Indian funding news and press reports of senior people leaving big consumer companies. It merges sightings of the same company, checks each one, and gives the rest three separate scores.</p>
+<p>A free scheduled job runs every morning. It reads 12 India App Store category charts, runs about 45 searches on Google Play and the App Store plus a daily slice of 380 wider ones, and reads Indian funding news and press reports of senior people leaving big consumer companies. It merges sightings of the same company, checks each one, and gives the rest three separate scores.</p>
 <p>To be scored, a company needs proof it is Indian, an app under 4 years old (unless it just raised an early round), a real company behind it, and people still using it after 6 months. Brands, incumbents, banks and apps past the early stage are left out. The board lists how many each check removed.</p>
 <table>
   <tr><th>Score</th><th>Question it answers</th><th class="num">Weight in the ranking</th></tr>
@@ -24,7 +24,7 @@
   <tr><td>"Last day at" posts on X</td><td>23 posts, mostly from junior staff</td><td>Senior people, who rarely post it</td></tr>
   <tr><td>App stores</td><td>{{ deals.before_app }} of {{ deals.apps }} apps came out after the company was registered</td><td>Anything without an app yet</td></tr>
 </table></div>
-<p>Two things would beat the register. One is hearing it from the founder. The other is a longer list. Registration is required and dated, so the limit is now who I think to look up: I have 187 names from headlines and filings, and only {{ deals.exits }} of those {{ deals.n }} deals had a founder who would have been among them. A fund with its own list of people it wants to back could run the same check on it.</p>
+<p>A watch list of names was the weak part: I had 187, and only {{ deals.exits }} of those {{ deals.n }} deals had a founder who would have been on it. So the search now runs the other way. It starts from every new director and every app sold by a new company, and keeps what also shows up somewhere else. On {{ recall.lightspeed.n }} recent Lightspeed deals that raises the number findable before the first reported round from {{ recall.lightspeed.old_list }} to <b>{{ recall.lightspeed.either }}</b>, and on {{ recall.fair.n }} startups from funding round-ups from {{ recall.fair.old_list }} to {{ recall.fair.either }}. The <a href="new.html">New companies page</a> has the list, the numbers and what it still misses.</p>
 <p class="muted">I run it from a browser on a short list, because the free directories limit automated reading and republishing. Licensed feeds of the same register <a href="https://api.filesure.in/pricing.html">list prices from ₹1.50 a lookup</a>, so checking 300 people a week would cost about ₹450. The <a href="people.html">Founders page</a> has the cases.</p>
 
 <h2>Would it have been early enough?</h2>

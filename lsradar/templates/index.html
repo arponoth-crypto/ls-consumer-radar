@@ -15,6 +15,16 @@
 <p class="muted"><a href="people.html">What they said, how long the window stays open, and how to find the quiet ones</a>.</p>
 {% endif %}
 
+{% if fresh %}
+<h2>Then these new companies</h2>
+<p>All were registered since January 2025, sell to consumers today, and were checked by hand.</p>
+<div class="scroll"><table>
+  <tr><th>Company</th><th>What it does</th><th>Who runs it</th><th>Money so far</th></tr>
+  {% for c in fresh %}<tr><td><a href="{{ c.source }}"><b>{{ c.name }}</b></a></td><td>{{ c.what }}</td><td>{{ c.founder }}<br><span class="muted">{{ c.background }}</span></td><td>{{ c.funding }}</td></tr>{% endfor %}
+</table></div>
+<p class="muted"><a href="new.html">The longer list, and how it gets made</a>.</p>
+{% endif %}
+
 <h2>Today's top {{ top|length }} companies</h2>
 <label class="filter"><input type="checkbox" id="aiOnly"> Consumer AI only</label>
 <div class="scroll"><table id="board">

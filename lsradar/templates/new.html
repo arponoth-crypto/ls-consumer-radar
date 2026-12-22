@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}New companies · Consumer radar{% endblock %}
+{% macro listing(title, rows) %}{% if rows %}
+<h2>{{ title }}</h2>
+<div class="scroll"><table>
+  <tr><th>Company</th><th>What it does</th><th>Who runs it</th><th>Money so far</th><th>For and against</th></tr>
+  {% for c in rows %}<tr>
+    <td><a href="{{ c.source }}"><b>{{ c.name }}</b></a><br><span class="muted">{{ c.city }}<br>registered {{ c.registered }}{% if c.source_2 %}<br><a href="{{ c.source_2 }}">second source</a>{% endif %}</span></td>
+    <td>{{ c.what }}{% if c.traction %}<br><span class="muted">{{ c.traction }}</span>{% endif %}</td>
+    <td>{{ c.founder }}<br><span class="muted">{{ c.background }}</span></td>
+    <td>{{ c.funding }}</td>
+    <td>{{ c.good }}<br><span class="muted">{{ c.against }}</span></td>
+  </tr>{% endfor %}
+</table></div>
+{% endif %}{% endmacro %}
+{% block body %}
+<h2 style="margin-top:6px">Companies that didn't exist two years ago</h2>
+<p>Each of these was registered since January 2025 and has something a consumer can use or buy today. I checked each one by hand on {{ checked }}. They came from reading the company register from its newest end, not from searching for names I already knew.</p>
+{{ listing("Worth a first call", groups.meet) }}
+{{ listing("Worth watching", groups.watch) }}
+{{ listing("New, but too close to a Lightspeed company", groups.rival) }}
+<p class="muted">"None found" means none in public reports; a cheque may already be signed. User numbers are the companies' own unless they come from an app store.</p>
+
+{% if funnel %}
+<h2>How the list gets made</h2>
+<p>I used to keep a list of people who might start something and look them up. That fails whenever the founder isn't on the list, and most aren't. So I turned it round and start from everything that is new.</p>
+<div class="scroll"><table>
+  <tr><th>Route</th><th>Starts from</th><th>Keeps</th><th class="num">Left to read</th></tr>
+  <tr><td><b>Apps</b></td><td>{{ funnel.terms }} everyday searches on the App Store, which returned {{ "{:,}".format(funnel.apps) }} apps</td><td>Apps whose seller, a legal name, is an Indian company registered since January 2025</td><td class="num">{{ "{:,}".format(funnel.young) }}</td></tr>
+  <tr><td><b>People</b></td><td>About {{ "{:,}".format((funnel.directors / 10000)|round|int * 10000) }} people who got a director number since January 2025</td><td>Uncommon names that also appear in business news, minus family firms</td><td class="num">{{ funnel.people }}</td></tr>
+</table></div>
+<p>About a hundred new apps a month come through the first route. Then I read. {{ funnel.vetted }} of its companies have been checked one by one so far, and most were dropped: a local service with one city and no named founder looks the same as a startup until someone opens it.</p>
+{% endif %}
+
+{% if recall %}
+<h2>How much does it miss?</h2>
+<p>I took {{ recall.fair.n }} consumer startups from weekly funding round-ups, chosen before I knew which ones the method would find, plus {{ recall.lightspeed.n }} recent Lightspeed consumer deals, and asked which ones were findable before the first reported round.</p>
+<div class="scroll"><table>
+  <tr><th>Findable before the round by</th><th class="num">{{ recall.fair.n }} from round-ups</th><th class="num">{{ recall.lightspeed.n }} Lightspeed deals</th></tr>
+  <tr><td>My old list of 187 names</td><td class="num">{{ recall.fair.old_list }}</td><td class="num">{{ recall.lightspeed.old_list }}</td></tr>
+  <tr><td>People route</td><td class="num">{{ recall.fair.people }}</td><td class="num">{{ recall.lightspeed.people }}</td></tr>
+  <tr><td>Apps route</td><td class="num">{{ recall.fair.apps_before }}</td><td class="num">{{ recall.lightspeed.apps_before }}</td></tr>
+  <tr><td><b>Either</b></td><td class="num"><b>{{ recall.fair.either }}</b></td><td class="num"><b>{{ recall.lightspeed.either }}</b></td></tr>
+</table></div>
+<p>The gap between the two columns is the useful part. Lightspeed mostly backs apps, and apps leave a trail. Of the {{ recall.fair.missed|length }} it missed in the first group, ten are product brands or cafes with no app: Troovy, SkinInspired, Tuco, The Health Factory, First Coffee, Alienkind, Escape Plan, The Stack, LNGVTY and Foundry.</p>
+<p class="muted">Findable is generous. I searched the App Store today, and a new app ranks lower than a famous one, so some of these would have been buried at the time. I wrote the searches after picking the test startups, though none of them names a company. SuperLiving's app was sold under its founder's own name, so the company match alone would have missed it. Every row is in <code>data/recall_test.csv</code>.</p>
+{% endif %}
+<p class="muted">The app searches run every morning with the rest of the radar. Matching to the register is done by hand. This first pass used the public index of a free company directory, which runs two to three months behind. The ministry publishes its own list of every company formed in a month a few days after the month ends, so that's the better source from here, and <code>lsradar/census.py</code> reads it. New companies and people nobody has reported on stay off this page.</p>
+{% endblock %}
