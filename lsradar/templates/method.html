@@ -13,7 +13,19 @@
 <p class="muted">The weights are my judgment, not a fitted model. 25 deals are far too few to train one.</p>
 
 <h2>Why it starts with people</h2>
-<p>The tests below show app data mostly turns up after the first conversation. A founder's exit comes earlier: for Emversity it was public about 8 weeks before a Lightspeed partner joined the board, and for Oolka 23 months before the round was announced. The <a href="people.html">Founders page</a> has the live list, a study of {{ study.total }} past exits and the resignation letters.</p>
+<p>The tests below show app data mostly turns up after the first conversation, so the radar looks for the founder first. I compared the public traces a new founder leaves.</p>
+<div class="scroll"><table>
+  <tr><th>Trace</th><th>What it caught</th><th>What it misses</th></tr>
+  <tr><td><b>Company register</b></td><td><b>{{ deals.early }} of {{ deals.n }}</b> recent Lightspeed consumer deals were registered before the first funding news, by a median of {{ deals.median|int }} weeks</td><td>People not on the list, common names, companies registered abroad, and famous founders funded before the paperwork</td></tr>
+  <tr><td>Press reports of exits</td><td>{{ deals.exits }} of the same {{ deals.n }} deals</td><td>Anyone a reporter didn't write about, especially at private companies</td></tr>
+  <tr><td>Resignation letters filed with the exchange</td><td>74 exits at 41 listed companies, a few with an honest reason</td><td>Zepto, CRED, Flipkart, PhonePe and every other private company</td></tr>
+  <tr><td>LinkedIn "stealth" searches</td><td>Free to run by hand; names hidden outside your own network</td><td>Founders who don't update it. One senior leaver I found in the register still showed the old job months later</td></tr>
+  <tr><td>Stealth Startup Spy, a US tracker</td><td>About 3 of 91 people I sampled were in India, and none was a recent Lightspeed founder</td><td>India</td></tr>
+  <tr><td>"Last day at" posts on X</td><td>23 posts, mostly from junior staff</td><td>Senior people, who rarely post it</td></tr>
+  <tr><td>App stores</td><td>{{ deals.before_app }} of {{ deals.apps }} apps came out after the company was registered</td><td>Anything without an app yet</td></tr>
+</table></div>
+<p>Two things would beat the register. One is hearing it from the founder. The other is a longer list. Registration is required and dated, so the limit is now who I think to look up: I have 187 names from headlines and filings, and only {{ deals.exits }} of those {{ deals.n }} deals had a founder who would have been among them. A fund with its own list of people it wants to back could run the same check on it.</p>
+<p class="muted">I run it from a browser on a short list, because the free directories limit automated reading and republishing. Licensed feeds of the same register <a href="https://api.filesure.in/pricing.html">list prices from ₹1.50 a lookup</a>, so checking 300 people a week would cost about ₹450. The <a href="people.html">Founders page</a> has the cases.</p>
 
 <h2>Would it have been early enough?</h2>
 <p>Announcement dates flatter every sourcing tool, because investors meet founders long before the news. SuperLiving's founder said on <a href="{{ lead.contact_source }}">Lightspeed's own show</a> that they had been talking for almost {{ lead.contact_months }} months before the Series A. So for each recent deal I checked whether the first findable trace came more than {{ lead.contact_months }} months before the round.</p>

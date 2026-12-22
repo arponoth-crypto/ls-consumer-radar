@@ -2,7 +2,26 @@
 {% block title %}Founders · Consumer radar{% endblock %}
 {% block body %}
 <h2 style="margin-top:6px">Find the founder, not the app</h2>
-<p>By the time an app shows up in the charts, somebody has usually met the founder. So this page starts with senior people who have just left Indian consumer companies.</p>
+<p>By the time an app shows up in the charts, somebody has usually met the founder. So the radar looks for one moment: a senior person from a consumer company becoming a director of a brand-new one.</p>
+
+{% if cases %}
+<h2>The company register can't stay in stealth</h2>
+<p>Founders choose what goes on LinkedIn and what they tell reporters. They don't choose this: before an Indian startup can sell shares to a fund it has to be a registered company, and the register names its directors. So I keep a list of senior people from consumer companies, listed and private, and look for their names on companies that didn't exist a few weeks earlier. Why they said they left doesn't matter.</p>
+<div class="scroll"><table>
+  <tr><th>Founder</th><th>What they said on leaving</th><th>Company registered</th><th class="num">Weeks before the news</th><th>What the news was</th></tr>
+  {% for c in cases %}<tr>
+    <td><b>{{ c.founder }}</b><br><span class="muted">{{ c.left }}</span></td>
+    <td>{{ c.said }}<br><span class="muted">{{ c.left_day[:7] }}</span></td>
+    <td style="white-space:nowrap">{% if c.registered_source == "withheld" %}{{ c.registered }}{% else %}<a href="{{ c.registered_source }}">{{ c.registered }}</a><br><span class="muted">{{ c.startup }}</span>{% endif %}</td>
+    <td class="num">{% if c.weeks > 0 %}<b style="color:var(--good)">{{ c.weeks }}</b>{% else %}<b style="color:var(--bad)">{{ c.weeks }}</b>{% endif %}</td>
+    <td>{{ c.news }}. <a href="{{ c.news_source }}">source</a></td>
+  </tr>{% endfor %}
+</table></div>
+<p>The first row is the best test I have, because his name matched before I had seen any report that he was raising. His company was registered 19 weeks before the press linked him to Lightspeed, and his own director record starts 14 weeks before. The report was already eight weeks old when I ran the check, so this shows the register had it first, not that I called it. I've left the company's name out because I haven't found it announced.</p>
+<p>Dale Vaz is the miss. Investors who already knew him had agreed to fund him before the paperwork was done, and nothing public beats that.</p>
+<p>It also holds up against Lightspeed's own deals. For all {{ deals.n }} recent consumer deals where I have both dates, the company was registered before the first funding news, by a median of {{ deals.median|int }} weeks. Only {{ deals.exits }} of the {{ deals.n }} had a founder whose exit made the news.</p>
+<p class="muted">What it can't do: it only finds people already on the list, and it misses companies registered abroad or in a relative's name. Common names mostly turn up strangers, so I only trust rare ones, and even those need a second check. I run it from a browser on a short list of names, because the free directories limit automated reading and republishing. Any new company I find that nobody has reported stays off this page.</p>
+{% endif %}
 
 {% if founders %}
 <h2>Starting something, no round found</h2>
@@ -27,7 +46,7 @@
   <tr><td><b>{{ study.all.label }}</b></td><td class="num">{{ study.all.n }}</td><td class="num"><b>{{ study.all.founded }}</b></td></tr>
   {% for r in study.said + study.who %}<tr><td>{{ r.label }}</td><td class="num">{{ r.n }}</td><td class="num"><b>{{ r.founded }}</b></td></tr>{% endfor %}
 </table></div>
-<p>So the useful question isn't who left. It's what they said on the way out. The last three rows split the same people by the job they left.</p>
+<p>People who say they're starting up usually do. But the reason alone isn't enough: headlines had shown only one founder among the {{ study.said[1].n }} who gave another reason, and the register turned up {{ study.said[1].founded - 1 }} more. The last three rows split the same people by the job they left.</p>
 <p class="muted">Counts of founders are minimums: many next steps couldn't be found, and people who start something are easier to trace than people who don't. Press-covered exits only. The full list is in <code>data/exits_study.csv</code>.</p>
 
 <h2>How long is the window?</h2>
