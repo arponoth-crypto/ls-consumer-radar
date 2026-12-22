@@ -24,6 +24,23 @@ List funding rounds newest first with dates as YYYY-MM. Traction facts must carr
 article date. Set is_brand if the company mainly sells its own physical products."""
 
 
+def play_queue(conn, day: str) -> list[int]:
+    """Which app pages to read today: every app once, then daily while it is a candidate and
+    every two weeks otherwise."""
+    rows = conn.execute("SELECT id, details_day, gate_reason, excluded_reason FROM companies WHERE play_id IS NOT NULL").fetchall()
+    new, live, stale = [], [], []
+    for r in rows:
+        if r["excluded_reason"]:
+            continue
+        if not r["details_day"]:
+            new.append(r["id"])
+        elif not r["gate_reason"]:
+            live.append(r["id"])
+        elif (date.fromisoformat(day) - date.fromisoformat(r["details_day"])).days >= 14:
+            stale.append(r["id"])
+    return new + live + stale
+
+
 def refresh_play(conn, settings, company_ids: list[int], day: str, app_fn=None, cap: int = 150) -> int:
     """Fetch Play app pages for these companies (installs, ratings, release date, address)."""
     country, lang = settings.config.get("country", "in"), settings.config.get("lang", "en")
@@ -39,6 +56,9 @@ def refresh_play(conn, settings, company_ids: list[int], day: str, app_fn=None, 
         for col in ("website", "developer_address", "released", "category"):
             if d.get(col):
                 conn.execute(f"UPDATE companies SET {col}=COALESCE({col}, ?) WHERE id=?", (d[col], cid))
+        conn.execute("UPDATE companies SET details_day=? WHERE id=?", (day, cid))
+        if d.get("developer"):
+            conn.execute("UPDATE companies SET developer=? WHERE id=?", (d["developer"], cid))
         if d.get("description"):
             conn.execute("UPDATE companies SET description=? WHERE id=?", (d["description"], cid))
         if d.get("installs"):

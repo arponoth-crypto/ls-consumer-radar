@@ -42,6 +42,11 @@ def exclusion_reason(name: str, developer: str | None, exclude: dict) -> str | N
     names = {x.lower() for x in exclude.get("names", [])}
     if n in names:
         return f"on the exclude list ({n})"
+    by = re.search(r"\bby ([a-z0-9 ]+)$", re.split(r"\s[-|–—]\s|:\s", name.lower())[0].strip())
+    if by and norm_name(by.group(1)) in names:
+        return f"on the exclude list (sub-brand of {by.group(1)})"
+    if norm_name(developer or "") in names:
+        return f"developer on the exclude list ({developer})"
     dev = (developer or "").lower()
     if dev and _excluded_dev(dev, exclude.get("developers", [])):
         return f"developer on the exclude list ({developer})"

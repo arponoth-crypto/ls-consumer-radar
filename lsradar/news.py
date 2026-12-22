@@ -16,43 +16,58 @@ given), and the investors named. Say whether it is an Indian startup selling mai
 Use only the text given; leave fields null when the text doesn't say."""
 
 CR_TO_USD = 115_000
-_VERB = r"(?:raises|raised|bags|secures|nets|gets|closes|picks up)"
+_VERB = r"(?:raises|raised|bags|secures|nets|gets|closes|picks up|lands|scores|receives|garners)"
+_ROUND = re.compile(r"(pre-?\s?seed|pre-?\s?series [a-c]|\bseed\b|series [a-h]\b|\bbridge\b|\bangel\b)", re.I)
+_MONEY_WORDS = re.compile(r"\b(funding|round|investment|capital)\b", re.I)
+_LEAD_IN = re.compile(r"^(\[?(exclusive|update|updated|breaking|funding alert|scoop)\]?\s*[:|-]?\s*)+", re.I)
+_PLACE = re.compile(r"^[A-Z][A-Za-z ]{2,20}[- ](based|headquartered)\s+", re.I)
+# Words that end the description part of a headline: "Healthcare startup | Zoomedo".
+_MARKERS = (" startup ", " platform ", " app ", " brand ", " company ", " firm ", " marketplace ", " fintech ", " edtech ",
+            " healthtech ", " maker ", " venture ", " provider ", " player ", " insurtech ", " wealthtech ", " agritech ", " chain ")
 
 
 def parse_amount(text: str) -> float | None:
     t = text.replace(",", "")
-    m = re.search(r"\$\s?([\d.]+)\s?(mn|million|m|k|bn)?\b", t, re.I)
+    m = re.search(r"(?:\$|\busd\s?|us\$)\s?([\d.]+)\s?(mn|million|m|k|bn|billion)?\b", t, re.I)
     if m:
-        v = float(m.group(1))
+        v = float(m.group(1).rstrip("."))
         unit = (m.group(2) or "").lower()
-        return v * {"mn": 1e6, "million": 1e6, "m": 1e6, "k": 1e3, "bn": 1e9}.get(unit, 1)
-    m = re.search(r"(?:rs\.?|inr|₹)\s?([\d.]+)\s?(cr|crore|lakh)", t, re.I)
+        return v * {"mn": 1e6, "million": 1e6, "m": 1e6, "k": 1e3, "bn": 1e9, "billion": 1e9}.get(unit, 1)
+    m = re.search(r"(?:rs\.?|inr|₹)\s?([\d.]+)\s?(cr|crore|lakh|l)\b", t, re.I)
     if m:
-        v = float(m.group(1))
+        v = float(m.group(1).rstrip("."))
         return v * CR_TO_USD if m.group(2).lower().startswith("cr") else v * CR_TO_USD / 100
     return None
 
 
 def heuristic_extract(item: dict) -> dict:
-    title = item["title"]
-    m = re.match(rf"^(?P<before>.+?)\s{_VERB}\b", title, re.I)
+    title = _LEAD_IN.sub("", item["title"].strip())
+    m = re.match(rf"^(?P<before>.+?)\s{_VERB}\b(?P<after>.*)$", title, re.I)
     if not m:
         return {"is_funding_round": False}
-    before = m.group("before").strip()
-    before = re.sub(r"^(exclusive|breaking)\s*:\s*", "", before, flags=re.I)
-    for marker in (" startup ", " platform ", " app ", " brand ", " company "):
-        if marker in f" {before.lower()} ":
-            idx = f" {before.lower()} ".rfind(marker)
-            before = f" {before} "[idx + len(marker):].strip()
-    rnd = None
-    rm = re.search(r"(pre-seed|pre-series [a-c]|seed|series [a-e]|bridge|angel)", title, re.I)
-    if rm:
-        rnd = rm.group(1)
-    inv = re.search(r"led by ([^,;]+)", title, re.I)
+    before, after = m.group("before").strip(), m.group("after")
+    rm, amount = _ROUND.search(after), parse_amount(after)
+    # "BharatPe secures RBI approval" is not a round: ask for an amount, a named round or the word funding.
+    if amount is None and not rm and not _MONEY_WORDS.search(after):
+        return {"is_funding_round": False}
+    what = None
+    before = _PLACE.sub("", before)
+    low = f" {before.lower()} "
+    cut = max((low.rfind(k) + len(k) for k in _MARKERS if k in low), default=0)
+    if cut:
+        name = f" {before} "[cut:].strip()
+        if name:
+            what, before = f" {before} "[:cut].strip(), name
+    before = re.sub(r"^(ai|the)\s+(?=[A-Z])", "", before, flags=re.I).strip(" ,'’\"")
+    if not before or len(before.split()) > 5 or re.search(r"\b(startups|founders?|funds?|investors?|week|these|how|why)\b", before, re.I):
+        return {"is_funding_round": False}
+    inv = re.search(r"\bled by ([^,;]+)", after, re.I) or re.search(r"\bfrom ([A-Z][^,;]+)", after)
+    rnd = re.sub(r"\s+", " ", rm.group(1)) if rm else None
+    if rnd:
+        rnd = re.sub(r"(?i)^pre\s?-?\s?", "pre-", rnd) if rnd.lower().startswith("pre") else rnd
     return {
-        "is_funding_round": True, "company": before, "what_it_does": None, "round": rnd,
-        "amount_usd": parse_amount(title), "investors": [inv.group(1).strip()] if inv else [],
-        "is_indian_consumer": True,
+        "is_funding_round": True, "company": before, "what_it_does": what or (item.get("summary") or "")[:240] or None,
+        "round": rnd, "amount_usd": amount, "investors": [inv.group(1).strip()] if inv else [], "is_indian_consumer": None,
     }
 
 

@@ -10,11 +10,11 @@ import argparse
 import json
 import logging
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import claude_reviews, db, enrich, momentum as mom, news, reviews, score, site, triage
-from .collectors import apple, exits, funding, play
+from . import claude_reviews, db, enrich, heuristics, momentum as mom, news, reviews, score, site, thesis, triage
+from .collectors import apple, exits, funding, launches, play
 from .llm import LLM
 from .net import Http
 from .normalize import upsert_company
@@ -37,6 +37,24 @@ def ingest(conn, day: str, sightings: list[dict], source: str) -> int:
         for term in s.get("terms", []):
             conn.execute("INSERT OR IGNORE INTO app_terms(company_id, term, first_day) VALUES (?,?,?)", (cid, term, day))
     return len(sightings)
+
+
+def shortlist_for(conn, day: str, rows: dict, elig: list[int], final: dict, weights: dict, size: int, slots: int) -> list[int]:
+    """Who gets reviews read and a full score today. Every candidate gets a quick rule score first, so a
+    company is picked for fitting the pattern and the thesis as well as for moving fast."""
+    ref = date.fromisoformat(day)
+    quick = {}
+    for cid in elig:
+        facts = score.build_facts(conn, rows[cid], day)
+        parts = {"pattern": heuristics.score(facts, ref)["total"], "momentum": final[cid][0],
+                 "thesis": thesis.score(facts["tags"], rows[cid]["description"], None)["total"]}
+        quick[cid] = sum(weights.get(k, 0) * v for k, v in parts.items())
+    order = sorted(elig, key=lambda c: (-quick[c], rows[c]["name"]))
+    picked = order[: max(size - slots, 0)]
+    # Keep a few places for newly funded companies, which have little app data yet.
+    funded = [c for c in order if "recent_funding" in final[c][1] and c not in picked][:slots]
+    picked += funded
+    return picked + [c for c in order if c not in picked][: size - len(picked)]
 
 
 def step(status: dict, name: str, fn, *args, **kw):
@@ -83,10 +101,9 @@ def main(argv: list[str] | None = None) -> int:
 
     # 1-2. Collect and resolve
     if settings.source("apple").get("enabled"):
-        step(status, "App Store", lambda: f"{ingest(conn, day, apple.collect(http, settings.source('apple'), country), 'apple')} apps")
+        step(status, "App Store", lambda: f"{ingest(conn, day, apple.collect(http, settings.source('apple'), country, settings.source('play').get('search_terms'), pause=0 if fx else 2.6), 'apple')} apps")
     if settings.source("play").get("enabled"):
         step(status, "Google Play", lambda: f"{ingest(conn, day, play.discover(settings.source('play'), country, lang, pause=0 if fx else 1.0, search_fn=fx.search if fx else None), 'play')} apps")
-    funding_facts: dict[int, dict] = {}
 
     def do_funding():
         items = funding.collect(http, settings.source("funding"))
@@ -96,7 +113,6 @@ def main(argv: list[str] | None = None) -> int:
             conn.execute("INSERT OR IGNORE INTO funding_rounds(company_id, round, amount_usd, day, investors, url, headline) VALUES (?,?,?,?,?,?,?)",
                          (cid, ev.get("round"), ev.get("amount_usd"), item.get("published") or day,
                           json.dumps(ev.get("investors") or []), item["url"], item["title"]))
-            funding_facts[cid] = {"funding_news": item["title"]}
         return f"{len(events)} rounds from {len(items)} headlines"
 
     if settings.source("funding").get("enabled"):
@@ -105,23 +121,24 @@ def main(argv: list[str] | None = None) -> int:
     def do_exits():
         found = exits.collect(http, settings.source("exits"))
         for e in found:
-            conn.execute("INSERT OR IGNORE INTO exits(title, company, publisher, day, url, starting_up, found) VALUES (?,?,?,?,?,?,?)",
-                         (e["title"], e["company"], e["publisher"], e["day"], e["url"], int(e["starting_up"]), day))
-        return f"{len(found)} headlines"
+            conn.execute("INSERT INTO exits(title, company, publisher, day, url, starting_up, outlets, found) VALUES (?,?,?,?,?,?,?,?) "
+                         "ON CONFLICT(title) DO UPDATE SET starting_up=excluded.starting_up, outlets=MAX(outlets, excluded.outlets)",
+                         (e["title"], e["company"], e["publisher"], e["day"], e["url"], int(e["starting_up"]), e["outlets"], day))
+        return f"{len(found)} departures from {sum(e['outlets'] for e in found)} headlines"
 
     if settings.source("exits").get("enabled"):
         step(status, "Exit watch", do_exits)
+    if settings.source("launches").get("enabled") and not fx:
+        step(status, "Launches", lambda: f"{launches.ingest(conn, settings, day)} on file")
     conn.commit()
     if fx:
         fx.seed_history(conn, day)
 
     # 3. Triage, then Play details for eligible apps, then re-triage anything whose facts changed
-    step(status, "Triage", lambda: f"{triage.run(conn, settings, llm, funding_facts)} new or changed")
-    rows = conn.execute("SELECT * FROM companies").fetchall()
-    elig = [r["id"] for r in rows if triage.eligible(r, settings)[0]]
+    step(status, "Triage", lambda: f"{triage.run(conn, settings, llm, day)} new or changed")
     if settings.source("play").get("enabled"):
-        step(status, "Play details", lambda: f"{enrich.refresh_play(conn, settings, elig, day, app_fn=fx.app if fx else None, cap=cfg.get("play_details_cap", 400))} apps")
-        triage.run(conn, settings, llm, funding_facts)
+        step(status, "Play details", lambda: f"{enrich.refresh_play(conn, settings, enrich.play_queue(conn, day), day, app_fn=fx.app if fx else None, cap=cfg.get("play_details_cap", 1200))} apps")
+        triage.run(conn, settings, llm, day)
     conn.commit()
 
     # 4. Momentum, YouTube for the leaders, momentum again, shortlist
@@ -135,13 +152,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         status["YouTube"] = {"state": "skipped", "text": "no key"}
     final = {cid: mom.score(conn, cid, day, weights, rows[cid]["released"]) for cid in elig}
-    size, slots = cfg.get("shortlist_size", 25), cfg.get("funding_slots", 5)
-    by_momentum = sorted(elig, key=lambda c: (-final[c][0], rows[c]["first_seen"]))
-    shortlist = by_momentum[: max(size - slots, 0)]
-    # Keep a few places for newly funded companies, which have little app data yet.
-    funded = [c for c in by_momentum if "recent_funding" in final[c][1] and c not in shortlist]
-    shortlist += funded[:slots]
-    shortlist += [c for c in by_momentum if c not in shortlist][: size - len(shortlist)]
+    shortlist = shortlist_for(conn, day, rows, elig, final, cfg.get("priority_weights", {"pattern": 1}),
+                              cfg.get("shortlist_size", 60), cfg.get("funding_slots", 5))
     for cid in elig:
         if final[cid][1]:
             db.add_signal(conn, cid, "radar", "momentum", final[cid][0], day)

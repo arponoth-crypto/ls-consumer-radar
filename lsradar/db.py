@@ -6,6 +6,8 @@ import sqlite3
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+VERSION = 2
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS companies (
     id INTEGER PRIMARY KEY,
@@ -24,7 +26,9 @@ CREATE TABLE IF NOT EXISTS companies (
     triage_json TEXT,
     triage_hash TEXT,
     excluded_reason TEXT,
-    is_ls_portfolio INTEGER DEFAULT 0
+    is_ls_portfolio INTEGER DEFAULT 0,
+    details_day TEXT,
+    gate_reason TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_companies_norm ON companies(norm_name);
 CREATE TABLE IF NOT EXISTS aliases (
@@ -105,6 +109,7 @@ CREATE TABLE IF NOT EXISTS exits (
     day TEXT,
     url TEXT,
     starting_up INTEGER DEFAULT 0,
+    outlets INTEGER DEFAULT 1,
     found TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS review_evidence (
@@ -135,6 +140,13 @@ def days_before(day: str, n: int) -> str:
 def connect(path: Path) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
+    # The first live run (22 Dec 2026) had no gates and stored misread rounds. Its one day of data is
+    # thrown away once, rather than patched; the old file stays in git history.
+    if conn.execute("PRAGMA user_version").fetchone()[0] < VERSION:
+        for t in [r["name"] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")]:
+            conn.execute(f'DROP TABLE "{t}"')
+        conn.execute(f"PRAGMA user_version={VERSION}")
+        conn.commit()
     conn.executescript(SCHEMA)
     return conn
 

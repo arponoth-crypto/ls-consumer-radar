@@ -1,8 +1,8 @@
 """Category heat: which search terms are filling up with new apps.
 
 Compares apps released in the last 6 months with the 6 months before, using
-Play release dates. It works from the first run because it doesn't need history.
-Play search returns a limited list per term, so read it as a direction, not a count."""
+store release dates. It works from the first run because it doesn't need history.
+The stores return a limited list per term, so read it as a direction, not a count."""
 from __future__ import annotations
 
 from .db import days_before

@@ -35,6 +35,45 @@ def _months_between(d: str | None, ref: date) -> float | None:
     return (ref.year - y) * 12 + (ref.month - mo)
 
 
+_B2B = re.compile(
+    r"(semiconductor|\bchips?\b|robotic|humanoid|\bsaas\b|enterprise|\bb2b\b|spacetech|space ?tech|satellite|defen[cs]e|drones?\b|"
+    r"manufactur|industrial|supply chain|\bbatter(y|ies)\b|ev charg|climate|deep ?tech|developer tools|\bapis?\b|cyber ?security|"
+    r"for (doctors|hospitals|banks|lenders|businesses|brands|exporters|sales teams|merchants|nbfcs)|medical equipment|medtech|"
+    r"\bnbfc\b|solar|rooftop|payment aggregat|infrastructure|logistics|freight|agri ?tech|hr ?tech|\bcrm\b|\berp\b|"
+    r"data cent(er|re)|sme lend|msme|voice ai agents? for|co-?working|real estate fund|biotech|pharma\b)", re.I)
+_CONSUMER = re.compile(
+    r"(consumer|\bapp\b|users|parents|students|patients|families|women|shoppers|marketplace|quick commerce|fashion|grocer|"
+    r"home services|astrolog|dating|wellness|fitness|health ?tech|healthcare startup|ed ?tech|fintech|wealth ?tech|insur ?tech|travel ?tech|"
+    r"pet ?care|baby|kids|learning|savings|personal finance|content|short video|micro ?drama|entertainment|gaming|social|"
+    r"\bcompanion|\bcoach|tutor|food delivery|salon|beauty|diagnostic|mental health|nutrition)", re.I)
+_BRAND = re.compile(r"(\bbrands?\b|\bd2c\b|\bfoods?\b|snack|beverage|skincare|jeweller|apparel|footwear|\bmaker\b|cosmetic)", re.I)
+_WORK_APP = re.compile(r"\b(partner|driver|vendor|merchant|seller|rider|captain|pos|crm|erp|hrms|employee|for business|business app|"
+                       r"distributor|retailer app|dealer|advisor app|agent app)\b", re.I)
+
+
+def stage_from_round(funding: dict) -> str | None:
+    """Stage from the newest reported round, or None if nothing useful was reported."""
+    rnd, usd = (funding.get("funding_round") or "").lower(), funding.get("funding_usd") or 0
+    if re.search(r"series [b-z]", rnd) and "pre-series b" not in rnd or usd >= 20_000_000:
+        return "later"
+    if "pre-seed" in rnd or "angel" in rnd:
+        return "pre_seed"
+    if "seed" in rnd:
+        return "seed"
+    if "series a" in rnd or "pre-series" in rnd or "bridge" in rnd:
+        return "series_a"
+    return "seed" if 0 < usd <= 3_000_000 else ("series_a" if usd else None)
+
+
+def first_line(text: str, limit: int = 130) -> str:
+    """The first real sentence of a store listing, cut at a word."""
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)).strip(" -–|*•✨🚀")
+    s = re.split(r"(?<=[a-z0-9)])[.!?](?=\s|$)", t)[0]
+    if len(s) <= limit:
+        return s
+    return s[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+
+
 def triage(item: dict) -> dict:
     text = f"{item.get('name', '')} {item.get('description', '')}".lower()
     addr = (item.get("developer_address") or "").lower()
@@ -56,10 +95,18 @@ def triage(item: dict) -> dict:
         kind = "app_platform"
     if is_indian is False:
         kind = "foreign"
+    stage = "unknown"
     if installs >= 50_000_000:
         kind, stage = "incumbent", "later"
-    else:
-        stage = "unknown"
+    news = item.get("funding_news")
+    if news:
+        stage = stage_from_round(item) or "unknown"
+    consumer = not _WORK_APP.search(item.get("name") or "")
+    if news and not (item.get("category") or "").strip():  # known only from the news: no listing, so judge by the words
+        words = f"{news} {item.get('description') or ''}"
+        consumer = False if _B2B.search(words) else (True if _CONSUMER.search(words) else None)
+        if _BRAND.search(words):
+            kind = "d2c_brand"
     segs = [s for s, words in _SEGMENT_WORDS.items() if any(w in text for w in words)][:3]
     aud = []
     if re.search(r"(hindi|tamil|telugu|bengali|marathi|odia|vernacular|tier|bharat|small town|regional|bhojpuri|non-metro|"
@@ -76,11 +123,13 @@ def triage(item: dict) -> dict:
         ai = "feature"
     else:
         ai = "none"
+    if re.search(r"(learn|seekho|sikho|master|course on|courses? in|about) (the )?(ai\b|artificial intelligence)|\bai (seekho|sikho|course|classes|tools|news|se kamai)|earn with ai", text):
+        ai = "none"  # teaches about AI rather than being built on it
     model_type = {"fintech": "fintech", "service": "ops_service", "marketplace": "marketplace",
                   "d2c_brand": "brand"}.get(kind, "platform")
     return {
-        "is_indian": is_indian, "is_consumer": True, "kind": kind, "stage_guess": stage,
-        "one_line": (item.get("description") or item.get("name") or "")[:90].split(".")[0],
+        "is_indian": is_indian, "is_consumer": consumer, "kind": kind, "stage_guess": stage,
+        "one_line": first_line(item.get("description") or item.get("name") or ""),
         "tags": {"segments": segs, "model_type": model_type, "audience": aud[:3], "ai_role": ai},
         "reason": "rule-based triage (no Claude key)",
     }
@@ -199,6 +248,10 @@ def score(facts: dict, ref: date | None = None) -> dict:
         pts["traction"], ev["traction"] = 4, "pre-launch or beta"
     elif installs >= 50_000 or traction_text:
         pts["traction"], ev["traction"] = 12, f"{installs:,} installs" if installs else "live with early traction"
+    elif installs >= 5_000:
+        pts["traction"], ev["traction"] = 8, f"early: {installs:,} installs"
+    elif installs:  # known and tiny is different from unknown
+        pts["traction"], ev["traction"] = 4, f"just starting: {installs:,} installs"
     else:
         pts["traction"], ev["traction"] = 8, "traction not public"
 

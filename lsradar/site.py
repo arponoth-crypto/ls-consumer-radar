@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -29,6 +30,29 @@ def upside(criteria: list[dict]) -> int:
     return sum(c["max"] - c["points"] for c in criteria if any(u in (c.get("evidence") or "") for u in _UNKNOWN))
 
 
+def short_name(name: str) -> str:
+    """'KNOT: 60 Mins Fashion Delivery' -> 'KNOT'. Store names carry a tagline."""
+    s = re.split(r"\s*[:|]\s*|\s+[-–—]\s+", name.strip())[0].strip()
+    return s if len(s) >= 3 else name
+
+
+def space(tags: dict, kind: str) -> str:
+    segs = tags.get("segments") or []
+    return "astrology" if "astrology" in segs else (segs[0] if segs else kind or "other")
+
+
+def spread(ranked: list[dict], size: int, per_space: int) -> list[dict]:
+    """The top `size`, with at most `per_space` from one space, so ten astrology apps can't fill the page."""
+    out, count = [], Counter()
+    for c in ranked:
+        if count[c["space"]] < per_space:
+            out.append(c)
+            count[c["space"]] += 1
+        if len(out) == size:
+            return out
+    return out
+
+
 def priority(view: dict, weights: dict) -> float:
     parts = {"pattern": view.get("total") or 0, "thesis": view.get("thesis_total") or 0, "momentum": view.get("momentum_value") or 0}
     return round(sum(weights.get(k, 0) * v for k, v in parts.items()) / (sum(weights.values()) or 1), 1)
@@ -38,7 +62,7 @@ def _company_view(conn, row, score_row) -> dict:
     tri = json.loads(row["triage_json"] or "{}")
     tags = tri.get("tags") or {}
     view = {
-        "id": row["id"], "name": row["name"], "one_line": tri.get("one_line") or "", "ai": tags.get("ai_role") == "product",
+        "id": row["id"], "name": row["name"], "short": short_name(row["name"]), "space": space(tags, tri.get("kind")), "one_line": tri.get("one_line") or "", "ai": tags.get("ai_role") == "product",
         "website": row["website"], "first_seen": row["first_seen"], "released": row["released"],
         "play_url": f"https://play.google.com/store/apps/details?id={row['play_id']}" if row["play_id"] else None,
         "ios_url": f"https://apps.apple.com/in/app/id{row['ios_id']}" if row["ios_id"] else None,
@@ -75,6 +99,8 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     (docs / "c").mkdir(parents=True, exist_ok=True)
     (docs / "digest").mkdir(parents=True, exist_ok=True)
     (docs / ".nojekyll").write_text("")
+    for old in (docs / "c").glob("*.html"):  # cards are rebuilt below; drop ones for companies no longer kept
+        old.unlink()
 
     rows = conn.execute("SELECT * FROM companies").fetchall()
     excluded = Counter()
@@ -102,13 +128,14 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     for c in candidates:
         c["priority"] = priority(c, weights)
     candidates.sort(key=lambda c: (-c["priority"], -(c["total"] or 0)))
-    top = candidates[: settings.config.get("board_size", 10)]
+    top = spread(candidates, settings.config.get("board_size", 10), settings.config.get("max_per_space", 2))
+    held = [c for c in candidates[: len(top)] if c not in top]
     on_board = {c["id"] for c in top}
     # Worth a manual look: weak score only because the founder or round couldn't be found.
     queue = sorted((c for c in candidates if c["id"] not in on_board and not c.get("by_claude") and c.get("upside", 0) >= 70),
                    key=lambda c: (-c["upside"], -c["priority"]))[:10]
     book = [] if demo else ledger.update(conn, settings.data_dir / "ledger.csv", day, top)
-    exits = [dict(r) for r in conn.execute("SELECT * FROM exits WHERE COALESCE(day, found)>=? ORDER BY starting_up DESC, COALESCE(day, found) DESC LIMIT 20",
+    exits = [dict(r) for r in conn.execute("SELECT * FROM exits WHERE COALESCE(day, found)>=? ORDER BY starting_up DESC, COALESCE(day, found) DESC LIMIT 12",
                                            (days_before(day, 90),))]
     pool = []
     names = {r["id"]: r for r in rows}
@@ -126,7 +153,7 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     common = {"demo": demo, "day": day}
     (docs / "index.html").write_text(env.get_template("index.html").render(
         root="", top=top, portfolio=portfolio, sources=sources, excluded=excluded.most_common(8),
-        n_tracked=len(rows), n_eligible=sum(1 for r in rows if eligible(r, settings)[0]), n_scored=scored_today,
+        n_tracked=len(rows), n_eligible=sum(1 for r in rows if eligible(r, settings)[0]), n_scored=scored_today, held=held,
         finished=finished, queue=queue, exits=exits, pool=pool[:12], heat=heat.table(conn, day)[:10], ledger_n=len(book),
         ledger_hits=sum(1 for b in book if b["round_reported"]), **common), encoding="utf-8")
 

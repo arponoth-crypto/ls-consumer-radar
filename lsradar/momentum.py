@@ -1,10 +1,14 @@
-"""Step 4: a 0-100 momentum score from stored signals. Missing signals count as zero."""
+"""Step 4: a 0-100 momentum score from stored signals. A missing signal counts as zero, except
+that week-on-week signals are left out until the radar has a week of history."""
 from __future__ import annotations
 
 import math
 from datetime import date
 
 from .db import days_before, signal_on_or_before
+
+
+NEEDS_HISTORY = {"chart_rank_gain", "rating_growth", "install_jump"}
 
 
 def _clip(x: float) -> float:
@@ -15,9 +19,13 @@ def components(conn, company_id: int, day: str, released: str | None = None) -> 
     week_ago = days_before(day, 7)
     out: dict[str, float] = {}
 
-    # India App Store rank gained over 7 days; a new entrant counts as coming from rank 101.
+    # Best App Store category rank today, and the rank gained over 7 days. A new entrant counts as coming
+    # from rank 101, but only once a week of charts is on file: on day one every app looks "new".
     now = signal_on_or_before(conn, company_id, "chart_rank", day)
     if now and now[1] == day:
+        out["chart_place"] = _clip((101 - now[0]) / 100)
+    first = conn.execute("SELECT MIN(day) AS d FROM signals WHERE kind='chart_rank'").fetchone()["d"]
+    if now and now[1] == day and first and first <= week_ago:
         before = signal_on_or_before(conn, company_id, "chart_rank", week_ago)
         prev = before[0] if before else 101
         out["chart_rank_gain"] = _clip((prev - now[0]) / 100)
@@ -33,14 +41,15 @@ def components(conn, company_id: int, day: str, released: str | None = None) -> 
     if growth:
         out["rating_growth"] = _clip(growth / 0.5)  # 50% weekly growth scores full marks
 
-    # Installs per day since release: 100/day scores 0, 100,000/day scores 1.
+    # Installs per day since release: 10 a day scores 0, 10,000 a day scores 1. Set for companies
+    # at seed stage; a scale that starts at 100 a day can't tell a real young app from a dead one.
     installs = signal_on_or_before(conn, company_id, "installs_play", day)
     if installs and released:
         try:
             age_days = max((date.fromisoformat(day) - date.fromisoformat(released[:10])).days, 30)
             per_day = installs[0] / age_days
             if per_day > 0:
-                out["install_speed"] = _clip((math.log10(per_day) - 2) / 3)
+                out["install_speed"] = _clip((math.log10(per_day) - 1) / 3)
         except ValueError:
             pass
 
@@ -79,6 +88,11 @@ def components(conn, company_id: int, day: str, released: str | None = None) -> 
 
 def score(conn, company_id: int, day: str, weights: dict[str, float], released: str | None = None) -> tuple[float, dict]:
     comps = components(conn, company_id, day, released)
-    total_w = sum(weights.values()) or 1
+    usable = weights
+    if any(k in weights for k in NEEDS_HISTORY - set(comps)):
+        first = conn.execute("SELECT MIN(day) AS d FROM signals WHERE kind IN ('rating_count_play','rating_count_ios','chart_rank')").fetchone()["d"]
+        if not first or first > days_before(day, 7):  # week one: nobody can have a week-on-week change yet
+            usable = {k: v for k, v in weights.items() if k not in NEEDS_HISTORY}
+    total_w = sum(usable.values()) or 1
     value = 100 * sum(weights.get(k, 0) * v for k, v in comps.items()) / total_w
     return round(value, 1), comps

@@ -99,11 +99,15 @@ class DemoHttp:
 
     def get_json(self, url: str, params: dict | None = None, **kw):
         params = params or {}
-        if "marketingtools.apple.com" in url:
-            chart = "top-paid" if "top-paid" in url else "top-free"
-            ranked = sorted((a for a in self.apps if a["rank"] and chart == "top-free"), key=lambda a: a["rank"])
-            return {"feed": {"results": [{"id": a["ios"], "name": a["name"], "artistName": a["dev"], "url": f"https://apps.apple.com/in/app/id{a['ios']}",
-                                          "releaseDate": a["released"]} for a in ranked]}}
+        if "topfreeapplications" in url:
+            by_rank = {a["rank"]: a for a in self.apps if a["rank"]}
+            fill = {"im:name": {"label": ""}, "id": {}}  # empty places keep the demo ranks true
+            return {"feed": {"entry": [
+                {"im:name": {"label": by_rank[r]["name"]}, "im:artist": {"label": by_rank[r]["dev"]},
+                 "id": {"attributes": {"im:id": by_rank[r]["ios"]}}, "im:releaseDate": {"label": by_rank[r]["released"]}} if r in by_rank else fill
+                for r in range(1, 101)]}}
+        if "itunes.apple.com/search" in url:
+            return {"results": []}
         if "itunes.apple.com/lookup" in url:
             ids = set(params.get("id", "").split(","))
             return {"results": [{"trackId": int(a["ios"]), "description": a["desc"], "primaryGenreName": a.get("category", "Lifestyle"),
