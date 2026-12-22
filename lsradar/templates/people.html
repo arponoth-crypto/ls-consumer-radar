@@ -41,13 +41,13 @@
 <p>The third case is the whole method in one line: the letter says who and when, and the registry says where. I found it by checking this list, after the round was public, so it shows what was findable and not what I predicted.</p>
 
 <h2>Resignation letters</h2>
-<p>India has something the US stealth trackers don't. Listed companies must tell the stock exchange when senior management leaves, and since July 2023 must <a href="https://www.sebi.gov.in/sebi_data/attachdocs/jul-2023/1689825440157.pdf">file the resignation letter with the reasons</a>. Swiggy, Meesho, Zomato's parent, Nykaa, Paytm, Lenskart, Urban Company and Groww are all listed now. The daily job reads those filings and sorts them by what the person wrote.</p>
+<p>India has something the US stealth trackers don't. Listed companies must tell the stock exchange when senior management leaves, and since July 2023 must <a href="https://www.sebi.gov.in/sebi_data/attachdocs/jul-2023/1689825440157.pdf">file the resignation letter with the reasons</a>. Swiggy, Meesho, Zomato's parent, Nykaa, Paytm, Lenskart, Urban Company and Groww are all listed now. I read them in a browser, because the exchange doesn't answer GitHub's servers, and sorted them by what the person wrote.</p>
 {% if counts.total %}<p class="muted">{{ counts.total }} exits read so far: {% for r, n in counts.by %}{{ n }} {{ r }}{% if not loop.last %}, {% endif %}{% endfor %}. Only people whose letters point towards something of their own are named below.</p>{% endif %}
 {% if letters %}<div class="scroll"><table>
   <tr><th>Filed</th><th>Who</th><th>Left</th><th>The letter points to</th></tr>
   {% for l in letters %}<tr><td style="white-space:nowrap">{{ l.day }}</td><td><a href="{{ l.url }}"><b>{{ l.person }}</b></a></td><td>{{ l.company }}<br><span class="muted">{{ l.role }}</span></td><td>{{ l.reason }}</td></tr>{% endfor %}
 </table></div>{% endif %}
-<p class="muted">Most letters say "personal reasons" and nothing more, and Zepto, CRED, Flipkart and PhonePe aren't listed. So the filings give a name and a date, and a person still has to find out what comes next.</p>
+<p class="muted">"Personal reasons" is the most common answer, and Zepto, CRED, Flipkart and PhonePe aren't listed. So the filings give a name and a date, and a person still has to find out what comes next.</p>
 
 <h2>Find the quiet ones in your own network</h2>
 <p>US trackers such as Stealth Startup Spy watch for people whose LinkedIn says "stealth". These links run the same search for India, by former employer, in your own LinkedIn account. Names show only for people in your network. Nothing is collected here.</p>
