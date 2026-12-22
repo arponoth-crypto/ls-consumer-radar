@@ -21,6 +21,22 @@
 <p><b>{{ lead.easy }} of {{ lead.dated }}</b> left a trace 6+ months before the announcement. Only <b>{{ lead.strict }} of {{ lead.dated }}</b> did so before Lightspeed's likely first conversation. The misses are mostly founder bets with little or nothing public before the round, which is why the radar now watches exits too.</p>
 <p class="muted">Findable is not the same as noticed: a new app sits among thousands. The {{ lead.contact_months }} months comes from one founder's memory of one deal. Where a filing or cap table shows Lightspeed was in before the announcement, that earlier date is used; Oolka's (July 2024) comes from a single job listing I couldn't confirm.</p>
 
+{% if machine %}
+<h2>Time machine: would the radar have picked them?</h2>
+<p>The Internet Archive keeps old copies of Google Play pages. Six of Lightspeed's last twelve consumer deals have copies from before the round, so I ran today's rules on what those pages said on the day and compared each with the {{ machine.field }} Google Play apps on the radar now.</p>
+<div class="scroll"><table>
+  <tr><th>Deal</th><th>Page saved</th><th class="num">Months before the news</th><th class="num">Installs shown</th><th>Passes the checks</th><th class="num">Rank of {{ machine.field }}</th><th class="num">Rank without score 2</th></tr>
+  {% for r in machine.rows %}<tr><td>{{ r.company }}</td><td style="white-space:nowrap"><a href="{{ r.archive }}">{{ r.snapshot }}</a></td><td class="num">{{ r.months_before }}</td><td class="num">{{ "{:,}".format(r.installs) }}+</td><td>{% if r.passes %}yes{% else %}<span class="muted">no: {{ r.why_not }}</span>{% endif %}</td><td class="num">{% if r.passes %}{{ r.rank }}{% else %}-{% endif %}</td><td class="num">{% if r.passes %}{{ r.rank_no_thesis }}{% else %}-{% endif %}</td></tr>{% endfor %}
+</table></div>
+<ul class="tight">
+  <li><b>Found:</b> 6 of 6 passed the checks at some point before the round.</li>
+  <li><b>Ranked in the top fifth:</b> 4 of 6 (Seekho, Oolka, Stimuler, SuperLiving). Slikk and Trackk never got there.</li>
+  <li><b>Ranked high before the likely first conversation:</b> 1 of 6, Seekho, 17 months early.</li>
+  <li><b>What they shared:</b> all six moved up at least one install band between saved pages. SuperLiving went from 100,000+ to 500,000+ in five weeks. Growth now carries the most weight in the momentum score.</li>
+</ul>
+<p class="muted">Read this with care. Score 2 comes from 2026 posts, some of them about SuperLiving itself, so the last column is the fairer one. Everyone is judged on listing text and install speed only, because an old page shows nothing else. The rules were written with these deals in view. Snabbit, Bachatt, Zomint and Stable Money have no copy from before their round, and Emversity and Sumosave had no app. I also haven't checked how often apps that never raised money jump a band.</p>
+{% endif %}
+
 <h2>Score 1: looks like past deals (rubric {{ rubric_hash }})</h2>
 <div class="scroll"><table>
   <tr><th>Criterion</th><th class="num">Max</th><th>Levels</th></tr>
