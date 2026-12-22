@@ -17,7 +17,7 @@
     <td class="num">{{ c.total }}{% if c.upside and c.upside > c.total %}<br><span class="muted">up to {{ c.upside }}</span>{% endif %}</td>
     <td class="num">{{ c.thesis_total }}{% if c.thesis.thin %}<br><span class="muted">thin evidence</span>{% endif %}</td>
     <td class="num">{{ c.momentum }}</td>
-    <td>{% if c.nearest %}<b>{{ c.nearest }}</b><br><span class="muted">{{ c.nearest_reason }}</span>{% endif %}</td>
+    <td>{% if c.nearest %}<b>{{ c.nearest }}</b><br><span class="muted">{{ c.nearest_reason }}</span>{% else %}<span class="muted">none close</span>{% endif %}</td>
   </tr>
   {% else %}
   <tr><td colspan="7" class="muted">No scored companies yet.</td></tr>
@@ -25,6 +25,15 @@
 </table></div>
 <p class="muted">All scores are out of 100. "Up to" is what the score could reach if the facts we couldn't find, usually the founders, turned out well. Scores come from simple rules unless marked "Reviewed by Claude". <a href="method.html">How it works</a>.</p>
 {% if held %}<p class="muted">Held back to keep the page varied (at most two per space): {% for c in held %}<a href="c/{{ c.id }}.html">{{ c.short }}</a> ({{ "%.0f"|format(c.priority) }}){% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+
+{% if rivals %}
+<h2>Fits well, but competes with a Lightspeed company</h2>
+<p class="muted">The closer a company is to a past deal, the more likely it is that deal's rival, and funds rarely back both. These stay off the top 10 but are worth watching, for the portfolio company's sake.</p>
+<div class="scroll"><table>
+  <tr><th>Company</th><th class="num">Priority</th><th>Competes with</th></tr>
+  {% for c in rivals %}<tr><td><a href="c/{{ c.id }}.html"><b>{{ c.short }}</b></a><br><span class="muted">{{ c.one_line }}</span></td><td class="num">{{ "%.0f"|format(c.priority) }}</td><td><b>{{ c.conflict.company }}</b><br><span class="muted">both: {{ c.conflict.job }}</span></td></tr>{% endfor %}
+</table></div>
+{% endif %}
 
 {% if queue %}
 <h2>Worth a manual look</h2>
@@ -49,6 +58,15 @@
 <div class="scroll"><table>
   <tr><th>Date</th><th>Company</th><th>Round</th><th class="num">Amount</th><th>Investors named</th></tr>
   {% for p in pool %}<tr><td style="white-space:nowrap">{{ p.day }}</td><td><a href="{{ p.url }}">{{ p.name }}</a></td><td>{{ p.round or "-" }}</td><td class="num">{% if p.amount %}${{ "{:,.0f}".format(p.amount) }}{% else %}-{% endif %}</td><td>{{ p.investors or "-" }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+
+{% if newborn %}
+<h2>Just launched, too new to judge</h2>
+<p class="muted">Consumer AI apps from Indian companies, released in the last 4 months, with almost no users yet. {{ n_newborn }} found; these fit the 2026 thesis best. Nothing here is a recommendation, only a list to check again in a month.</p>
+<div class="scroll"><table>
+  <tr><th>Company</th><th>Released</th><th class="num">Fits what they want now</th></tr>
+  {% for c in newborn %}<tr><td><a href="{{ c.play_url or c.ios_url }}"><b>{{ c.short }}</b></a><br><span class="muted">{{ c.one_line }}</span></td><td style="white-space:nowrap">{{ c.released }}</td><td class="num">{{ c.thesis_total }}</td></tr>{% endfor %}
 </table></div>
 {% endif %}
 
