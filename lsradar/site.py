@@ -9,7 +9,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import claude_reviews, conflicts, gates, heat, leadtime, ledger, people, registry, rubric, thesis
+from . import claude_reviews, conflicts, gates, heat, leadtime, ledger, newco, people, registry, rubric, thesis
 from .db import days_before, signal_history
 from .heuristics import dedupe_rounds
 from .news import feeders_in
@@ -195,8 +195,12 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
         root="", founders=open_now, study=study, cases=[] if demo else registry.cases(), deals=registry.against_deals(), finder=people.finder_links(), counts=people.letter_counts(conn),
         letters=[] if demo else [x for x in people.letters(conn, day) if not any(p in x["person"] or x["person"] in p for p in listed)],
         **common), encoding="utf-8")
+    fresh = [] if demo else newco.load()
+    (docs / "new.html").write_text(env.get_template("new.html").render(
+        root="", groups={k: [c for c in fresh if c["call"] == k] for k in newco.ORDER}, checked=max((c["checked"] for c in fresh), default=day),
+        funnel={} if demo else newco.funnel(), recall={} if demo else newco.recall(), **common), encoding="utf-8")
     (docs / "index.html").write_text(env.get_template("index.html").render(
-        root="", founders=open_now, study=study, top=top, portfolio=portfolio, sources=sources, excluded=excluded.most_common(8),
+        root="", fresh=[c for c in fresh if c["call"] == "meet"], founders=open_now, study=study, top=top, portfolio=portfolio, sources=sources, excluded=excluded.most_common(8),
         n_tracked=len(rows), n_eligible=sum(1 for r in rows if eligible(r, settings)[0]), n_scored=scored_today, held=held, rivals=rivals[:10], newborn=spread(newborn, 10, 3), n_newborn=len(newborn),
         finished=finished, queue=queue, exits=exits, pool=pool[:16], heat=heat.table(conn, day)[:10], ledger_n=len(book),
         ledger_hits=sum(1 for b in book if b["round_reported"]), **common), encoding="utf-8")
@@ -227,7 +231,7 @@ def build(conn, settings, day: str, run_status: dict, momentum: dict, demo: bool
     machine = json.loads(tm_path.read_text()) if tm_path.exists() else None
     bt_path = settings.data_dir / "backtest_results.json"
     backtest = json.loads(bt_path.read_text()) if bt_path.exists() else None
-    (docs / "method.html").write_text(env.get_template("method.html").render(study=study, deals=registry.against_deals(),
+    (docs / "method.html").write_text(env.get_template("method.html").render(study=study, recall=newco.recall(), deals=registry.against_deals(),
         root="", criteria=rubric.load()["criteria"], rubric_hash=rubric.load()["hash"], backtest=backtest,
         shortlist=settings.config.get("shortlist_size", 25), lead=leadtime.run(), thesis=thesis.load(), machine=machine,
         weights=weights, **common), encoding="utf-8")

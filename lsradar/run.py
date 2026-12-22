@@ -14,7 +14,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import claude_reviews, db, enrich, heuristics, momentum as mom, news, people, reviews, score, site, thesis, triage
-from .collectors import apple, exits, filings, funding, launches, play
+from .collectors import apple, exits, filings, funding, launches, play, wide
 from .llm import LLM
 from .net import Http
 from .normalize import upsert_company
@@ -103,6 +103,8 @@ def main(argv: list[str] | None = None) -> int:
     # 1-2. Collect and resolve
     if settings.source("apple").get("enabled"):
         step(status, "App Store", lambda: f"{ingest(conn, day, apple.collect(http, settings.source('apple'), country, settings.source('play').get('search_terms'), pause=0 if fx else 2.6), 'apple')} apps")
+    if settings.source("wide").get("enabled") and not fx:
+        step(status, "Wide net", lambda: f"{ingest(conn, day, wide.collect(http, settings.source('wide'), day, country), 'apple')} new-company apps")
     if settings.source("play").get("enabled"):
         step(status, "Google Play", lambda: f"{ingest(conn, day, play.discover(settings.source('play'), country, lang, pause=0 if fx else 1.0, search_fn=fx.search if fx else None), 'play')} apps")
 
