@@ -131,3 +131,39 @@ def test_exclusions_are_cleared_when_the_rules_change():
 
     triage.run(conn, s, L(), "2026-12-22")
     assert conn.execute("SELECT excluded_reason FROM companies").fetchone()[0] is None
+
+
+def test_rivals_of_the_portfolio():
+    from lsradar import conflicts
+
+    def rival(name, line=""):
+        c = conflicts.find(name, line)
+        return c and c["company"]
+
+    assert rival("Disha: AI Health Coach") == "SuperLiving"
+    assert rival("KNOT: 60 Mins Fashion Delivery") == "Slikk"
+    assert rival("FixMyScore : Credit Score App") == "Oolka"
+    assert rival("Pyllar Money : Daily Savings") == "Bachatt"
+    assert rival("MyNaksh: AI Astrology & Kundli") is None
+    assert rival("astit.ai", "AI companion that helps ageing parents in India with scams, healthcare and tech") is None
+
+
+def test_tags_match_words_not_letters_inside_words():
+    from lsradar.heuristics import segments
+    assert segments("Rival", "Compete with friends in a category") == ["social"]
+    assert segments("AstroLokal", "Talk to verified astrologers")[0] == "astrology"
+    assert segments("PowerUp Money: Mutual Funds", "Advice on mutual funds")[0] == "investing"
+
+
+def test_investors_are_split_and_trimmed():
+    from lsradar.news import investors_in
+    assert investors_in("Rs 12.5 crore from Shepherd's Hill to bring cooperative banks onto UPI") == ["Shepherd's Hill"]
+    assert investors_in("$1.3 Mn led by 3one4 Capital, Antler and Stellaris Venture Partners") == ["3one4 Capital", "Antler", "Stellaris Venture Partners"]
+
+
+def test_no_past_deal_is_named_without_a_shared_space():
+    from lsradar import similarity
+    from lsradar.deals import lightspeed_deals
+    snabbit = next(d for d in lightspeed_deals() if d["company"] == "Snabbit")
+    assert similarity.shares_space({"segments": ["home_services"]}, snabbit)
+    assert not similarity.shares_space({"segments": ["astrology", "learning"]}, snabbit)
