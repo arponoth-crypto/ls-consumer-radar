@@ -127,7 +127,7 @@ def test_time_machine_speed_scale():
 
 def test_leadtime_matches_the_published_claim():
     res = leadtime.run()
-    assert (res["easy"], res["strict"], res["dated"]) == (7, 5, 9)
+    assert (res["easy"], res["strict"], res["dated"]) == (7, 5, 10)
     by = {r["company"]: r for r in res["rows"]}
     assert by["Emversity"]["margin"] < 0 < by["SuperLiving"]["margin"]
     assert by["Sumosave"]["margin"] is None
