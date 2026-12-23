@@ -13,5 +13,23 @@
   "2026-10": 60,
   "2026-11": 124,
   "2026-12": 136
+ },
+ "full_run": {
+  "day": "2026-12-23",
+  "registered": 763830,
+  "kept": 357142,
+  "app_store": 298540,
+  "app_store_indian": 17261,
+  "play_read": 32039,
+  "play_indian": 12924,
+  "with_users": 2094,
+  "on_register": 1208,
+  "researched": 52,
+  "reviews_read": 9,
+  "exit_headlines": 1751,
+  "leavers_checked": 49,
+  "leavers_with_company": 25,
+  "early_rounds": 1559,
+  "rounds_with_app": 115
  }
 }
