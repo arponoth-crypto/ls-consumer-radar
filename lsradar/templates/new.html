@@ -15,8 +15,9 @@
 {% endif %}{% endmacro %}
 {% block body %}
 <h2 style="margin-top:6px">Companies that didn't exist two years ago</h2>
-<p>Each of these was registered since January 2025 and has something a consumer can use or buy today. I checked each one by hand on {{ checked }}. They came from reading the company register from its newest end, not from searching for names I already knew.</p>
+<p>Each of these was registered since January 2025 and has something a consumer can use or buy today. Each was researched one by one, last checked on {{ checked }}, including against Lightspeed's own partner pages. They came from reading the company register from its newest end, not from searching for names I already knew.</p>
 {{ listing("Worth a first call", groups.meet) }}
+{{ listing("Found it, then learned Lightspeed already owns it", groups.owned) }}
 {{ listing("Worth watching", groups.watch) }}
 {{ listing("New, but too close to a Lightspeed company", groups.rival) }}
 <p class="muted">"None found" means none in public reports; a cheque may already be signed. User numbers are the companies' own unless they come from an app store.</p>
@@ -42,7 +43,7 @@
   <tr><td>Apps route</td><td class="num">{{ recall.fair.apps_before }}</td><td class="num">{{ recall.lightspeed.apps_before }}</td></tr>
   <tr><td><b>Either</b></td><td class="num"><b>{{ recall.fair.either }}</b></td><td class="num"><b>{{ recall.lightspeed.either }}</b></td></tr>
 </table></div>
-<p>The gap between the two columns is the useful part. Lightspeed mostly backs apps, and apps leave a trail. Of the {{ recall.fair.missed|length }} it missed in the first group, ten are product brands or cafes with no app: Troovy, SkinInspired, Tuco, The Health Factory, First Coffee, Alienkind, Escape Plan, The Stack, LNGVTY and Foundry.</p>
+<p>The gap between the two columns is the useful part. Lightspeed mostly backs apps, and apps leave a trail. Of the {{ recall.fair.missed|length }} it missed in the first group, nine have an App Store app that came out after the round, and I found no app for the other ten.</p>
 <p class="muted">Findable is generous. I searched the App Store today, and a new app ranks lower than a famous one, so some of these would have been buried at the time. I wrote the searches after picking the test startups, though none of them names a company. SuperLiving's app was sold under its founder's own name, so the company match alone would have missed it. Every row is in <code>data/recall_test.csv</code>.</p>
 {% endif %}
 <p class="muted">The app searches run every morning with the rest of the radar. Matching to the register is done by hand. This first pass used the public index of a free company directory, which runs two to three months behind. The ministry publishes its own list of every company formed in a month a few days after the month ends, so that's the better source from here, and <code>lsradar/census.py</code> reads it. New companies and people nobody has reported on stay off this page.</p>
