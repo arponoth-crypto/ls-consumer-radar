@@ -1,0 +1,42 @@
+name: Weekly check
+
+on:
+  schedule:
+    - cron: "33 2 * * 1"   # 08:03 IST every Monday
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "check = read the saved list again, baseline = rebuild the list from the full counts"
+        type: choice
+        options: [check, baseline]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-check
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - env:
+          WHAT: ${{ inputs.what || 'check' }}
+        run: python -m lsradar.weekly "$WHAT"
+      - name: Commit
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          git commit -m "Weekly check $(TZ=Asia/Kolkata date +%F)" || exit 0
+          git pull --rebase
+          git push
