@@ -10,7 +10,7 @@ import json
 
 from .settings import ROOT
 
-ORDER = {"meet": 0, "watch": 1, "rival": 2}
+ORDER = {"meet": 0, "owned": 1, "watch": 2, "rival": 3}
 
 
 def load(path=None) -> list[dict]:

@@ -103,6 +103,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("names", nargs="?", type=Path, default=ROOT / "data" / "play_candidates.txt")
     p.add_argument("--files", type=int, default=0)
     p.add_argument("--out", type=Path, default=ROOT / "play_packages.txt.gz")
+    p.add_argument("--part", type=int, default=0, help="which share of the names to read, from 0")
+    p.add_argument("--parts", type=int, default=1)
     args = p.parse_args(argv)
     if args.step == "packages":
         found, failed, total = collect(args.files)
@@ -110,8 +112,10 @@ def main(argv: list[str] | None = None) -> int:
             f.write(b"\n".join(sorted(found)))
         print(json.dumps({"list_files": total, "failed": failed, "apps": len(found)}))
         return 0
-    rows = details([x.strip() for x in args.names.read_text().splitlines() if x.strip()])
-    with gzip.open(ROOT / "data" / "play_census.csv.gz", "wt", encoding="utf-8", newline="") as f:
+    names = [x.strip() for x in args.names.read_text().splitlines() if x.strip()][args.part::args.parts]
+    rows = details(names)
+    out = ROOT / "data" / (f"play_census_{args.part}.csv.gz" if args.parts > 1 else "play_census.csv.gz")
+    with gzip.open(out, "wt", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()
         w.writerows(rows)

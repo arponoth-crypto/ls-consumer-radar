@@ -31,7 +31,12 @@ def control_set() -> list[dict]:
 def portfolio_names() -> set[str]:
     from .normalize import norm_name
 
-    return {norm_name(d["company"]) for d in lightspeed_deals()}
+    names = {d["company"] for d in lightspeed_deals()}
+    extra = ROOT / "data" / "lightspeed_portfolio.csv"  # companies on Lightspeed's own partner pages, some with no press
+    if extra.exists():
+        with extra.open(newline="", encoding="utf-8") as f:
+            names |= {r["company"] for r in csv.DictReader(f)}
+    return {norm_name(n) for n in names}
 
 
 def deals_as_text() -> str:
