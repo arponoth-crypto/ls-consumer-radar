@@ -4,13 +4,15 @@ A free tool that finds Indian consumer founders and startups Lightspeed India mi
 
 Built by Anirudh Ponoth as part of an application to Lightspeed India's consumer team. Independent project, not affiliated with Lightspeed.
 
+**Start here:** [the whole funnel, step by step](https://anirudhponoth.com/lightspeed), from 763,830 companies to one.
+
 ## Founders first
 
 My own test showed app data mostly arrives after an investor has met the founder. So the board now opens with people.
 
 - **The full run, 23 December 2026** (`data/funnel.json`, [New companies page](https://arponoth-crypto.github.io/ls-consumer-radar/new.html)): 763,830 companies registered since January 2023, cut to 357,142 that could be consumer. Separately, 384,022 App Store and Google Play apps read, leaving 3,285 consumer apps from Indian companies with real users. Each was read against what Lightspeed has published, which left 183. Adding people who left senior jobs and early funding news, 92 companies were researched one by one, and I went through the customer reviews of 13.
-- **New companies, not a watch list** (`lsradar/collectors/wide.py`, `lsradar/census.py`, `data/new_companies.csv`): start from everything new in the company register and keep what also shows up elsewhere. 380 everyday App Store searches returned 50,259 apps on 23 Dec 2026; 939 of the companies selling them were registered since January 2025. Those get read by hand. Tested on 25 startups from funding round-ups and 9 Lightspeed deals, the two routes together would have found 6 and 8 before the first reported round (`data/recall_test.csv`). My old list of 187 names would have found 1 and 2.
-- **The register check** (`lsradar/registry.py`, `data/registry_cases.csv`): an Indian startup has to be a registered company before it can sell shares to a fund, and the register names its directors. So I keep a list of senior people from consumer companies, listed and private, and look for their names on brand-new companies. All 9 recent Lightspeed consumer deals with both dates were registered before the first funding news, by a median of 53 weeks. It misses founders who aren't on the list, common names, companies registered abroad, and people funded before the paperwork.
+- **New companies, not a watch list** (`lsradar/collectors/wide.py`, `lsradar/census.py`, `data/new_companies.csv`): start from everything new in the company register and keep what also shows up elsewhere. 380 everyday App Store searches returned 50,259 apps on 23 Dec 2026; 939 of the companies selling them were registered since January 2025. Those get read by hand. Tested on 25 startups from funding round-ups and 9 Lightspeed deals, the two routes together would have found 6 and 8 before the first reported round (`data/recall_test.csv`). Eight months before the deal was announced, which is the fairer test, they would have found 4 and 4. My old list of 187 names would have found 1 and 2.
+- **The register check** (`lsradar/registry.py`, `data/registry_cases.csv`): an Indian startup has to be a registered company before it can sell shares to a fund, and the register names its directors. So I keep a list of senior people from consumer companies, listed and private, and look for their names on brand-new companies. All 10 recent Lightspeed consumer deals with both dates were registered before the first funding news, by a median of 48 weeks. It misses founders who aren't on the list, common names, companies registered abroad, and people funded before the paperwork.
 
 - **The live list** (`data/open_founders.csv`): senior people who have left Indian consumer companies and said publicly they're starting something, with no funding round I could find. Checked by hand, every line linked.
 - **What gives a founder away** (`data/exits_study.csv`): 142 senior exits traced. Of 114 who left before 2026, 22 went on to start a company. Among the 13 who said they would, 9 did. Among the 33 who gave another reason, 3 did, and two of those only turned up in the register.
@@ -42,10 +44,10 @@ Announcement dates flatter sourcing tools. SuperLiving's founder [said on Lights
 
 | | Deals |
 | --- | --- |
-| Trace 6+ months before the announcement | 7 of 9 |
-| Trace before Lightspeed's likely first conversation | **5 of 9** |
+| Trace 6+ months before the announcement | 7 of 10 |
+| Trace before Lightspeed's likely first conversation | **5 of 10** |
 
-It would have missed Slikk, Emversity, Bachatt and Zomint. Run `python -m lsradar.leadtime` to see every date.
+It would have missed Slikk, Emversity, Bachatt, Zomint and Stable Money. Run `python -m lsradar.leadtime` to see every date.
 
 ## Time machine
 
