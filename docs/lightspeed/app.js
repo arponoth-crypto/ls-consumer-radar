@@ -32,6 +32,8 @@ const CUTS=[
  {q:'Where does AI sit?',a:'It\u2019s the product in three, all since 2023. The next fund is reported to be about AI, so this one is changing.',g:[['AI is the product',['Stimuler','Oolka','SuperLiving']],['AI helps',['Slikk','Zomint']],['No AI when they invested',['ShareChat','magicpin','Pocket FM','Foxy','Apna','Uni','Teachmint','Zolve','Kalam Labs','Lio','Bhanzu','Dpanda','House of X','Stable Money','Emversity','Sumosave','Seekho','Snabbit','Bachatt','Trackk']]]}];
 /* eight months before Lightspeed\u2019s deal was announced: name, stage 0-3, what was public */
 const BENCH=[['Emversity',0,'Not a company yet. The founder left Unacademy a week later.',0],['Bachatt',0,'Not a company yet',0],['Stable Money',0,'Not a company yet',0],['Slikk',1,'Three months old, no app',0],['Zomint',1,'Ten months old, no app',0],['Snabbit',2,'App three weeks old',1],['SuperLiving',2,'App eight months old. No saved page from that month.',1],['Stimuler',3,'10,000+ installs, five months before',2],['Trackk',3,'10,000+ installs, nine months before',2],['Oolka',3,'10,000+ installs, fourteen months before',2],['Seekho',3,'1,000,000+ installs, seventeen months before',2]];
+/* a working day with it: when, what, where it stands, already running */
+const DAY=[['Overnight','Reads the app stores, funding news and stories about senior people leaving.','Runs now',1],['9 am','Sends five names to your Slack, each with a reason and a link. Leaves out anyone you\u2019ve already met.','I\u2019d add this'],['Before a call','Answers the twelve questions on one page: founders, price, reviews, rivals, clashes with companies you own.','Did it for 92',1],['After a call','Files my notes in your CRM with the reason for a yes or a no. If that reason stops being true, the company comes back.','I\u2019d add this'],['Mondays','Flags apps whose ratings or installs jumped in a week.','Built, starts 28 Dec',1],['Every month','Reads new reviews of the companies you own, and lists new rivals.','I\u2019d add this']];
 /* "Show the working" sheets */
 const WORK={
 read:['How I took the deals apart',[
@@ -109,7 +111,14 @@ test:['How the test works',[
  {h:'A trace isn\u2019t the same as passing',p:'Of the four, Trackk and Oolka had public install numbers that clear my bar in time. SuperLiving probably did, but there\u2019s no saved page from that month. Snabbit\u2019s app was three weeks old, so it would have shown up and not passed yet.'},
  {h:'Why it misses the rest',p:'Emversity by a week. The other four had no app. Of the 25, ten have no app I could find even today: caf\u00e9s, clothes, food brands.'},
  {h:'What this doesn\u2019t prove',p:'Finding a company in time isn\u2019t the same as picking it.'}],
- [['Every company in the test','data/recall_test.csv'],['Dates for each deal','data/lead_time.csv']]]};
+ [['Every company in the test','data/recall_test.csv'],['Dates for each deal','data/lead_time.csv']]],
+desk:['How I\u2019d plug it in',[
+ {h:'What your data would fix',t:[['When you really start talking','Your calendar and CRM would replace my eight months, which comes from one founder.'],['What good looks like','Retention from decks and data rooms, in place of reviews.'],['Who you\u2019ve passed on, and why','It stops bringing you names you know. It also shows me where I\u2019d have disagreed with you.'],['Who you know','It can find the person who could introduce us.']]},
+ {h:'The first month',t:[['Week 1','Sit with the team and see how you find and track companies now.'],['Week 2','Connect it to your CRM, read only.'],['Week 3','Start the morning list. Everyone marks each name useful or not.'],['Week 4','Check its names against what the team found without it.']]},
+ {h:'If it doesn\u2019t help',p:'If it hasn\u2019t found a single company you\u2019d have missed, I\u2019d change it or drop it.'},
+ {h:'Who decides',p:'Small agents, one job each: one reads, one checks, one writes the page. A person makes every decision and sends every message.'},
+ {h:'Have I done this before?',p:'Yes, for FourFrontAI\u2019s clients. I connected voice agents and automations to their CRMs and dashboards.'}],
+ [['The daily job','.github/workflows/daily.yml'],['The Monday check','lsradar/weekly.py']]]};
 
 const STEPS=[[763830,'companies registered since January 2023','cut'],[357142,'could be a consumer company','cut'],[384022,'apps read across both stores','apps'],[37531,'made by Indian companies','indian'],[3285,'consumer apps with real users','users'],[183,'fit what Lightspeed says it wants','fit'],[92,'researched, with 51 from the other two doors','research'],[13,'whose customers I heard from','reviews'],[1,'memo','one']];
 
@@ -165,6 +174,7 @@ function scenes(){
    K('one',0,'none','m1',1,'company'),K('one',.94,'none','m1',1,'company'),K('one',.955,'dust','none',0,'',{g:1}),
    K('test',0,'dust','none',0,'',{g:1}),K('test',.55,'dust','none',0,'',{g:1}),
    K('limits',0,'dust','none',0,''),K('limits',.5,'dust','none',0,''),
+   K('desk',0,'dust','none',0,''),K('desk',.5,'dust','none',0,''),
    K('end',0,'fx','fx',0,''),K('end',1,'fx','fx',0,'')];
   for(const k of KF){k.i=beats.findIndex(x=>x.id===k.b);k.T=k.i+k.q}
 }
@@ -306,7 +316,7 @@ const BIN=new Float32Array(14);{let c=0;WHY.forEach((w,i)=>{BIN[i]=c;c+=w[1]});B
 let C=[0,0],beatNow='start',last=performance.now(),slow=0,frames=0;
 const num=$('#num'),unit=$('#unit'),cnt=$('#count');
 /* the space behind everything: a small painted sky, a bent grid that falls into the funnel, and stars that stretch into streaks when you move */
-const MOOD={start:[[5,7,26],[11,14,44],[58,40,120]],read:[[5,9,34],[10,18,60],[24,74,168]],want:[[5,9,34],[10,18,60],[24,74,168]],people:[[16,7,30],[30,14,52],[150,46,70]],miss:[[16,7,30],[30,14,52],[150,46,70]],cut:[[7,8,34],[14,18,62],[60,62,170]],apps:[[4,12,38],[8,24,62],[18,96,176]],indian:[[4,12,38],[8,24,62],[18,96,176]],bench:[[4,12,38],[8,24,62],[18,96,176]],users:[[4,14,36],[8,28,58],[14,110,160]],fit:[[4,14,36],[8,28,58],[14,110,160]],kept:[[5,9,34],[10,18,60],[24,74,168]],research:[[7,8,34],[14,18,62],[60,62,170]],reviews:[[16,7,30],[30,14,52],[150,46,70]],limits:[[16,7,30],[30,14,52],[150,46,70]]};
+const MOOD={start:[[5,7,26],[11,14,44],[58,40,120]],read:[[5,9,34],[10,18,60],[24,74,168]],want:[[5,9,34],[10,18,60],[24,74,168]],people:[[16,7,30],[30,14,52],[150,46,70]],miss:[[16,7,30],[30,14,52],[150,46,70]],cut:[[7,8,34],[14,18,62],[60,62,170]],apps:[[4,12,38],[8,24,62],[18,96,176]],indian:[[4,12,38],[8,24,62],[18,96,176]],bench:[[4,12,38],[8,24,62],[18,96,176]],users:[[4,14,36],[8,28,58],[14,110,160]],fit:[[4,14,36],[8,28,58],[14,110,160]],kept:[[5,9,34],[10,18,60],[24,74,168]],research:[[7,8,34],[14,18,62],[60,62,170]],reviews:[[16,7,30],[30,14,52],[150,46,70]],limits:[[16,7,30],[30,14,52],[150,46,70]],desk:[[4,12,38],[8,24,62],[18,96,176]]};
 const TURM={d:[238,92,20],b:[255,122,31],l:[255,196,120]};
 function mood(T){const i=Math.min(beats.length-1,Math.max(0,Math.floor(T+.15))),f=smooth(.55,.98,T-i),A=MOOD[beats[i].id]||MOOD.start,B=MOOD[(beats[i+1]||beats[i]).id]||MOOD.start,x=n=>A[n].map((v,k)=>v+(B[n][k]-v)*f);return{d:x(0),b:x(1),l:x(2)}}
 const dye=$('#dye'),dg=dye.getContext('webgl2',{antialias:false,alpha:false});let SKY=null,dLast=-1,warp=0,warpDir=1,travel=0,tOld=0,ground='',turned=null,seen='',still=0;
@@ -378,9 +388,9 @@ function trial(up){if(!ok||Q.has('step')||Q.has('q'))return;const px=new Uint8Ar
   u=0;gl.clear(gl.COLOR_BUFFER_BIT)}
 const TRY=[];
 function frame(now){
-  if(again&&now>again&&Math.abs(T-Ts)<1e-4&&(beatNow==='read'||beatNow==='want')){again=0;if(LV>0&&LV<3&&innerWidth>820)trial(1);last=now=performance.now()}
+  if(again&&now>again&&now>keyed&&Math.abs(T-Ts)<1e-4&&(beatNow==='read'||beatNow==='want')){again=0;if(LV===2&&innerWidth>820)trial(1);last=now=performance.now()}
   const dt=Math.min(.05,(now-last)/1000);const raw=now-last;last=now;
-  Ts+=(T-Ts)*(REDUCED?1:1-Math.exp(-dt*9));if(Math.abs(T-Ts)<1e-5)Ts=T;
+  Ts+=(T-Ts)*(REDUCED?1:1-Math.exp(-dt*(now<keyed?34:15)));if(Math.abs(T-Ts)<1e-5)Ts=T;
   let j=0;while(j<KF.length-2&&KF[j+1].T<=Ts)j++;
   const k0=KF[j],k1=KF[j+1];u=Math.min(1,Math.max(0,(Ts-k0.T)/Math.max(1e-6,k1.T-k0.T)));
   let du=j===segPrev?u-uPrev:0;if(k0.c===k1.c&&k0.a===k1.a)du=0;segPrev=j;uPrev=u;
@@ -431,7 +441,7 @@ function text(k0,k1){
   else hole=[-999,-999,0,0];
 }
 const span=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()};
-const leave={start:.34,read:.84,want:.62,people:.84,miss:.55,flip:.2,when:.62,cut:.5,apps:.5,indian:.5,bench:.6,users:.5,fit:.62,kept:.55,research:.5,reviews:.5,one:.4,test:.6,limits:.6};
+const leave={start:.34,read:.84,want:.62,people:.84,miss:.55,flip:.2,when:.62,cut:.5,apps:.5,indian:.5,bench:.6,users:.5,fit:.62,kept:.55,research:.5,reviews:.5,one:.4,test:.6,limits:.6,desk:.62};
 
 /* ---------- things you can touch ---------- */
 function dots(host,items,cols,on,info){
@@ -454,6 +464,7 @@ function sortDeals(f){cutAt=f;$$('button',asks).forEach((b,i)=>b.setAttribute('a
   gsap.fromTo($$('h3',flow),{opacity:0},{opacity:1,duration:.4,delay:.3})}
 /* the twelve questions */
 ASK.forEach(([q,k,mine])=>{const li=document.createElement('li');li.innerHTML='<span></span><a target="_blank" rel="noopener"></a>';li.firstChild.textContent=q;const a=li.lastChild;a.href=SRC[k][1];a.textContent=SRC[k][0]+(mine?' (my reading)':'');$('#tests').append(li)});
+DAY.forEach(([w,x,st,on])=>{const li=document.createElement('li');li.innerHTML='<b></b><span></span><em></em>';li.children[0].textContent=w;li.children[1].textContent=x;li.children[2].textContent=st;if(on)li.className='live';$('#day').append(li)});
 /* the working behind each step */
 const sheet=$('#sheet'),sBody=$('#sheet .in'),wb=$('#workings');let sheetId='',open=false;
 function sheetFor(id){if(open)shut();sheetId=WORK[id]?id:'';wb.classList.toggle('none',!sheetId)}
@@ -486,7 +497,7 @@ const bins=$('#bins');if(matchMedia('(hover:none)').matches)$('#why').textConten
 function place(){
   {const w=$('#weeks'),b=$('.b',w).parentNode,sp=b.lastChild,cw=b.clientWidth-sp.offsetWidth-14,ba=$('.band',w);Object.assign(ba.style,{right:(sp.offsetWidth+14)+'px',width:cw*35/212+'px',height:(b.offsetHeight*WK.length+12)+'px',bottom:'auto'})}
   const b=R.bins;$$('button',bins).forEach((e,i)=>Object.assign(e.style,{left:R.reg[0]+'px',width:(b.x-R.reg[0])+'px',top:(b.y+i*b.row)+'px',height:b.row+'px'}));
-  const d=$('#deals');d.style.left=R.reg[0]+'px';d.style.right=mob?'':(W-R.reg[0]-R.reg[2])+'px';d.style.top=(H*(mob?.11:.13))+'px';const te=$('#tests');te.style.left=R.reg[0]+'px';te.style.right=mob?'':(W-R.reg[0]-R.reg[2])+'px';const be=$('#before');be.style.left=R.reg[0]+'px';be.style.right=mob?'':(W-R.reg[0]-R.reg[2])+'px';const n=$('#nine');n.style.left=(R.reg[0]+R.reg[2]*.12)+'px';n.style.top=(H*.27)+'px';
+  const d=$('#deals');d.style.left=R.reg[0]+'px';d.style.right=mob?'':(W-R.reg[0]-R.reg[2])+'px';d.style.top=(H*(mob?.11:.13))+'px';const te=$('#tests');te.style.left=R.reg[0]+'px';te.style.right=mob?'':(W-R.reg[0]-R.reg[2])+'px';for(const k of ['#day']){const e=$(k);e.style.left=R.reg[0]+'px';e.style.right=mob?'':(W-R.reg[0]-R.reg[2])+'px'}const be=$('#before');be.style.left=R.reg[0]+'px';be.style.right=mob?'':(W-R.reg[0]-R.reg[2])+'px';const n=$('#nine');n.style.left=(R.reg[0]+R.reg[2]*.12)+'px';n.style.top=(H*.27)+'px';
   const s=$$('#doors span');if(s[0]){const r=R.door;Object.assign($('#doors').style,{left:r[0]+'px',top:(r[1]-64)+'px'});s[0].style.top='0px';s[1].style.top='26px'}
 }
 const VB=[[0,.12],[.12,.24],[.24,.38],[.38,.52],[.52,.66],[.66,.78],[.78,.87],[.87,.94],[.94,1.01]];
@@ -497,6 +508,7 @@ function enter(id){
   if(id==='when')gsap.fromTo('#weeks .b',{scaleX:0},{scaleX:1,duration:.9,ease:'power3.out',stagger:.05});
   if(id==='want')gsap.fromTo('#tests li',{x:26,opacity:0},{x:0,opacity:1,duration:.55,ease:'power3.out',stagger:.035,clearProps:'transform'});
   if(id==='bench')gsap.fromTo('#before li',{x:26,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out',stagger:.04,clearProps:'transform,opacity'});
+  if(id==='desk')gsap.fromTo('#day li',{x:26,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out',stagger:.05,clearProps:'transform,opacity'});
   if(id==='end')gsap.fromTo('#steps li',{x:-18,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out',stagger:.04});
 }
 /* the menu is a small funnel: each bar is as wide as the step's number */
@@ -510,8 +522,17 @@ function go(i,dur){i=Math.max(0,Math.min(beats.length-1,i));const y=TToY(i+(REST
   if(lenis)lenis.scrollTo(y+1,{duration:dur,easing:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,force:true});else scrollTo({top:y+1})}
 /* arrow keys stop at every change, including the ones inside a step */
 const STOPS=()=>{const s=[];beats.forEach((b,i)=>{if(b.id==='read')READ.forEach(x=>s.push(i+x));else if(b.id==='people')s.push(i+.1,i+.39,i+.6,i+.82);else if(b.id==='flip')s.push(i+.05,i+.7);else s.push(i+(REST[b.id]??.06))});return s};
-function hop(d){const s=STOPS();let i;if(d>0)i=s.findIndex(x=>x>aim+.03);else{i=s.length-1;while(i>0&&s[i]>=aim-.03)i--}if(i<0)return;aim=s[i];const y=TToY(aim)+1,dur=Math.abs(aim-Ts)>.9?2.3:1.7;
-  if(lenis)lenis.scrollTo(y,{duration:(beats[Math.floor(aim)].id==='flip'&&aim%1>.5)?3.6:dur,easing:x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,force:true});else scrollTo({top:y})}
+/* where the picture next changes after t: a key press starts from there, so something moves on the very next frame */
+function dead(t,within){const i=Math.min(beats.length-1,Math.floor(t+1e-6)),q=t-i,id=beats[i].id;let e=i+1;
+  let j=0;while(j<KF.length-2&&KF[j+1].T<=t+1e-6)j++;while(j<KF.length-1&&KF[j].c===KF[j+1].c&&KF[j].a===KF[j+1].a&&KF[j].g===KF[j+1].g)j++;e=Math.min(e,Math.max(t,KF[j].T));
+  if(!within)e=Math.min(e,i+Math.max(q,leave[id]||.6));if(id==='read'){const n=.03+.16*(Math.floor((q-.03)/.16)+1);if(within)e=Math.min(e,i+Math.max(q,n-.004))}
+  return e}
+const quick=x=>1-Math.pow(1-x,2.7);let keyed=0;
+function hop(d){const s=STOPS();let i;if(d>0)i=s.findIndex(x=>x>aim+.03);else{i=s.length-1;while(i>0&&s[i]>=aim-.03)i--}if(i<0)return;const from=aim;aim=s[i];keyed=performance.now()+2600;warp=Math.max(warp,REDUCED?0:.8);
+  let to=aim;const near=Math.abs(T-from)<.6;
+  if(d>0){const e=Math.min(dead(Math.max(T,from),Math.floor(from)===Math.floor(aim)),aim-.02);if(near&&e>T){T=Ts=e;const y=TToY(e)+1;if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y})}}
+  else to=Math.max(aim,dead(aim,Math.floor(from)===Math.floor(aim))-.02);
+  const y=TToY(to)+1,big=beats[Math.floor(aim)].id==='flip'&&aim%1>.5;if(lenis)lenis.scrollTo(y,{duration:big?2.3:Math.floor(from)===Math.floor(aim)?.7:1.15,easing:quick,force:true});else scrollTo({top:y})}
 let aim=0,used=0,wheeled=0;
 function move(t,d){const y=TToY(t)+1;if(lenis)lenis.scrollTo(y,{duration:d,easing:x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,force:true});else scrollTo({top:y})}
 function press(d){used++;document.body.classList.add('knows');document.body.classList.remove('nudge');shut();stop();hop(d)}
@@ -526,7 +547,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse=[e.clientX,e.clientY];gsap.to(tilt,{0:e.clientX/W-.5,1:e.clientY/H-.5,duration:1.1,ease:'power2.out',overwrite:true})}},{passive:true});
 document.addEventListener('pointerleave',()=>mouse=[-999,-999]);
 function stop(){if(auto){clearTimeout(auto);auto=null;$('#play').textContent='Play it through'}}
-$('#play').onclick=()=>{if(auto)return stop();$('#play').textContent='Pause';if(Ts>beats.length-1.3){aim=0;go(0,.9)}const step=()=>{const s=STOPS();if(aim>=s[s.length-1]-.03)return stop();hop(1);const b=beats[Math.floor(aim)].id;auto=setTimeout(step,b==='people'?3600:b==='read'?4200:b==='flip'?5200:b==='fit'||b==='want'||b==='bench'?7000:5600)};auto=setTimeout(step,1200)};
+$('#play').onclick=()=>{if(auto)return stop();$('#play').textContent='Pause';if(Ts>beats.length-1.3){aim=0;go(0,.9)}const step=()=>{const s=STOPS();if(aim>=s[s.length-1]-.03)return stop();hop(1);const b=beats[Math.floor(aim)].id;auto=setTimeout(step,b==='people'?3600:b==='read'?4200:b==='flip'?5200:b==='fit'||b==='want'||b==='bench'||b==='desk'?7000:5600)};auto=setTimeout(step,1200)};
 $('#kd').onclick=()=>press(1);$('#ku').onclick=()=>press(-1);
 $('.me').onclick=e=>{e.preventDefault();aim=0;go(0)};
 
