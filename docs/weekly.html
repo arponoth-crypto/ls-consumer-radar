@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly check · Consumer radar</title>
+<style>
+  :root { --ink:#1b1f24; --quiet:#5b6470; --line:#e3e6ea; --bg:#fbfbfa; --accent:#2f6fd6; --good:#1f8a4c; --warn:#b26b00; --bad:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1040px; margin:0 auto; padding:28px 20px 60px; }
+  header.top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:18px; }
+  header.top h1 { font-size:22px; margin:0; }
+  header.top nav a { margin-left:14px; color:var(--quiet); text-decoration:none; }
+  header.top nav a:hover { color:var(--accent); }
+  .sub { color:var(--quiet); margin:4px 0 0; }
+  .banner { background:#fff4d6; border:1px solid #f0d58a; padding:10px 14px; border-radius:8px; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12.5px; color:var(--quiet); font-weight:600; background:#f6f7f8; }
+  tr:last-child td { border-bottom:none; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  a { color:var(--accent); }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line); color:var(--quiet); white-space:nowrap; }
+  .pill.strong { border-color:var(--good); color:var(--good); }
+  .pill.match { border-color:var(--accent); color:var(--accent); }
+  .pill.ai { border-color:#7a4cc2; color:#7a4cc2; }
+  .status { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+  .status span { font-size:12.5px; padding:3px 9px; border-radius:6px; background:#fff; border:1px solid var(--line); }
+  .status .ok { color:var(--good); } .status .fail { color:var(--bad); } .status .skip { color:var(--quiet); }
+  h2 { font-size:17px; margin:28px 0 10px; }
+  .muted { color:var(--quiet); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+  .big { font-size:30px; font-weight:700; }
+  label.filter { font-size:13px; color:var(--quiet); }
+  ul.tight { margin:6px 0; padding-left:18px; }
+  .scroll { overflow-x:auto; }
+  footer { margin-top:40px; color:var(--quiet); font-size:12.5px; border-top:1px solid var(--line); padding-top:12px; }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div>
+    <h1><a href="index.html" style="color:inherit;text-decoration:none">Consumer radar</a></h1>
+    <p class="sub">Indian consumer startups Lightspeed India might want to meet. An independent project by Anirudh Ponoth, not affiliated with Lightspeed.</p>
+  </div>
+  <nav><a href="index.html">Board</a><a href="new.html">New companies</a><a href="weekly.html">Weekly</a><a href="people.html">Founders</a><a href="method.html">Method</a><a href="digest/index.html">Digests</a></nav>
+</header>
+
+
+<h2 style="margin-top:6px">Who suddenly has users this week</h2>
+<p>Every Monday the radar reads the same 10,977 apps again (9,469 on the App Store, 1,508 on Google Play) and compares each with its last reading. An app is listed when it grew at least three times faster than its own average since launch, so a small company taking off beats a big one having a normal week.</p>
+
+<p><b>First reading saved on 2026-12-23.</b> The first comparison comes with the next Monday check.</p>
+
+<h2>What happens to a flagged company</h2>
+<div class="scroll"><table>
+  <tr><th>Step</th><th>What it answers</th></tr>
+  <tr><td><b>1. Company register</b></td><td>Who owns the app, when the company was formed, and whether it's an arm of a bigger one</td></tr>
+  <tr><td><b>2. Lightspeed check</b></td><td>Is it already theirs, or a rival of something they own? Their partner pages list companies the main page leaves out</td></tr>
+  <tr><td><b>3. Leavers and first rounds</b></td><td>Did someone senior just leave a big company to run it, or has another fund already gone in?</td></tr>
+  <tr><td><b>4. Twelve tests</b></td><td>The questions Lightspeed's own posts ask of a consumer company, scored only where there is evidence</td></tr>
+</table></div>
+<p class="muted">The full list is rebuilt once a month from every app in both stores. The last build was on 2026-12-23. Ratings and installs are a proxy: they show people arriving, not people staying.</p>
+
+<footer>Built by Anirudh Ponoth. Scores use public information to compare companies with Lightspeed India's past consumer deals and published thesis; they are not predictions or investment advice. Not affiliated with Lightspeed.</footer>
+</main>
+</body>
+</html>
