@@ -11,12 +11,14 @@
 <meta property="og:image" content="https://anirudhponoth.com/lightspeed/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#17123f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317123f'/%3E%3Cpath d='M4 6h24L18 18v9h-4v-9z' fill='%23f5a800'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0e2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0e2c'/%3E%3Cpath d='M4 6h24L18 18v9h-4v-9z' fill='%23ff7a1f'/%3E%3C/svg%3E">
 <link rel="preload" href="anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="dye" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="sun" aria-hidden="true"></div>
 <header class="top">
@@ -35,19 +37,26 @@
     <h1>One funnel, from 763,830 companies to one</h1>
     <p>I wanted to find a consumer startup Lightspeed India should back, without starting from names I already knew. This is how I did it.</p>
     <p class="small" id="legend">Each dot is one company or one app. Built from public information by Anirudh Ponoth. Not affiliated with Lightspeed.</p>
-    <p class="small">Scroll, or press the down arrow.</p>
+    <p class="cue"><kbd>↓</kbd><span class="k">Press the down arrow to move through it. It's smoother than scrolling.</span><span class="s">Swipe up to move through it.</span></p>
   </article>
 
-  <article class="beat" id="read" data-h="1.7">
-    <h2>First I read what Lightspeed has said and done</h2>
-    <p>Posts, partner pages and 25 Indian consumer deals since 2016. I wanted to know what the founders had in common.</p>
-    <p>The most common answer was a senior job at another consumer company: 9 of the 25.</p>
+  <article class="beat" id="read" data-h="4.2">
+    <h2>First I took 25 of their deals apart</h2>
+    <p>Every Indian consumer deal of theirs I could find since 2016, sorted five ways.</p>
+    <div id="asks" role="group" aria-label="Sort the deals by"></div>
     <div class="fig" id="deals" role="group" aria-label="25 Lightspeed India consumer deals"></div>
+  </article>
+
+  <article class="beat" id="want" data-h="1.9">
+    <h2>Then I read what they want now</h2>
+    <p>Past deals show what they liked. Their recent writing shows what they're looking for. I turned it into twelve questions.</p>
+    <p>Every company that got this far had to answer them. The links go to where each one comes from.</p>
+    <ol class="fig" id="tests"></ol>
   </article>
 
   <article class="beat" id="people" data-h="3">
     <h2>So I followed people who were leaving</h2>
-    <p>This summer at D. E. Shaw I helped look for what strong quant traders had in common: schools, research labs, olympiad medals. I tried the same idea on founders. When a senior person leaves a consumer company, see where they go next.</p>
+    <p>This summer at D. E. Shaw I helped look for what strong quant traders had in common: schools, research labs, olympiad medals. Nine of the 25 deals had started the same way, with someone leaving a senior job. So I tried it on founders: who has just left, and where did they go?</p>
   </article>
 
   <article class="beat" id="miss" data-h="1.6">
@@ -64,8 +73,8 @@
   <article class="beat wide" id="when" data-h="2">
     <h2>How early can you see them?</h2>
     <p>SuperLiving's founder said he'd been talking to Lightspeed for almost eight months before the round. That's one case, so it's an assumption. But it sets the bar: a company has to be visible at least that long before the news.</p>
-    <p>Six of these nine were on the company register earlier than that.</p>
-    <div class="fig" id="weeks" role="img" aria-label="Weeks between registration and first funding news for nine Lightspeed deals: Seekho 221, Trackk 199, Oolka 100, Zomint 78, Snabbit 53, SuperLiving 43, Emversity 31, Slikk 21, Bachatt 15."></div>
+    <p>Six of these ten were on the company register earlier than that.</p>
+    <div class="fig" id="weeks" role="img" aria-label="Weeks between registration and first funding news for ten Lightspeed deals: Trackk 199, Seekho 129, Oolka 100, Zomint 78, Snabbit 53, SuperLiving 43, Emversity 31, Slikk 21, Stable Money 16, Bachatt 15."></div>
   </article>
 
   <article class="beat" id="cut" data-h="1.9">
@@ -75,12 +84,19 @@
 
   <article class="beat" id="apps" data-h="1.9">
     <h2>Then read the app stores</h2>
-    <p>Seven of those nine deals had an app out before their first funding news. So I read every App Store app in India created since 2023, and 32,039 Google Play apps that share a name with a company on the list. The white bar is that list. I kept it to check how old each company is.</p>
+    <p>Eight of those ten deals had an app out before their first funding news. So I read every App Store app in India created since 2023, and 32,039 Google Play apps that share a name with a company on the list. The white bar is that list. I kept it to check how old each company is.</p>
   </article>
 
   <article class="beat" id="indian" data-h="1.6">
     <h2>Keep the ones made by Indian companies</h2>
     <p>Nine in ten apps come from somewhere else.</p>
+  </article>
+
+  <article class="beat" id="bench" data-h="2">
+    <h2>How many users is enough?</h2>
+    <p>I looked up what Lightspeed's own deals looked like eight months before the news. Five of the eleven had nothing to install yet.</p>
+    <p>Where a number was saved, the lowest was 10,000 installs. My bar is 3,000, so none of those would have been cut.</p>
+    <ol class="fig" id="before"></ol>
   </article>
 
   <article class="beat" id="users" data-h="1.6">
@@ -117,10 +133,11 @@
     <p>My own filter threw it out at first, because its name sounds like a coaching centre. It came back through the funding door. That's why there's more than one way in.</p>
   </article>
 
-  <article class="beat" id="test" data-h="1.9">
+  <article class="beat" id="test" data-h="2">
     <h2>Would it have caught past deals?</h2>
-    <p>I ran the first version against nine Lightspeed deals and 25 startups picked from funding round-ups. A deal counts only if I could have found it before its first funding news.</p>
-    <div class="switch" role="group" aria-label="Method to test"><button type="button" data-m="people" aria-pressed="false">Following people</button><button type="button" data-m="both" aria-pressed="true">Starting with everyone</button></div>
+    <p>Finding a company the day before its funding news is no use. So a deal only counts if there was something to find eight months before Lightspeed's deal was announced.</p>
+    <div class="switch" id="lead" role="group" aria-label="How early"><button type="button" data-s="1" aria-pressed="true">Eight months before</button><button type="button" data-s="0" aria-pressed="false">Any time before</button></div>
+    <div class="switch" id="how" role="group" aria-label="Method to test"><button type="button" data-m="people" aria-pressed="false">Following people</button><button type="button" data-m="both" aria-pressed="true">Starting with everyone</button></div>
     <p class="say" id="score" aria-live="polite"></p>
     <div class="fig" id="back"></div>
   </article>
@@ -133,7 +150,7 @@
       <li><b>The thesis</b> is my reading of what the partners have published.</li>
       <li><b>Traction</b> is ratings and installs. I can't see who comes back.</li>
       <li><b>Eight months</b> comes from one founder.</li>
-      <li><b>The past-deal test</b> found 8 of 9 Lightspeed deals but only 6 of the 25 others. Ten of the 19 it missed had no app I could find.</li>
+      <li><b>The past-deal test</b> finds 4 of 9 Lightspeed deals eight months early. Most of the rest had no product yet.</li>
       <li><b>Still invisible:</b> a founder who hasn't registered, launched or told anyone.</li>
     </ul>
   </article>
@@ -148,9 +165,12 @@
 </main>
 
 <nav class="rail" id="rail" aria-label="Steps"></nav>
-<button class="play" id="play" type="button">Play it through</button>
+<div class="dock"><button class="work none" id="workings" type="button" aria-expanded="false" aria-controls="sheet">Show the working</button><button class="play" id="play" type="button">Play it through</button>
+<div class="keys"><p id="nudge" role="status">The down arrow stops at every step.</p><button id="ku" type="button" aria-label="Previous step"><kbd>↑</kbd></button><button id="kd" type="button" aria-label="Next step"><kbd>↓</kbd></button></div></div>
+<div id="veil" aria-hidden="true"></div>
+<aside id="sheet" aria-label="The working behind this step" inert><button id="shut" type="button">Close</button><div class="in" data-lenis-prevent></div></aside>
 <div id="track" aria-hidden="true"></div>
-<noscript><style>canvas,.count,.rail,.play,#track{display:none}.beat{position:static!important;opacity:1!important;visibility:visible!important}</style></noscript>
+<noscript><style>canvas,.count,.rail,.dock,#track{display:none}.beat{position:static!important;opacity:1!important;visibility:visible!important}</style></noscript>
 <script src="lenis.min.js"></script>
 <script src="gsap.min.js"></script>
 <script src="app.js"></script>
