@@ -2,14 +2,14 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const Q=new URLSearchParams(location.search),REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const NC=763830,NA=384022;
-const WHY=[['kept',183,'Kept. These fit something Lightspeed has said it wants.'],
+const WHY=[['kept',183,'Kept. These fit something you\u2019ve said you want.'],
 ['Copies of a bigger app',537,'Astrology, stranger chat, short dramas and dating clones with nothing new in them.'],
 ['Plain tools',498,'Calculators, trackers and utilities. Useful, but not a company.'],
 ['Built for businesses',417,'The customer is a shop, a school or an office, not a person.'],
 ['One city, one shop',390,'A local grocery, salon or cab app.'],
 ['Loans, banks and brokers',310,'Finance apps that sit outside the consumer thesis.'],
 ['A brand\u2019s own shop',240,'A clothing, skincare or food brand selling through its own app.'],
-['Rivals of a Lightspeed company',229,'Same user, same job as something Lightspeed already owns.'],
+['Rivals of a company you own',229,'Same user, same job as something you already own.'],
 ['Made by a big company',189,'A second app from a large or listed firm.'],
 ['Coaching centres',166,'An app for one coaching centre, school or course seller.'],
 ['Faith',100,'Prayer, scripture and temple apps.'],
@@ -26,10 +26,10 @@ const ASK=[['Can you say the user\u2019s problem without naming the product?','t
 /* the 25 deals, sorted five ways. Order of codes follows DEALS. */
 const CUTS=[
  {q:'Who started it?',a:'Nine came from a senior job at a consumer company. Only two had already sold one.',g:[['A senior job at a consumer company',['Pocket FM','Teachmint','Stable Money','Emversity','Snabbit','Bachatt','Oolka','SuperLiving','Zomint']],['Knew the field',['Bhanzu','House of X','Seekho','Slikk']],['First company',['ShareChat','Kalam Labs','Stimuler']],['Had sold a company',['Uni','Zolve']],['Investor, or big tech',['magicpin','Apna']],['Not public',['Foxy','Lio','Dpanda','Sumosave','Trackk']]]},
- {q:'When did Lightspeed come in?',a:'19 of 25 at seed or before. So the tool has to work while a company is small.',g:[['Seed or before',['Pocket FM','Apna','Uni','Teachmint','Zolve','Kalam Labs','Lio','Bhanzu','Dpanda','House of X','Stable Money','Stimuler','Emversity','Sumosave','Slikk','Bachatt','Oolka','Trackk','Zomint']],['Series A',['ShareChat','magicpin','Foxy','Seekho','SuperLiving']],['Series B',['Snabbit']]]},
+ {q:'When did you come in?',a:'19 of 25 at seed or before. So the tool has to work while a company is small.',g:[['Seed or before',['Pocket FM','Apna','Uni','Teachmint','Zolve','Kalam Labs','Lio','Bhanzu','Dpanda','House of X','Stable Money','Stimuler','Emversity','Sumosave','Slikk','Bachatt','Oolka','Trackk','Zomint']],['Series A',['ShareChat','magicpin','Foxy','Seekho','SuperLiving']],['Series B',['Snabbit']]]},
  {q:'Who is it for?',a:'Ten are for smaller towns, Indian languages or tighter budgets. That\u2019s the biggest group.',g:[['Smaller towns, Indian languages, tighter budgets',['ShareChat','Pocket FM','Apna','Teachmint','Lio','Emversity','Sumosave','Seekho','Bachatt','SuperLiving']],['Big cities',['magicpin','Dpanda','Snabbit','Zomint']],['Gen Z',['Foxy','Slikk','Trackk']],['Almost everyone',['Uni','Stable Money','Oolka']],['Children',['Kalam Labs','Bhanzu']],['Outside India too',['Zolve','Stimuler']],['Creators',['House of X']]]},
  {q:'How does it make money?',a:'Money apps and subscriptions are 13 of the 25. Only one runs its own shops.',g:[['A cut on money products',['Uni','Zolve','Stable Money','Bachatt','Oolka','Trackk','Zomint']],['Subscription or paid classes',['Pocket FM','Kalam Labs','Bhanzu','Stimuler','Seekho','SuperLiving']],['Marketplace',['magicpin','Foxy','Apna','Dpanda']],['Runs the service itself',['Emversity','Slikk','Snabbit']],['Platform',['ShareChat','House of X']],['Software',['Teachmint','Lio']],['Own shops',['Sumosave']]]},
- {q:'Where does AI sit?',a:'It\u2019s the product in three, all since 2023. The next fund is reported to be about AI, so this one is changing.',g:[['AI is the product',['Stimuler','Oolka','SuperLiving']],['AI helps',['Slikk','Zomint']],['No AI when they invested',['ShareChat','magicpin','Pocket FM','Foxy','Apna','Uni','Teachmint','Zolve','Kalam Labs','Lio','Bhanzu','Dpanda','House of X','Stable Money','Emversity','Sumosave','Seekho','Snabbit','Bachatt','Trackk']]]}];
+ {q:'Where does AI sit?',a:'It\u2019s the product in three, all since 2023. The next fund is reported to be about AI, so this one is changing.',g:[['AI is the product',['Stimuler','Oolka','SuperLiving']],['AI helps',['Slikk','Zomint']],['No AI when you invested',['ShareChat','magicpin','Pocket FM','Foxy','Apna','Uni','Teachmint','Zolve','Kalam Labs','Lio','Bhanzu','Dpanda','House of X','Stable Money','Emversity','Sumosave','Seekho','Snabbit','Bachatt','Trackk']]]}];
 /* eight months before Lightspeed\u2019s deal was announced: name, stage 0-3, what was public */
 const BENCH=[['Emversity',0,'Not a company yet. The founder left Unacademy a week later.',0],['Bachatt',0,'Not a company yet',0],['Stable Money',0,'Not a company yet',0],['Slikk',1,'Three months old, no app',0],['Zomint',1,'Ten months old, no app',0],['Snabbit',2,'App three weeks old',1],['SuperLiving',2,'App eight months old. No saved page from that month.',1],['Stimuler',3,'10,000+ installs, five months before',2],['Trackk',3,'10,000+ installs, nine months before',2],['Oolka',3,'10,000+ installs, fourteen months before',2],['Seekho',3,'1,000,000+ installs, seventeen months before',2]];
 /* a working day with it: when, what, where it stands, already running */
@@ -37,13 +37,13 @@ const DAY=[['Overnight','Reads the app stores, funding news and stories about se
 /* "Show the working" sheets */
 const WORK={
 read:['How I took the deals apart',[
- {p:'25 Indian consumer deals, from ShareChat in 2016 to Zomint in 2026. For each one: the round Lightspeed first joined, who started it, who it\u2019s for, how it earns, and what was public at the time.'},
+ {p:'25 Indian consumer deals, from ShareChat in 2016 to Zomint in 2026. For each one: the round you first joined, who started it, who it\u2019s for, how it earns, and what was public at the time.'},
  {h:'How the first version of the tool scored a company',t:[['Founder\u2019s background','25'],['Speed of traction','20'],['Timing of the last round','15'],['Who it serves','15'],['A new category, not a copy','10'],['An app or platform, not a brand','10'],['AI','5']],f:'Out of 100. I weighted it by what the 25 deals had in common.'},
  {h:'What I can\u2019t promise',p:'That the list is complete. Some deals never got a press story and only show up on a partner\u2019s page.'}],
  [['The 25 deals, with sources','data/lightspeed_deals.csv'],['The scoring rules','rubric.yaml']]],
-want:['What else they\u2019ve said',[
- {h:'What they say they want',t:[['Health','Conditions that don\u2019t go away. AI every day, doctors for trust, at about a tenth of the usual cost.','h'],['Money','Help choosing, insurance, and advice for the middle class.','f'],['Education','Harsha Kumar says they\u2019re still looking.','a'],['The next 300 million','Voice before typing, help from a person, sold through someone they trust.','t']]},
- {h:'What they doubt',t:[['AI doctors for one-off illness','They don\u2019t think it works here.','h'],['Video consultations','It takes about six to earn back the cost of a customer.','h'],['Apps that only remind or advise','A free chatbot does much of this already.','h'],['Finance super apps','Indian users have resisted them.','f'],['Ads inside AI agents','A quick way to lose trust.','a']]},
+want:['What else you\u2019ve said',[
+ {h:'What you say you want',t:[['Health','Conditions that don\u2019t go away. AI every day, doctors for trust, at about a tenth of the usual cost.','h'],['Money','Help choosing, insurance, and advice for the middle class.','f'],['Education','Harsha Kumar says you\u2019re still looking.','a'],['The next 300 million','Voice before typing, help from a person, sold through someone they trust.','t']]},
+ {h:'What you doubt',t:[['AI doctors for one-off illness','You don\u2019t think it works here.','h'],['Video consultations','It takes about six to earn back the cost of a customer.','h'],['Apps that only remind or advise','A free chatbot does much of this already.','h'],['Finance super apps','Indian users have resisted them.','f'],['Ads inside AI agents','A quick way to lose trust.','a']]},
  {h:'Two of the twelve are my own reading',p:'Kumar said ads inside agents cost trust; I stretched that to \u201cusers should pay\u201d. The fund is reported to be early stage; I drew the line at Series A.'},
  {p:'Nobody outside can see month-six numbers. I used written reviews to see who talks about coming back.'}],
  [['The twelve questions, with sources','data/questions.csv'],['The shorter list the daily tool uses','thesis.yaml']]],
@@ -54,7 +54,7 @@ people:['How I followed people',[
  {h:'What I leave out',p:'If a founder hasn\u2019t announced their company, it isn\u2019t on this page or in the code.'}],
  [['The exits I traced','data/exits_study.csv'],['The code that reads the filings','lsradar/collectors/filings.py']]],
 miss:['Why following people wasn\u2019t enough',[
- {t:[['9 recent Lightspeed deals','2 found in time'],['25 startups picked from funding round-ups','2 found in time']]},
+ {t:[['9 of your recent deals','2 found in time'],['25 startups picked from funding round-ups','2 found in time']]},
  {p:'It found Oolka and Emversity, whose founders had left big jobs that made the news. Most founders never make a headline before they start, so a list of names can\u2019t find them.'}],
  [['Every company I tested','data/recall_test.csv']]],
 when:['How early, and how I know',[
@@ -81,8 +81,8 @@ users:['What counts as real users',[
  {h:'That last rule was a mistake',p:'It threw out the company I ended up choosing, because the app\u2019s name has the word \u201cClasses\u201d in it. I found out when the same company came in through funding news. Then I went back and had every Google Play app that rule had cut read again.'}],
  [['The full run, in numbers','data/funnel.json']]],
 fit:['How 3,285 apps were read',[
- {p:'I had Claude read the name and description of every app against what Lightspeed has published, and give a reason for every no. The reasons are the rows on this step.'},
- {h:'Rivals came out too',p:'229 apps do the same job for the same person as a company Lightspeed already owns. A fund rarely backs both.'},
+ {p:'I had Claude read the name and description of every app against what you\u2019ve published, and give a reason for every no. The reasons are the rows on this step.'},
+ {h:'Rivals came out too',p:'229 apps do the same job for the same person as a company you already own. A fund rarely backs both.'},
  {h:'What reading can\u2019t tell you',p:'A description is what a company says about itself. So nothing here was picked. The 183 only earned a proper look.'}],
  [['Which companies count as rivals, and why','conflicts.yaml']]],
 kept:['Why three doors',[
@@ -106,7 +106,7 @@ bench:['How I checked the bar',[
  {h:'What it says about the whole idea',p:'Five of the eleven had nothing to install eight months out. No traction rule finds those. The only early sign was a person leaving a job, which is why that door stays open.'}],
  [['The saved pages, with links','data/timemachine.csv'],['Dates for each deal','data/lead_time.csv']]],
 test:['How the test works',[
- {t:[['Eight months before','4 of 9','4 of 25'],['Any time before the first funding news','8 of 9','6 of 25']],f:'Lightspeed deals on the left, the 25 others on the right.'},
+ {t:[['Eight months before','4 of 9','4 of 25'],['Any time before the first funding news','8 of 9','6 of 25']],f:'Your deals on the left, the 25 others on the right.'},
  {h:'Why eight months',p:'By the time a deal is announced, the investor has known the company for months. SuperLiving\u2019s founder said almost eight. If I find a company after that, I\u2019m late.'},
  {h:'A trace isn\u2019t the same as passing',p:'Of the four, Trackk and Oolka had public install numbers that clear my bar in time. SuperLiving probably did, but there\u2019s no saved page from that month. Snabbit\u2019s app was three weeks old, so it would have shown up and not passed yet.'},
  {h:'Why it misses the rest',p:'Emversity by a week. The other four had no app. Of the 25, ten have no app I could find even today: caf\u00e9s, clothes, food brands.'},
@@ -120,7 +120,7 @@ desk:['How I\u2019d plug it in',[
  {h:'Have I done this before?',p:'Yes, for FourFrontAI\u2019s clients. I connected voice agents and automations to their CRMs and dashboards.'}],
  [['The daily job','.github/workflows/daily.yml'],['The Monday check','lsradar/weekly.py']]]};
 
-const STEPS=[[763830,'companies registered since January 2023','cut'],[357142,'could be a consumer company','cut'],[384022,'apps read across both stores','apps'],[37531,'made by Indian companies','indian'],[3285,'consumer apps with real users','users'],[183,'fit what Lightspeed says it wants','fit'],[92,'researched, with 51 from the other two doors','research'],[13,'whose customers I heard from','reviews'],[1,'memo','one']];
+const STEPS=[[763830,'companies registered since January 2023','cut'],[357142,'could be a consumer company','cut'],[384022,'apps read across both stores','apps'],[37531,'made by Indian companies','indian'],[3285,'consumer apps with real users','users'],[183,'fit what you say you want','fit'],[92,'researched, with 51 from the other two doors','research'],[13,'whose customers I heard from','reviews'],[1,'memo','one']];
 
 /* ---------- layout ---------- */
 let W=0,H=0,D=1,mob=false,beats=[],KF=[],total=0;
@@ -481,12 +481,12 @@ dots($('#nine'),LS,3,d=>d[1]);
 const back=$('#back'),bg=[];
 /* found eight months before the deal was announced */
 const EARLY={people:['Oolka','Plazza','Cent'],both:['Oolka','Snabbit','Trackk','SuperLiving','LehLah','Plazza','NeoSapien','Cent']};
-for(const[t,l,c]of[['Nine recent Lightspeed deals',LS,3],['25 startups from funding round-ups',FAIR,5]]){const s=document.createElement('section');s.innerHTML='<h3></h3>';s.firstChild.textContent=t;back.append(s);bg.push([dots(s,l,c,d=>0),l])}
+for(const[t,l,c]of[['Nine of your recent deals',LS,3],['25 startups from funding round-ups',FAIR,5]]){const s=document.createElement('section');s.innerHTML='<h3></h3>';s.firstChild.textContent=t;back.append(s);bg.push([dots(s,l,c,d=>0),l])}
 let how='both',strict=1;
 function mode(){$$('#how button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===how));$$('#lead button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===strict));
   const hit=x=>strict?EARLY[how].includes(x[0]):!!x[how==='people'?1:2];
   bg.forEach(([g,l])=>[...g.children].forEach((b,i)=>setTimeout(()=>b.classList.toggle('on',hit(l[i])),REDUCED?0:i*14)));
-  $('#score').textContent=`${LS.filter(hit).length} of 9 Lightspeed deals and ${FAIR.filter(hit).length} of the 25 others.`}
+  $('#score').textContent=`${LS.filter(hit).length} of your 9 deals and ${FAIR.filter(hit).length} of the 25 others.`}
 $$('#how button').forEach(b=>b.onclick=()=>{how=b.dataset.m;mode()});$$('#lead button').forEach(b=>b.onclick=()=>{strict=+b.dataset.s;mode()});mode();
 /* what each deal looked like eight months before */
 BENCH.forEach(([n,st,x,lv])=>{const li=document.createElement('li');li.className='l'+lv;li.innerHTML='<b></b><i></i><span></span>';li.children[0].textContent=n;li.children[2].textContent=x;li.children[1].dataset.k=st;$('#before').append(li)});
