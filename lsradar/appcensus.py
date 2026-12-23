@@ -17,6 +17,7 @@ import re
 import time
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date
+from functools import partial
 
 import httpx
 
@@ -26,6 +27,8 @@ from .settings import ROOT
 INDEXES = ("https://apps.apple.com/sitemaps_apps_index_app_1.xml", "https://apps.apple.com/sitemaps_apps_index_new-app_1.xml")
 LOOKUP = "https://itunes.apple.com/lookup"
 FIRST_ID_2025 = 6_739_000_000  # app numbers go up with time; Rally, out on 24 January 2025, is 6740267164
+YEARS = {"2025": [(FIRST_ID_2025, 10**12)],                                      # created since January 2025
+         "2023": [(1_660_000_000, 1_700_000_000), (6_444_000_000, FIRST_ID_2025)]}  # created in 2023 and 2024
 UA = {"User-Agent": "ls-consumer-radar (independent student project; github.com/arponoth-crypto/ls-consumer-radar)"}
 _LOC = re.compile(r"<loc>([^<]+)</loc>")
 _INDIA = re.compile(rb'apple\.com/in/app/[^"<]*?id(\d{6,12})')
@@ -33,17 +36,17 @@ _ELSEWHERE = re.compile(r"(\(private\)|\(pvt|\bsmc\b|pakistan|lanka|bangladesh|n
 FIELDS = ["id", "name", "seller", "released", "genre", "ratings", "stars", "languages", "website", "description"]
 
 
-def india_ids(xml: bytes, first: int = FIRST_ID_2025) -> set[int]:
-    return {i for i in map(int, _INDIA.findall(xml)) if i >= first}
+def india_ids(xml: bytes, ranges=YEARS["2025"]) -> set[int]:
+    return {i for i in map(int, _INDIA.findall(xml)) if any(a <= i < b for a, b in ranges)}
 
 
-def _read(url: str) -> tuple[set[int], bool]:
+def _read(url: str, ranges=YEARS["2025"]) -> tuple[set[int], bool]:
     for wait in (2, 10, 30):
         try:
             r = httpx.get(url, headers=UA, timeout=60, follow_redirects=True)
             if r.status_code == 200:
                 body = r.content
-                return india_ids(gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body), True
+                return india_ids(gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body, ranges), True
         except (httpx.HTTPError, OSError):
             pass
         time.sleep(wait)
@@ -90,26 +93,28 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Count every app sold in India by a new Indian company")
     p.add_argument("--files", type=int, default=0, help="only read this many of Apple's list files (0 = all)")
     p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--years", choices=sorted(YEARS), default="2025", help="2025 = created since January 2025, 2023 = created in 2023 or 2024")
     args = p.parse_args(argv)
     urls = [u for index in INDEXES for u in _LOC.findall(httpx.get(index, headers=UA, timeout=60, follow_redirects=True).text)]
     if args.files:
         urls = urls[:: max(len(urls) // args.files, 1)][: args.files]
     ids, failed = set(), 0
     with ProcessPoolExecutor(args.workers) as pool:
-        for n, (found, ok) in enumerate(pool.map(_read, urls, chunksize=4), 1):
+        for n, (found, ok) in enumerate(pool.map(partial(_read, ranges=YEARS[args.years]), urls, chunksize=4), 1):
             ids |= found
             failed += not ok
             if n % 200 == 0:
                 print(f"read {n} of {len(urls)} list files: {len(ids):,} apps", flush=True)
     kept, returned, asked = lookup(sorted(ids))
     kept = sorted({r["id"]: r for r in kept}.values(), key=lambda r: r["released"], reverse=True)
-    with gzip.open(ROOT / "data" / "app_census.csv.gz", "wt", encoding="utf-8", newline="") as f:
+    stem = "app_census" if args.years == "2025" else f"app_census_{args.years}"
+    with gzip.open(ROOT / "data" / f"{stem}.csv.gz", "wt", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()
         w.writerows(kept)
-    summary = {"day": date.today().isoformat(), "list_files": len(urls), "files_failed": failed, "apps_in_india_since_2025": len(ids),
+    summary = {"day": date.today().isoformat(), "list_files": len(urls), "files_failed": failed, "years": args.years, "apps_in_india": len(ids),
                "looked_up": asked, "returned": returned, "indian_company_apps": len(kept), "sellers": len({r["seller"] for r in kept})}
-    (ROOT / "data" / "app_census.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    (ROOT / "data" / f"{stem}.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     print(json.dumps(summary))
     return 0
 
