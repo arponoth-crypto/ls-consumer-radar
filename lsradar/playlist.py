@@ -114,7 +114,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     names = [x.strip() for x in args.names.read_text().splitlines() if x.strip()][args.part::args.parts]
     rows = details(names)
-    out = ROOT / "data" / (f"play_census_{args.part}.csv.gz" if args.parts > 1 else "play_census.csv.gz")
+    batch = args.names.stem.removeprefix("play_candidates")  # a second list of names gets its own files
+    out = ROOT / "data" / (f"play_census{batch}_{args.part}.csv.gz" if args.parts > 1 else f"play_census{batch}.csv.gz")
     with gzip.open(out, "wt", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()
