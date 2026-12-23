@@ -1,17 +1,22 @@
 name: App census
 
 on:
-  workflow_dispatch:       # run by hand: the full count takes about two hours
+  workflow_dispatch:       # run by hand: the full App Store count takes about two hours
     inputs:
+      what:
+        description: "What to count"
+        type: choice
+        options: [appstore-2025, appstore-2023, play-packages, play-details]
+        default: appstore-2025
       files:
-        description: "How many of Apple's list files to read (0 = all)"
+        description: "How many list files to read (0 = all)"
         default: "0"
 
 permissions:
   contents: write
 
 concurrency:
-  group: app-census
+  group: census-${{ inputs.what }}
   cancel-in-progress: false
 
 jobs:
@@ -29,16 +34,40 @@ jobs:
       - name: Install
         run: pip install -r requirements.txt
 
-      - name: Count
+      - name: App Store
+        if: startsWith(inputs.what, 'appstore')
+        env:
+          WHAT: ${{ inputs.what }}
+          FILES: ${{ inputs.files }}
+        run: python -m lsradar.appcensus --years "${WHAT#appstore-}" --files "$FILES"
+
+      - name: Google Play names
+        if: inputs.what == 'play-packages'
         env:
           FILES: ${{ inputs.files }}
-        run: python -m lsradar.appcensus --files "$FILES"
+        run: python -m lsradar.playlist packages --files "$FILES"
 
-      - name: Commit
+      - name: Google Play details
+        if: inputs.what == 'play-details'
+        run: python -m lsradar.playlist details
+
+      - name: Save the names on their own branch (too big for main)
+        if: inputs.what == 'play-packages'
         run: |
           git config user.name "radar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/app_census.csv.gz data/app_census.json
-          git commit -m "App census $(TZ=Asia/Kolkata date +%F)"
+          git checkout --orphan census-play
+          git rm -rfq --cached .
+          git add -f play_packages.txt.gz
+          git commit -m "Google Play app names $(TZ=Asia/Kolkata date +%F)"
+          git push -f origin census-play
+
+      - name: Commit
+        if: inputs.what != 'play-packages'
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Census ${{ inputs.what }} $(TZ=Asia/Kolkata date +%F)" || exit 0
           git pull --rebase
           git push
