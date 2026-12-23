@@ -22,15 +22,21 @@
 {{ listing("New, but too close to a Lightspeed company", groups.rival) }}
 <p class="muted">"None found" means none in public reports; a cheque may already be signed. User numbers are the companies' own unless they come from an app store.</p>
 
-{% if funnel %}
-<h2>How the list gets made</h2>
-<p>I used to keep a list of people who might start something and look them up. That fails whenever the founder isn't on the list, and most aren't. So I turned it round and start from everything that is new.</p>
+{% if funnel.full_run %}{% set r = funnel.full_run %}
+<h2>The full run, {{ r.day }}</h2>
+<p>I used to keep a list of people who might start something and look them up. That fails whenever the founder isn't on the list, and most aren't. So I turned it round: start from every company, throw out what is surely not it, and only then look at who has users.</p>
 <div class="scroll"><table>
-  <tr><th>Route</th><th>Starts from</th><th>Keeps</th><th class="num">Left to read</th></tr>
-  <tr><td><b>Apps</b></td><td>{{ funnel.terms }} everyday searches on the App Store, which returned {{ "{:,}".format(funnel.apps) }} apps</td><td>Apps whose seller, a legal name, is an Indian company registered since January 2025</td><td class="num">{{ "{:,}".format(funnel.young) }}</td></tr>
-  <tr><td><b>People</b></td><td>About {{ "{:,}".format((funnel.directors / 10000)|round|int * 10000) }} people who got a director number since January 2025</td><td>Uncommon names that also appear in business news, minus family firms</td><td class="num">{{ funnel.people }}</td></tr>
+  <tr><th>Step</th><th>What happens</th><th class="num">Left</th></tr>
+  <tr><td><b>1. Everything new</b></td><td>Private companies registered in India since January 2023</td><td class="num">{{ "{:,}".format(r.registered) }}</td></tr>
+  <tr><td><b>2. Surely not it</b></td><td>Farms, property, factories, charities, one-person companies and the like come out, using the industry code and the name</td><td class="num">{{ "{:,}".format(r.kept) }}</td></tr>
+  <tr><td><b>3. Has an app</b></td><td>All {{ "{:,}".format(r.app_store) }} App Store apps created since January 2025, plus {{ "{:,}".format(r.play_read) }} Google Play apps that share a name with a company on the list. Kept if an Indian company sells it</td><td class="num">{{ "{:,}".format(r.app_store_indian + r.play_indian) }}</td></tr>
+  <tr><td><b>4. Has users</b></td><td>Consumer apps with at least 10 App Store ratings, 50 Google Play ratings or 3,000 installs. Loans, reward apps, coaching centres and staff apps come out</td><td class="num">{{ "{:,}".format(r.with_users) }}</td></tr>
+  <tr><td><b>5. Research</b></td><td>Founders, money raised, rivals, price and any overlap with a Lightspeed company, scored on twelve questions taken from Lightspeed's own posts</td><td class="num">{{ r.researched }}</td></tr>
+  <tr><td><b>6. Read the reviews</b></td><td>Up to 300 written reviews for each finalist. Installs can be bought with ads, and this is where that shows</td><td class="num">{{ r.reviews_read }}</td></tr>
 </table></div>
-<p>About a hundred new apps a month come through the first route. Then I read. {{ funnel.vetted }} of its companies have been checked one by one so far, and most were dropped: a local service with one city and no named founder looks the same as a startup until someone opens it.</p>
+<p>Of the {{ "{:,}".format(r.with_users) }} apps with users, {{ "{:,}".format(r.on_register) }} belong to a company formed since 2023. The rest are older companies or couldn't be matched, and they stay in, because an older company can take off too.</p>
+<p>Not every startup has an app, so there are two more ways in. <b>Senior people leaving:</b> {{ "{:,}".format(r.exit_headlines) }} exit headlines, {{ r.leavers_checked }} people with uncommon names checked, {{ r.leavers_with_company }} of them now running a company formed since 2023. <b>Already backed by someone else:</b> {{ "{:,}".format(r.early_rounds) }} early funding headlines, {{ r.rounds_with_app }} of them matched to an app with live numbers.</p>
+<p>From here the list is kept and only re-read. The <a href="{{ root }}weekly.html">weekly check</a> shows who is suddenly growing.</p>
 {% endif %}
 
 {% if recall %}
@@ -46,5 +52,5 @@
 <p>The gap between the two columns is the useful part. Lightspeed mostly backs apps, and apps leave a trail. Of the {{ recall.fair.missed|length }} it missed in the first group, nine have an App Store app that came out after the round, and I found no app for the other ten.</p>
 <p class="muted">Findable is generous. I searched the App Store today, and a new app ranks lower than a famous one, so some of these would have been buried at the time. I wrote the searches after picking the test startups, though none of them names a company. SuperLiving's app was sold under its founder's own name, so the company match alone would have missed it. Every row is in <code>data/recall_test.csv</code>.</p>
 {% endif %}
-<p class="muted">The app searches run every morning with the rest of the radar. Matching to the register is done by hand. This first pass used the public index of a free company directory, which runs two to three months behind. The ministry publishes its own list of every company formed in a month a few days after the month ends, so that's the better source from here, and <code>lsradar/census.py</code> reads it. New companies and people nobody has reported on stay off this page.</p>
+<p class="muted">Matching to the register is done by hand, using the public index of a free company directory, which runs two to three months behind. The ministry publishes its own list of every company formed in a month, and <code>lsradar/census.py</code> reads it. New companies and people nobody has reported on stay off this page.</p>
 {% endblock %}
