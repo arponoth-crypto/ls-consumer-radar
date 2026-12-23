@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Weekly check · Consumer radar{% endblock %}
+{% block body %}
+<h2 style="margin-top:6px">Who suddenly has users this week</h2>
+<p>Every Monday the radar reads the same {{ "{:,}".format(n) }} apps again ({{ "{:,}".format(ios) }} on the App Store, {{ "{:,}".format(play) }} on Google Play) and compares each with its last reading. An app is listed when it grew at least three times faster than its own average since launch, so a small company taking off beats a big one having a normal week.</p>
+{% if days|length < 2 %}
+<p><b>First reading saved on {{ days[0] }}.</b> The first comparison comes with the next Monday check.</p>
+{% elif not movers %}
+<p>Nothing jumped between {{ days[-2] }} and {{ days[-1] }}.</p>
+{% else %}
+<p class="muted">{{ days[-2] }} to {{ days[-1] }}: {{ n_movers }} jumped{% if n_movers > movers|length %}, the fastest {{ movers|length }} shown{% endif %}. Not scored yet.</p>
+<div class="scroll"><table>
+  <tr><th>App</th><th>Sold by</th><th>Kind</th><th class="num">Before</th><th class="num">Now</th><th class="num">Faster than usual</th></tr>
+  {% for m in movers %}<tr>
+    <td><b>{{ m.name }}</b>{% if m.older %} <span class="pill">older company</span>{% endif %}<br><span class="muted">out since {{ m.released or "unknown" }}</span></td>
+    <td>{{ m.seller }}</td><td>{{ m.genre }}</td>
+    <td class="num">{{ "{:,}".format(m.before) }}</td><td class="num">{{ "{:,}".format(m["count"]) }}<br><span class="muted">{{ "ratings" if m.store == "ios" else "installs" }}</span></td>
+    <td class="num">{{ m.times }}x</td>
+  </tr>{% endfor %}
+</table></div>
+{% endif %}
+<h2>What happens to a flagged company</h2>
+<div class="scroll"><table>
+  <tr><th>Step</th><th>What it answers</th></tr>
+  <tr><td><b>1. Company register</b></td><td>Who owns the app, when the company was formed, and whether it's an arm of a bigger one</td></tr>
+  <tr><td><b>2. Lightspeed check</b></td><td>Is it already theirs, or a rival of something they own? Their partner pages list companies the main page leaves out</td></tr>
+  <tr><td><b>3. Leavers and first rounds</b></td><td>Did someone senior just leave a big company to run it, or has another fund already gone in?</td></tr>
+  <tr><td><b>4. Twelve tests</b></td><td>The questions Lightspeed's own posts ask of a consumer company, scored only where there is evidence</td></tr>
+</table></div>
+<p class="muted">The full list is rebuilt once a month from every app in both stores. {% if info %}The last build was on {{ info.built }}.{% endif %} Ratings and installs are a proxy: they show people arriving, not people staying.</p>
+{% endblock %}
