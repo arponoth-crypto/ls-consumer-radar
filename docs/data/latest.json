@@ -12,11 +12,11 @@
     },
     "Google Play": {
       "state": "ok",
-      "text": "1021 apps"
+      "text": "1033 apps"
     },
     "Funding news": {
       "state": "ok",
-      "text": "238 rounds from 331 headlines"
+      "text": "235 rounds from 326 headlines"
     },
     "Exit watch": {
       "state": "ok",
@@ -32,11 +32,11 @@
     },
     "Triage": {
       "state": "ok",
-      "text": "1386 new or changed"
+      "text": "66 new or changed"
     },
     "Play details": {
       "state": "ok",
-      "text": "219 apps"
+      "text": "220 apps"
     },
     "YouTube": {
       "state": "skipped",
@@ -48,7 +48,7 @@
     },
     "Reviews": {
       "state": "ok",
-      "text": "36 apps"
+      "text": "38 apps"
     },
     "Claude reviews": {
       "state": "ok",
@@ -56,7 +56,7 @@
     },
     "Scoring": {
       "state": "ok",
-      "text": "35 scored (rules)"
+      "text": "13 scored (rules)"
     }
   },
   "top": [
@@ -85,6 +85,30 @@
       "nearest_reason": "AI health companion, now aimed at the US"
     },
     {
+      "name": "KnowBudy: AI Doubt Solver",
+      "one_line": "KnowBudy (Know Budy) is your AI doubt solver and homework helper for Class 1 to 12, JEE and NEET. Stuck on a question",
+      "priority": 51.0,
+      "total": 53,
+      "upside": 83,
+      "thesis_total": 84,
+      "verdict": "Match",
+      "momentum": "15",
+      "nearest": "Teachmint",
+      "nearest_reason": "same space: learning; same users: bharat"
+    },
+    {
+      "name": "AstroLokal",
+      "one_line": "AstroLokal connects you instantly with verified astrologers for live call and chat",
+      "priority": 50.8,
+      "total": 51,
+      "upside": 81,
+      "thesis_total": 32,
+      "verdict": "Match",
+      "momentum": "69",
+      "nearest": null,
+      "nearest_reason": ""
+    },
+    {
       "name": "AskPandit: AI Astrology Chat",
       "one_line": "\u2b50 AskPandit \u2013 AI Astrology App | Kundli, Horoscope & Predictions Unlock the power of AI Astrology with AskPandit \u2014 your smart\u2026",
       "priority": 50.5,
@@ -95,30 +119,6 @@
       "momentum": "42",
       "nearest": "ShareChat",
       "nearest_reason": "same space: social; same users: bharat, vernacular"
-    },
-    {
-      "name": "Melooha: AI Astrology & Kundli",
-      "one_line": "Melooha is an AI-powered Vedic astrology app for real-life decisions",
-      "priority": 50.5,
-      "total": 48,
-      "upside": 78,
-      "thesis_total": 48,
-      "verdict": "Weak match",
-      "momentum": "56",
-      "nearest": "SuperLiving",
-      "nearest_reason": "same space: health; both AI-first"
-    },
-    {
-      "name": "KnowBudy: AI Doubt Solver",
-      "one_line": "KnowBudy (Know Budy) is your AI doubt solver and homework helper for Class 1 to 12, JEE and NEET. Stuck on a question",
-      "priority": 50.2,
-      "total": 53,
-      "upside": 83,
-      "thesis_total": 84,
-      "verdict": "Match",
-      "momentum": "13",
-      "nearest": "Teachmint",
-      "nearest_reason": "same space: learning; same users: bharat"
     },
     {
       "name": "novio: UPI Credit Card for All",
@@ -145,28 +145,28 @@
       "nearest_reason": "same space: learning; same users: bharat"
     },
     {
-      "name": "BabyBillion: Kids Learning App",
-      "one_line": "BabyBillion \u2013 Learning Videos for Kids",
-      "priority": 46.4,
-      "total": 60,
-      "upside": 90,
-      "thesis_total": 30,
-      "verdict": "Match",
-      "momentum": "45",
-      "nearest": "Seekho",
-      "nearest_reason": "same space: learning, video; same users: bharat, vernacular"
-    },
-    {
       "name": "Kavana - AI Chat Stories",
       "one_line": "Kavana is an AI interactive story app where you do not read the story, you are in it",
-      "priority": 45.6,
+      "priority": 46.2,
       "total": 60,
       "upside": 80,
       "thesis_total": 24,
       "verdict": "Match",
-      "momentum": "48",
+      "momentum": "50",
       "nearest": "Pocket FM",
       "nearest_reason": "serial fiction, but you play it instead of listening"
+    },
+    {
+      "name": "BabyBillion: Kids Learning App",
+      "one_line": "BabyBillion \u2013 Learning Videos for Kids",
+      "priority": 46.1,
+      "total": 60,
+      "upside": 90,
+      "thesis_total": 29,
+      "verdict": "Match",
+      "momentum": "45",
+      "nearest": "Seekho",
+      "nearest_reason": "same space: learning, video; same users: bharat, vernacular"
     },
     {
       "name": "Eaze App: Talk & Feel better",
@@ -198,8 +198,13 @@
       "competes_with": "Oolka"
     },
     {
+      "name": "GoCredit Instant Personal Loan",
+      "priority": 50.2,
+      "competes_with": "Oolka"
+    },
+    {
       "name": "SaveSage\u00ae: Credit Card Points",
-      "priority": 45.1,
+      "priority": 45.2,
       "competes_with": "Oolka"
     },
     {
@@ -218,19 +223,14 @@
       "competes_with": "SuperLiving"
     },
     {
-      "name": "ScoreUp: Credit Score Builder",
-      "priority": 41.5,
-      "competes_with": "Oolka"
-    },
-    {
       "name": "PowerUp Money: Mutual Funds",
       "priority": 41.3,
       "competes_with": "Zomint"
     },
     {
-      "name": "Otto Money: AI Wealth Advisor",
-      "priority": 38.9,
-      "competes_with": "Zomint"
+      "name": "ScoreUp: Credit Score Builder",
+      "priority": 41.2,
+      "competes_with": "Oolka"
     }
   ]
 }
