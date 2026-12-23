@@ -4,7 +4,7 @@ const Q=new URLSearchParams(location.search),REDUCED=matchMedia('(prefers-reduce
 const NC=763830,NA=384022;
 const WHY=[['kept',183,'Kept. These fit something you\u2019ve said you want.'],
 ['Copies of a bigger app',537,'Astrology, stranger chat, short dramas and dating clones with nothing new in them.'],
-['Plain tools',498,'Calculators, trackers and utilities. Useful, but not a company.'],
+['Simple utilities',498,'Calculators, trackers and utilities. Useful, but not a company.'],
 ['Built for businesses',417,'The customer is a shop, a school or an office, not a person.'],
 ['One city, one shop',390,'A local grocery, salon or cab app.'],
 ['Loans, banks and brokers',310,'Finance apps that sit outside the consumer thesis.'],
@@ -19,21 +19,25 @@ const DEALS=[["ShareChat","2016",0,"IIT Kanpur graduates on their first startup,
 const LS=[["Stable Money",0,0],["Emversity",1,1],["Slikk",0,1],["Snabbit",0,1],["Bachatt",0,1],["Trackk",0,1],["SuperLiving",0,1],["Oolka",1,1],["Zomint",0,1]];
 const FAIR=[["DevDham",0,0],["Mave Health",0,0],["Troovy",0,0],["SkinInspired",0,0],["Icanheal",0,0],["Ninecamp Ventures",0,0],["Lifetime Health",0,1],["Tuco",0,0],["The Health Factory",0,0],["Flent",0,0],["First Coffee",0,0],["LehLah",0,1],["Stance Health",0,0],["InnerGize",0,0],["Alienkind",0,0],["Escape Plan",0,0],["Plazza",1,1],["Frex",0,0],["Lumov Health",0,0],["NeoSapien",0,1],["The Stack",0,0],["Cent",1,1],["LNGVTY",0,0],["Foundry",0,0],["Circle",0,1]];
 
+/* names shown on the dots */
+const N92=["ProLearn", "InnerBhakti", "Pukaar AI", "MedMitra", "Pixie", "YoLearn.AI", "Dhee", "Clinikally", "Wippi", "Matiks", "Mythik", "Rebounce", "SaveSage", "SalarySe", "CoverSure", "Quick Compare", "Sevaki", "Misfits", "Hopsiko", "Currently", "Kaho", "MyMints", "Vingo", "Slayd", "AstroSure", "Omli", "Zubi", "CodeFobe", "SuperKalam", "Potli Stories", "Eduro", "Disha", "PerfectSkin", "Habuild", "Moctale", "huntt", "Zauffy", "Atrium", "Zave", "OWN", "DAZZL", "migomap", "Hopr", "Plenti", "Away AI", "Twin", "Dhol", "Zomunk", "Voxy", "Plango", "Toreta", "Lane", "Hulp", "Praan Health", "Elevate Now", "Instafix", "Vutto", "Speedioo", "Rio Health", "Propsoch", "Wedding Company", "Arva Health", "Allo Health", "Arivihan", "Lissun", "Basil", "Maasi", "Sports for Life", "EDT", "CircoLife", "UpKraft", "SuperFam", "JobsUPI", "Flent", "Stance Health", "Sukoon Unlimited", "Zanskar", "Tap Health", "IPF", "Eloquent", "Iztri", "Supernova", "Newmi", "Skillcase", "PopGamma", "ZigZu", "Mamily", "FamCare", "Nestru", "SwasthGO"];
+const N13=["Habuild","ProLearn","Vingo","OWN","MedMitra","Clinikally","Omli","Misfits","Away AI","IPF","Tap Health","Arivihan"];
+
 const GH='https://github.com/arponoth-crypto/ls-consumer-radar/blob/main/';
 const SRC={t:['Next 300 million, 14 Oct','https://lsip.substack.com/p/building-for-indias-next-300-million'],o:['Oolka, 10 Dec','https://lsip.substack.com/p/partnering-with-oolka'],f:['Fintech notes, 1 Dec','https://lsip.substack.com/p/india-fintech-field-notes'],s:['SuperLiving memo, 29 Oct','https://lsip.substack.com/p/the-investment-memo-superliving'],h:['AI health, 11 Dec','https://lsip.substack.com/p/indias-ai-health-opportunity-starts'],a:['Agentic internet, 10 Nov','https://lsip.substack.com/p/the-agentic-internet-needs-a-new'],c:['TechCrunch, 24 Sep','https://techcrunch.com/2026/09/24/lightspeed-targets-250m-for-new-india-fund-focusing-on-early-stage-ai/']};
 /* the questions each company was read against: question, source, my own reading? */
-const ASK=[['Can you say the user\u2019s problem without naming the product?','t'],['Was it built for this user, not translated from a premium app?','t'],['Does the price suit money that comes in daily or weekly?','t'],['Does it do the job, or only tell you about it?','o'],['Is it far better at one thing for one group of people?','f'],['Do about 30 in 100 people stay to month six?','t'],['Would it survive a free ChatGPT or Gemini doing the same?','s'],['Does someone answer for the result?','h'],['Do the users pay, or do the ads?','a',1],['Is there a cheap way in, through people the user trusts?','t'],['Are the founders close to customers, and fast?','s'],['Is it still at seed or Series A?','c',1]];
+const ASK=[['Can you say the user\u2019s problem without naming the product?','t'],['Was it built for this user, not translated from a premium app?','t'],['Does the price suit money that comes in daily or weekly?','t'],['Does it do the job, or only tell you about it?','o'],['Is it far better at one thing for one group of people?','f'],['Are 3 in 10 people still using it after six months?','t'],['Would it survive a free ChatGPT or Gemini doing the same?','s'],['If it goes wrong, is someone responsible?','h'],['Do the users pay, or do the ads?','a',1],['Is there a cheap way in, through people the user trusts?','t'],['Are the founders close to customers, and fast?','s'],['Is it still at seed or Series A?','c',1]];
 /* the 25 deals, sorted five ways. Order of codes follows DEALS. */
 const CUTS=[
- {q:'Who started it?',a:'Nine came from a senior job at a consumer company. Only two had already sold one.',g:[['A senior job at a consumer company',['Pocket FM','Teachmint','Stable Money','Emversity','Snabbit','Bachatt','Oolka','SuperLiving','Zomint']],['Knew the field',['Bhanzu','House of X','Seekho','Slikk']],['First company',['ShareChat','Kalam Labs','Stimuler']],['Had sold a company',['Uni','Zolve']],['Investor, or big tech',['magicpin','Apna']],['Not public',['Foxy','Lio','Dpanda','Sumosave','Trackk']]]},
- {q:'When did you come in?',a:'19 of 25 at seed or before. So the tool has to work while a company is small.',g:[['Seed or before',['Pocket FM','Apna','Uni','Teachmint','Zolve','Kalam Labs','Lio','Bhanzu','Dpanda','House of X','Stable Money','Stimuler','Emversity','Sumosave','Slikk','Bachatt','Oolka','Trackk','Zomint']],['Series A',['ShareChat','magicpin','Foxy','Seekho','SuperLiving']],['Series B',['Snabbit']]]},
- {q:'Who is it for?',a:'Ten are for smaller towns, Indian languages or tighter budgets. That\u2019s the biggest group.',g:[['Smaller towns, Indian languages, tighter budgets',['ShareChat','Pocket FM','Apna','Teachmint','Lio','Emversity','Sumosave','Seekho','Bachatt','SuperLiving']],['Big cities',['magicpin','Dpanda','Snabbit','Zomint']],['Gen Z',['Foxy','Slikk','Trackk']],['Almost everyone',['Uni','Stable Money','Oolka']],['Children',['Kalam Labs','Bhanzu']],['Outside India too',['Zolve','Stimuler']],['Creators',['House of X']]]},
- {q:'How does it make money?',a:'Money apps and subscriptions are 13 of the 25. Only one runs its own shops.',g:[['A cut on money products',['Uni','Zolve','Stable Money','Bachatt','Oolka','Trackk','Zomint']],['Subscription or paid classes',['Pocket FM','Kalam Labs','Bhanzu','Stimuler','Seekho','SuperLiving']],['Marketplace',['magicpin','Foxy','Apna','Dpanda']],['Runs the service itself',['Emversity','Slikk','Snabbit']],['Platform',['ShareChat','House of X']],['Software',['Teachmint','Lio']],['Own shops',['Sumosave']]]},
- {q:'Where does AI sit?',a:'It\u2019s the product in three, all since 2023. The next fund is reported to be about AI, so this one is changing.',g:[['AI is the product',['Stimuler','Oolka','SuperLiving']],['AI helps',['Slikk','Zomint']],['No AI when you invested',['ShareChat','magicpin','Pocket FM','Foxy','Apna','Uni','Teachmint','Zolve','Kalam Labs','Lio','Bhanzu','Dpanda','House of X','Stable Money','Emversity','Sumosave','Seekho','Snabbit','Bachatt','Trackk']]]}];
+ {q:'Who started it?',a:'Nine came from a senior job at a consumer company. Only two had founders who\u2019d sold a company before.',g:[['A senior job at a consumer company',['Pocket FM','Teachmint','Stable Money','Emversity','Snabbit','Bachatt','Oolka','SuperLiving','Zomint']],['Had worked in that industry',['Bhanzu','House of X','Seekho','Slikk']],['First-time founders',['ShareChat','Kalam Labs','Stimuler']],['Had sold a company',['Uni','Zolve']],['Investor, or big tech',['magicpin','Apna']],['Couldn\u2019t find out',['Foxy','Lio','Dpanda','Sumosave','Trackk']]]},
+ {q:'When did you come in?',a:'19 of 25 at seed or before. So I have to find companies while they\u2019re tiny.',g:[['Seed or before',['Pocket FM','Apna','Uni','Teachmint','Zolve','Kalam Labs','Lio','Bhanzu','Dpanda','House of X','Stable Money','Stimuler','Emversity','Sumosave','Slikk','Bachatt','Oolka','Trackk','Zomint']],['Series A',['ShareChat','magicpin','Foxy','Seekho','SuperLiving']],['Series B',['Snabbit']]]},
+ {q:'Who is it for?',a:'Ten are for smaller towns, Indian languages or tighter budgets.',g:[['Smaller towns, Indian languages, tighter budgets',['ShareChat','Pocket FM','Apna','Teachmint','Lio','Emversity','Sumosave','Seekho','Bachatt','SuperLiving']],['Big cities',['magicpin','Dpanda','Snabbit','Zomint']],['Gen Z',['Foxy','Slikk','Trackk']],['Almost everyone',['Uni','Stable Money','Oolka']],['Children',['Kalam Labs','Bhanzu']],['Outside India too',['Zolve','Stimuler']],['Creators',['House of X']]]},
+ {q:'How does it make money?',a:'Money apps and subscriptions are 13 of the 25.',g:[['Fees on loans, cards or savings',['Uni','Zolve','Stable Money','Bachatt','Oolka','Trackk','Zomint']],['Subscription or paid classes',['Pocket FM','Kalam Labs','Bhanzu','Stimuler','Seekho','SuperLiving']],['Marketplace',['magicpin','Foxy','Apna','Dpanda']],['Runs the service itself',['Emversity','Slikk','Snabbit']],['Platform',['ShareChat','House of X']],['Software',['Teachmint','Lio']],['Own shops',['Sumosave']]]},
+ {q:'How many are AI companies?',a:'Three, all since 2023. Your next fund is reported to be about AI, so I expect more.',g:[['AI is the product',['Stimuler','Oolka','SuperLiving']],['AI helps',['Slikk','Zomint']],['No AI when you invested',['ShareChat','magicpin','Pocket FM','Foxy','Apna','Uni','Teachmint','Zolve','Kalam Labs','Lio','Bhanzu','Dpanda','House of X','Stable Money','Emversity','Sumosave','Seekho','Snabbit','Bachatt','Trackk']]]}];
 /* eight months before Lightspeed\u2019s deal was announced: name, stage 0-3, what was public */
-const BENCH=[['Emversity',0,'Not a company yet. The founder left Unacademy a week later.',0],['Bachatt',0,'Not a company yet',0],['Stable Money',0,'Not a company yet',0],['Slikk',1,'Three months old, no app',0],['Zomint',1,'Ten months old, no app',0],['Snabbit',2,'App three weeks old',1],['SuperLiving',2,'App eight months old. No saved page from that month.',1],['Stimuler',3,'10,000+ installs, five months before',2],['Trackk',3,'10,000+ installs, nine months before',2],['Oolka',3,'10,000+ installs, fourteen months before',2],['Seekho',3,'1,000,000+ installs, seventeen months before',2]];
+const BENCH=[['Emversity',0,'Not a company yet. The founder left Unacademy a week later.',0],['Bachatt',0,'Not a company yet',0],['Stable Money',0,'Not a company yet',0],['Slikk',1,'Three months old, no app',0],['Zomint',1,'Ten months old, no app',0],['Snabbit',2,'App three weeks old',1],['SuperLiving',2,'App eight months old, but I couldn\u2019t find a number',1],['Stimuler',3,'10,000+ installs, five months before',2,10000],['Trackk',3,'10,000+ installs, nine months before',2,10000],['Oolka',3,'10,000+ installs, fourteen months before',2,10000],['Seekho',3,'1,000,000+ installs, seventeen months before',2,1000000]];
 /* a working day with it: when, what, where it stands, already running */
-const DAY=[['Overnight','Reads the app stores, funding news and stories about senior people leaving.','Runs now',1],['9 am','Sends five names to your Slack, each with a reason and a link. Leaves out anyone you\u2019ve already met.','I\u2019d add this'],['Before a call','Answers the twelve questions on one page: founders, price, reviews, rivals, clashes with companies you own.','Did it for 92',1],['After a call','Files my notes in your CRM with the reason for a yes or a no. If that reason stops being true, the company comes back.','I\u2019d add this'],['Mondays','Flags apps whose ratings or installs jumped in a week.','Built, starts 28 Dec',1],['Every month','Reads new reviews of the companies you own, and lists new rivals.','I\u2019d add this']];
+const DAY=[['Overnight','Reads the app stores, funding news and stories about senior people leaving.','Works today',1],['9 am','Sends five names to Slack, each with a reason and a link. Leaves out anyone you\u2019ve already met.','I\u2019d build this'],['Before a call','Answers the twelve questions on one page: founders, price, reviews, rivals, clashes. I\u2019ve done it for 92.','Works today',1],['After a call','Files my notes in your CRM with the reason for a yes or a no. If that reason stops being true, the company comes back.','I\u2019d build this'],['Mondays','Flags apps whose ratings or installs jumped in a week.','Ready',1],['Every month','Reads new reviews of the companies you own, and lists new rivals.','I\u2019d build this']];
 /* "Show the working" sheets */
 const WORK={
 read:['How I took the deals apart',[
@@ -57,12 +61,6 @@ miss:['Why following people wasn\u2019t enough',[
  {t:[['9 of your recent deals','2 found in time'],['25 startups picked from funding round-ups','2 found in time']]},
  {p:'It found Oolka and Emversity, whose founders had left big jobs that made the news. Most founders never make a headline before they start, so a list of names can\u2019t find them.'}],
  [['Every company I tested','data/recall_test.csv']]],
-when:['How early, and how I know',[
- {p:'The company register gives the day a company was formed. A startup has to be a registered company before it can sell shares to a fund, so that day comes first.'},
- {t:[['48 weeks','the middle of the ten, from registration to first funding news'],['6 of 10','were on the register more than eight months before the news'],['8 of 10','had an app out before the news']]},
- {p:'Seekho\u2019s first round is only dated to March 2023, so its bar could be off by two weeks.'},
- {h:'The weak spot',p:'Trackk and Seekho were registered two and a half years or more before their first funding news. An old company can turn into a new startup, and I only looked back to 2023.'}],
- [['The dates behind the bars','data/lead_time.csv']]],
 cut:['What came out at this step',[
  {t:[['763,830','every company registered in India since January 2023'],['462,810','after the industry code. It\u2019s part of every company number, so farms, factories and builders come out here.'],['428,087','after one-person companies'],['357,142','after names that give it away']]},
  {p:'When a code or a name could go either way, it stayed. It\u2019s cheaper to carry a wrong company forward than to lose a right one.'}],
@@ -85,12 +83,12 @@ fit:['How 3,285 apps were read',[
  {h:'Rivals came out too',p:'229 apps do the same job for the same person as a company you already own. A fund rarely backs both.'},
  {h:'What reading can\u2019t tell you',p:'A description is what a company says about itself. So nothing here was picked. The 183 only earned a proper look.'}],
  [['Which companies count as rivals, and why','conflicts.yaml']]],
-kept:['Why three doors',[
+kept:['Why three lists',[
  {t:[['183','apps','For anything people download'],['25','people who left','For companies with no app yet'],['26','funding news','For companies another investor already found: 765 early funding stories, 344 that looked consumer, 26 worth researching']]},
- {p:'Every door misses something. Emversity had no app I could find before its round. Its founder leaving Unacademy was in the news.'}],
+ {p:'Every list misses something. Emversity had no app I could find before its round. Its founder leaving Unacademy was in the news.'}],
  [['Funding headlines I read','data/funding_headlines.csv']]],
 research:['How each company was scored',[
- {p:'The same twelve questions. Two points for yes, one for partly, none for no. If nothing public answered a question, it didn\u2019t count, so a company was never marked down for being quiet.'},
+ {p:'Claude gathered the facts on each one from public pages, with a link for every claim. Then the same twelve questions. Two points for yes, one for partly, none for no. If nothing public answered a question, it didn\u2019t count, so a company was never marked down for being quiet.'},
  {h:'Why good companies still came out',t:[['Clash','The strongest business I found sells to the same person as SuperLiving.'],['Too late','Already past Series A.'],['Rented','Runs on somebody else\u2019s AI, with no sign of revenue.'],['Shrinking','One company\u2019s own customer count had gone down.']]}],
  [['The twelve questions, with sources','data/questions.csv']]],
 reviews:['What the reviews changed',[
@@ -99,11 +97,13 @@ reviews:['What the reviews changed',[
 one:['What I\u2019d ask before investing',[
  {t:[['How many people have paid?','Not signed up. Paid.'],['How many paid twice?','That\u2019s the number I can\u2019t see from outside.'],['How much of the revenue is one-off?','Some of it may not come back next year.'],['Would it clash with a company you own?','You\u2019d know better than me.']]},
  {p:'If the first two answers are bad, I\u2019d change my mind.'}],[]],
-bench:['How I checked the bar',[
- {p:'The Internet Archive keeps old copies of Google Play pages. For each deal I took a copy saved as close as I could get to the eight-month mark. Some gaps are wide, so every row says how far off it is.'},
- {h:'What it says about my bar',t:[['Lowest number I found','10,000+ installs'],['My bar','3,000 installs, or 50 ratings'],['If I\u2019d used 10,000','The Google Play list would have halved, from 952 apps to 481']]},
- {p:'I picked my bar first and checked it against this afterwards. I kept the lower one. A company that will be at 10,000 next month is the one worth finding.'},
- {h:'What it says about the whole idea',p:'Five of the eleven had nothing to install eight months out. No traction rule finds those. The only early sign was a person leaving a job, which is why that door stays open.'}],
+bench:['How early, and how big',[
+ {h:'Could a company even be found that early?',t:[['6 of 10','of your deals were on the company register more than eight months before their first funding news'],['8 of 10','had an app out before that news'],['11 months','the middle of the ten, from registration to first funding news']]},
+ {t:[['Trackk','46 months'],['Seekho','30'],['Oolka','23'],['Zomint','18'],['Snabbit','12'],['SuperLiving','10'],['Emversity','7'],['Slikk','5'],['Stable Money','4'],['Bachatt','3']],f:'Months on the register before the first funding news, which can be earlier than your own deal.'},
+ {h:'How I checked the install numbers',p:'The Internet Archive keeps old copies of Google Play pages. For each deal I took a copy saved as close as I could get to the eight-month mark. Some gaps are wide, so every row says how far off it is.'},
+ {h:'What it says about my cutoff',t:[['Lowest number I found','10,000+ installs'],['My cutoff','3,000 installs, or 50 ratings'],['If I\u2019d used 10,000','The Google Play list would have halved, from 952 apps to 481']]},
+ {p:'I picked my cutoff first and checked it against this afterwards. I kept the lower one. A company that will be at 10,000 next month is the one worth finding.'},
+ {h:'What it says about the whole idea',p:'Five of the eleven had nothing to install eight months out. No traction rule finds those. The only early sign was a person leaving a job, which is why I kept that list too.'}],
  [['The saved pages, with links','data/timemachine.csv'],['Dates for each deal','data/lead_time.csv']]],
 test:['How the test works',[
  {t:[['Eight months before','4 of 9','4 of 25'],['Any time before the first funding news','8 of 9','6 of 25']],f:'Your deals on the left, the 25 others on the right.'},
@@ -120,7 +120,7 @@ desk:['How I\u2019d plug it in',[
  {h:'Have I done this before?',p:'Yes, for FourFrontAI\u2019s clients. I connected voice agents and automations to their CRMs and dashboards.'}],
  [['The daily job','.github/workflows/daily.yml'],['The Monday check','lsradar/weekly.py']]]};
 
-const STEPS=[[763830,'companies registered since January 2023','cut'],[357142,'could be a consumer company','cut'],[384022,'apps read across both stores','apps'],[37531,'made by Indian companies','indian'],[3285,'consumer apps with real users','users'],[183,'fit what you say you want','fit'],[92,'researched, with 51 from the other two doors','research'],[13,'whose customers I heard from','reviews'],[1,'memo','one']];
+const STEPS=[[763830,'companies registered since January 2023','cut'],[357142,'could be a consumer company','cut'],[384022,'apps checked on the App Store and Google Play','apps'],[37531,'made by Indian companies','indian'],[3285,'consumer apps that people use','users'],[183,'fit what you say you want, plus 51 from people leaving and funding news','fit'],[92,'researched one at a time','research'],[13,'whose customer reviews I went through','reviews'],[1,'in my memo','one']];
 
 /* ---------- layout ---------- */
 let W=0,H=0,D=1,mob=false,beats=[],KF=[],total=0;
@@ -130,11 +130,11 @@ function rects(){
   const L=mob?W*.06:W*.43,Rr=mob?W*.94:W-Math.max(20,Math.min(110,W*.04))-64,T=mob?H*.2:H*.12,B=mob?H*.5:H*.9;
   R.full=[0,0,W,H];R.reg=[L,T,Rr-L,B-T];
   R.strip=[L,T,Math.max(16,(Rr-L)*.07),B-T];
-  R.right=[L+(Rr-L)*.12,T,(Rr-L)*.88,B-T];
+  R.right=R.reg;
   const c=(w,h)=>{const s=Math.min((Rr-L)/w,(B-T)/h);return[L+((Rr-L)-w*s)/2,T+((B-T)-h*s)/2,w*s,h*s]};
   R.box=c(1,1);R.kept=mob?R.reg:[L,T,(Rr-L)*.62,B-T];
   R.door=mob?[L,B+8,(Rr-L)*.6,40]:[L+(Rr-L)*.72,T+(B-T)*.26,(Rr-L)*.2,(B-T)*.4];
-  R.row=mob?c(4,3.4):c(5,3.1);R.one=c(1,1);
+  R.row=mob?c(4,3.4):[L,T+(B-T)*.18,Rr-L,(B-T)*.82];R.one=c(1,1);
 }
 function scenes(){
   rects();
@@ -142,36 +142,34 @@ function scenes(){
   const zoom={...full,z:mob?420:760};
   const row=R.reg[3]/WHY.length,sp=Math.min(row/7.6,(R.reg[2]-(mob?172:Math.max(230,Math.min(W,H*1.78)*.165)))/90);
   R.bins={x:R.reg[0]+(mob?172:Math.max(230,Math.min(W,H*1.78)*.165)),y:R.reg[1],row,sp};
-  const S={fx,dust,none,full,zoom,dim:{...full,a:.13},
+  const S={fx,dust,none,full,zoom,
     cut:lat(357142,R.reg,{k:.6}),strip:lat(357142,R.strip,{k:.6,a:.8}),
     door:lat(51,R.door,{m:15,k:.5}),
     p1:lat(1751,R.reg,{k:.46}),p2:lat(285,R.reg,{k:.4,m:20}),p3:lat(49,R.reg,{k:.34,m:30}),p4:lat(25,R.box,{k:.34,m:40}),
     a0:lat(NA,R.right,{k:.6}),a1:lat(37531,R.right,{k:.6}),a2:lat(3285,R.right,{k:.56}),a1d:lat(37531,R.right,{k:.6,a:.07}),strip0:lat(357142,R.strip,{k:.6,a:0}),
     bins:{t:3,n:3285,a:1,z:1,k:.74,m:9,r:[R.bins.x,R.bins.y,R.bins.row,R.bins.sp]},
-    m183:lat(183,R.kept,{k:.5,m:26}),m92:lat(92,R.reg,{k:.44,m:34}),m13:lat(13,R.row,{k:.42,m:74}),m1:lat(1,R.one,{k:.34,m:mob?110:210})};
+    m183:lat(183,R.kept,{k:.5,m:26}),m92:mob?lat(92,R.reg,{k:.44,m:34}):{t:4,n:92,r:R.reg,a:1,m:Math.max(8,H*.013),z:1,k:.5,cols:5},m13:mob?lat(13,R.row,{k:.42,m:74}):{t:4,n:13,r:R.row,a:1,m:H*.05,z:1,k:.5,cols:2},m1:lat(1,R.one,{k:.34,m:mob?110:210})};
   const K=(b,q,c,a,n,u,o={})=>({b,q,c:S[c],a:S[a],n,u,g:0,s:1,...o});
   KF=[
    K('start',0,'fx','fx',0,''),K('start',.3,'fx','fx',0,''),
    K('read',0,'dust','none',0,''),K('read',.55,'dust','none',0,''),K('want',0,'dust','none',0,''),K('want',.55,'dust','none',0,''),
-   K('people',0,'dust','p1',1751,'news stories about senior people leaving'),K('people',.2,'dust','p1',1751,'news stories about senior people leaving'),
-   K('people',.34,'dust','p2',285,'people with names rare enough to trace'),K('people',.44,'dust','p2',285,'people with names rare enough to trace'),
+   K('people',0,'dust','p1',1751,'headlines about senior people leaving'),K('people',.2,'dust','p1',1751,'headlines about senior people leaving'),
+   K('people',.34,'dust','p2',285,'names rare enough to look up safely'),K('people',.44,'dust','p2',285,'names rare enough to look up safely'),
    K('people',.56,'dust','p3',49,'looked up in the company register'),K('people',.64,'dust','p3',49,'looked up in the company register'),
-   K('people',.76,'dust','p4',25,'now running a new company'),K('people',.86,'dust','p4',25,'now running a new company'),
+   K('people',.76,'dust','p4',25,'people who left and now run a new company'),K('people',.86,'dust','p4',25,'people who left and now run a new company'),
    K('miss',0,'dust','none',0,''),K('miss',.5,'dust','none',0,''),
    K('flip',0,'zoom','none',1,'company',{g:1}),K('flip',.12,'zoom','none',1,'company',{g:1}),
-   K('flip',.62,'full','none',763830,'companies registered in India since January 2023',{g:1,s:1.95}),K('flip',.8,'full','none',763830,'companies registered in India since January 2023',{g:1,s:1.95}),
-   K('when',0,'dim','none',0,'',{g:1}),K('when',.62,'dim','none',0,'',{g:1}),
-   K('when',.8,'full','none',763830,'companies',{g:0}),
+   K('flip',.62,'full','none',763830,'companies registered in India since January 2023',{g:1,s:1.95}),K('flip',.72,'full','none',763830,'companies registered in India since January 2023',{g:1,s:1.95}),
    K('cut',0,'cut','none',357142,'could be a consumer company'),K('cut',.45,'cut','none',357142,'could be a consumer company'),
-   K('apps',0,'strip','a0',384022,'apps read across both stores',{j:1}),K('apps',.45,'strip','a0',384022,'apps read across both stores'),
-   K('indian',0,'strip','a1',37531,'apps made by Indian companies'),K('indian',.45,'strip','a1',37531,'apps made by Indian companies'),
+   K('apps',0,'strip0','a0',384022,'apps checked on the App Store and Google Play',{j:1}),K('apps',.45,'strip0','a0',384022,'apps checked on the App Store and Google Play'),
+   K('indian',0,'strip0','a1',37531,'apps made by Indian companies'),K('indian',.45,'strip0','a1',37531,'apps made by Indian companies'),
    K('bench',0,'strip0','a1d',37531,'apps made by Indian companies'),K('bench',.55,'strip0','a1d',37531,'apps made by Indian companies'),
-   K('users',0,'strip','a2',3285,'consumer apps with real users'),K('users',.45,'strip','a2',3285,'consumer apps with real users'),
+   K('users',0,'strip0','a2',3285,'consumer apps that people use'),K('users',.45,'strip0','a2',3285,'consumer apps that people use'),
    K('fit',0,'none','bins',183,'apps that fit'),K('fit',.6,'none','bins',183,'apps that fit'),
-   K('kept',0,'door','m183',183,'apps, plus 51 through the other doors'),K('kept',.5,'door','m183',183,'apps, plus 51 through the other doors'),
+   K('kept',0,'door','m183',183,'apps that fit, plus 51 more companies'),K('kept',.5,'door','m183',183,'apps that fit, plus 51 more companies'),
    K('research',0,'none','m92',92,'companies researched'),K('research',.45,'none','m92',92,'companies researched'),
    K('reviews',0,'none','m13',13,'companies whose reviews I went through'),K('reviews',.45,'none','m13',13,'companies whose reviews I went through'),
-   K('one',0,'none','m1',1,'company'),K('one',.94,'none','m1',1,'company'),K('one',.955,'dust','none',0,'',{g:1}),
+   K('one',0,'none','m1',1,'company, in my memo'),K('one',.94,'none','m1',1,'company, in my memo'),K('one',.955,'dust','none',0,'',{g:1}),
    K('test',0,'dust','none',0,'',{g:1}),K('test',.55,'dust','none',0,'',{g:1}),
    K('limits',0,'dust','none',0,''),K('limits',.5,'dust','none',0,''),
    K('desk',0,'dust','none',0,''),K('desk',.5,'dust','none',0,''),
@@ -214,6 +212,9 @@ vec4 place(vec4 a,vec4 b,vec4 r,float id,vec3 h,float t){
     int k=0;for(int i=1;i<13;i++){if(id>=uBin[i])k=i;}
     float j=id-uBin[k],col=floor(j/6.),ro=j-col*6.;
     return vec4(r.x+(col+.5)*r.w,r.y+(float(k)+.5)*r.z+(ro-2.5)*r.w,r.w*b.x,a.z);
+  }
+  if(ty==4){ /* a list: a dot in front of each name */
+    float cl=b.w,rw=ceil(a.y/cl);return vec4(r.x+mod(id,cl)*r.z/cl+b.y*.5,r.y+(floor(id/cl)+.5)*r.w/rw,b.y,a.z);
   }
   float n=max(1.,ceil(a.y/uStep)),cols=max(1.,ceil(sqrt(n*r.z/r.w)-.001)),cell=r.z/cols;
   float rows=ceil(n/cols);if(rows*cell>r.w){cell=r.w/rows;}
@@ -270,7 +271,7 @@ function buffers(){
     const mk=d=>{const v=gl.createVertexArray();gl.bindVertexArray(v);const q=gl.createBuffer();bs.push(q);gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,1,gl.FLOAT,false,0,0);return v};
     const nl=Math.max(Math.ceil(n/SK),Math.min(n,5000)),d=new Float32Array(nl*2);for(let i=0;i<nl;i++)d[2*i]=d[2*i+1]=s[Math.min(n-1,i*SK)];buf[k]={n,nl,b:bs,vp:mk(s),vl:mk(d)}}
   gl.bindVertexArray(null);
-  $('#legend').textContent=(STEP===1?'Each dot is one company or one app.':`Each dot is about ${STEP} companies or apps, until the numbers get small.`)+' Built from public information by Anirudh Ponoth. Not affiliated with Lightspeed.';
+  $('#legend').textContent=(STEP===1?'One dot is one company.':`One dot here is about ${STEP} companies.`);
 }
 /* small sets always show one dot per item, whatever the density */
 const stepFor=(a,b)=>{const m=Math.max(a.t===0||a.t===1?0:a.n,b.t===0||b.t===1?0:b.n);return m&&m<=5000&&a.t>1&&b.t>1?1:STEP};
@@ -307,7 +308,7 @@ function draw(kind,k0,k1,t,tp,du){
     s('uMouse',...mouse);s('uTilt',.40+tilt[1]*.25,0,0);s('uHole',...hole);
     const F=FR;
     s('uF',F[0]+tilt[0]*14,F[1],F[2],F[3]);
-    for(const[q,S]of[['A',A],['B',B]]){const r=S.r||[0,0,1,1];s('u'+q+'a',S.t,S.t<2?1e9:S.n,S.a,0);s('u'+q+'b',S.k||.6,S.m||60,(S.n===NC||S.n===NA)?1:0,0);s('u'+q+'r',...r)}
+    for(const[q,S]of[['A',A],['B',B]]){const r=S.r||[0,0,1,1];s('u'+q+'a',S.t,S.t<2?1e9:S.n,S.a,0);s('u'+q+'b',S.k||.6,S.m||60,(S.n===NC||S.n===NA)?1:0,S.cols||0);s('u'+q+'r',...r)}
     if(U.uBin!=null)gl.uniform1fv(U.uBin,BIN)};
   if(Math.abs(du)>1e-5&&!REDUCED&&LV<3){const sk=n>5000?SK:1;set(L,big>2e5?.42:big>2e4?.5:.6);gl.uniform1f(L.u.uSk,sk);gl.bindVertexArray(b.vl);gl.drawArrays(gl.LINES,0,Math.min(b.nl,Math.ceil(n/sk))*2)}
   set(P);gl.bindVertexArray(b.vp);gl.drawArrays(gl.POINTS,0,n);
@@ -411,7 +412,7 @@ function text(k0,k1){
   /* number */
   const has=k0.n>0||k1.n>0,oneGone=k0.b==='one'?1-smooth(.4,.55,Ts-k0.i):1,both=k0.n>0&&k1.n>0&&!k1.j,e=smooth(.05,.95,u);
   let n=both?Math.exp(Math.log(k0.n)+(Math.log(k1.n)-Math.log(k0.n))*e):(k0.n||k1.n);
-  const op=both?1:k1.j?(u<.5?1-smooth(0,.35,u):smooth(.6,1,u)):k0.n?1-smooth(0,.35,u):k1.n?smooth(.6,1,u):0;
+  const op=(k0.b==='flip'||k1.b==='flip')&&n<60?Math.max(0,(n-6)/54):both?1:k1.j?(u<.5?1-smooth(0,.35,u):smooth(.6,1,u)):k0.n?1-smooth(0,.35,u):k1.n?smooth(.6,1,u):0;
   if(has){n=both&&e<1&&e>0?Math.round(n):Math.round(u<.5?(k0.n||k1.n):(k1.n||k0.n));num.textContent=n.toLocaleString('en-US');
     num.style.fontStretch=(50+88*Math.min(1,Math.log10(Math.max(1,n))/5.88)).toFixed(1)+'%';
     const w=k0.u==='company'&&n>1?k1.u:u<.5?(k0.u||k1.u):(k1.u||k0.u);if(unit.textContent!==w)unit.textContent=w}
@@ -427,7 +428,7 @@ function text(k0,k1){
       if(!b.hd)b.hd=$('h1,h2',b.e);const bl=REDUCED||LV>1||o>.985||!v?'':`blur(${((1-o)*9).toFixed(1)}px)`;if(bl!==b.bl){b.bl=bl;b.hd.style.filter=bl}
       const live=o>.5;if(live!==b.live){b.e.inert=!live;b.live=live;if(live)enter(b.id)}}b.v=v});
   if(i!==railAt){railAt=i;$$('#rail button').forEach((x,m)=>x.classList.toggle('on',m===i));sheetFor(beatNow)}
-  if(beatNow==='read'){const f=Math.max(0,Math.min(4,Math.floor((q-.03+.0)/.16)));if(f!==cutAt)sortDeals(f)}
+  
   /* the last dot grows until it is the page */
   const oi=beats.findIndex(b=>b.id==='one'),oq=Ts-oi,sun=$('#sun');
   if(oq>.42&&oq<.975){const d=(mob?110:210),o=R.one,x=o[0]+o[2]/2,y=o[1]+o[3]/2,big=2*Math.hypot(Math.max(x,W-x),Math.max(y,H-y))/d+.1,k=smooth(.44,.93,oq);
@@ -436,12 +437,12 @@ function text(k0,k1){
   /* on the full-screen step the dots leave room for the number */
   const fi=beats.findIndex(b=>b.id==='flip'),fq=Ts-fi;
   if(fq>-.15&&fq<1.1){const c=cnt.getBoundingClientRect(),h=span($('#flip h2')),p=$('#flip p').getBoundingClientRect(),m=smooth(.24,.44,fq),L=(a,b)=>a+(b-a)*m;
-    const x1=L(h.right+40,num.getBoundingClientRect().right+34),y0=L(c.top-40,c.top-34),y1=L(p.bottom+34,c.bottom+26),z=1-smooth(.84,1,fq);
+    const x1=L(h.right+40,num.getBoundingClientRect().right+34),y0=L(c.top-40,c.top-34),y1=L(p.bottom+34,c.bottom+26),z=1-smooth(.74,.96,fq);
     hole=z>0?[(x1-60)/2-30,(y0+y1)/2,((x1+60)/2+30)*1,(y1-y0)/2*z]:[-999,-999,0,0]}
   else hole=[-999,-999,0,0];
 }
 const span=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()};
-const leave={start:.34,read:.84,want:.62,people:.84,miss:.55,flip:.2,when:.62,cut:.5,apps:.5,indian:.5,bench:.6,users:.5,fit:.62,kept:.55,research:.5,reviews:.5,one:.4,test:.6,limits:.6,desk:.62};
+const leave={start:.34,read:.62,want:.62,people:.84,miss:.55,flip:.2,cut:.5,apps:.5,indian:.5,bench:.6,users:.5,fit:.62,kept:.55,research:.5,reviews:.5,one:.4,test:.6,limits:.6,desk:.62};
 
 /* ---------- things you can touch ---------- */
 function dots(host,items,cols,on,info){
@@ -453,9 +454,10 @@ function dots(host,items,cols,on,info){
 /* the 25 deals, re-sorted by five questions */
 const chips={},dealBox=$('#deals'),tip=Object.assign(document.createElement('p'),{className:'tip'}),TIP=(matchMedia('(hover:none)').matches?'Tap':'Point at')+' a company to see who started it.';
 const flow=document.createElement('div');flow.className='flow';dealBox.append(flow,tip);tip.textContent=TIP;let cutAt=-1;
-DEALS.forEach(d=>{const b=document.createElement('button');b.type='button';b.innerHTML='<i></i><span></span>';b.lastChild.textContent=d[0];const f=()=>tip.textContent=`${d[0]}, ${d[1]}. ${d[3]}.`.replace('..','.');b.onmouseenter=f;b.onfocus=f;b.onclick=f;chips[d[0]]=b});
-const asks=$('#asks');CUTS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b></b><span></span>';b.firstChild.textContent=c.q;b.lastChild.textContent=c.a;b.onclick=()=>{const t=beats.findIndex(x=>x.id==='read')+READ[i];aim=t;stop();move(t,1.1)};asks.append(b)});
-const READ=[.06,.22,.38,.54,.70];
+DEALS.forEach(d=>{const b=document.createElement('button');b.type='button';b.innerHTML='<i></i><span></span>';b.lastChild.textContent=d[0];const f=()=>tip.textContent=`${d[0]}, ${d[1]}. ${d[3]}.`.replace('..','.');b.onmouseenter=()=>{cycle(0);f()};b.onfocus=f;b.onclick=f;chips[d[0]]=b});
+const asks=$('#asks');CUTS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b></b><span></span>';b.firstChild.textContent=c.q;b.lastChild.textContent=c.a;b.onclick=()=>{cycle(0);sortDeals(i)};b.onmouseenter=()=>{cycle(0);if(cutAt!==i)sortDeals(i)};asks.append(b)});
+/* the deals re-sort themselves once, one question at a time, unless someone takes over */
+let cyc=null;function cycle(on){clearTimeout(cyc);cyc=null;if(!on||REDUCED)return;let i=0;const f=()=>{if(beatNow!=='read')return;i++;sortDeals(i%5);if(i<5)cyc=setTimeout(f,2100)};cyc=setTimeout(f,2300)}
 function sortDeals(f){cutAt=f;$$('button',asks).forEach((b,i)=>b.setAttribute('aria-expanded',i===f));
   const old={};for(const n in chips)old[n]=chips[n].isConnected?chips[n].getBoundingClientRect():null;
   flow.textContent='';CUTS[f].g.forEach(([t,l],gi)=>{const s=document.createElement('section'),h=document.createElement('h3'),w=document.createElement('div');h.innerHTML='<b></b><span></span>';h.firstChild.textContent=l.length;h.lastChild.textContent=t;l.forEach(n=>{chips[n].classList.toggle('on',gi===0);w.append(chips[n])});s.append(h,w);flow.append(s)});
@@ -489,15 +491,16 @@ function mode(){$$('#how button').forEach(b=>b.setAttribute('aria-pressed',b.dat
   $('#score').textContent=`${LS.filter(hit).length} of your 9 deals and ${FAIR.filter(hit).length} of the 25 others.`}
 $$('#how button').forEach(b=>b.onclick=()=>{how=b.dataset.m;mode()});$$('#lead button').forEach(b=>b.onclick=()=>{strict=+b.dataset.s;mode()});mode();
 /* what each deal looked like eight months before */
-BENCH.forEach(([n,st,x,lv])=>{const li=document.createElement('li');li.className='l'+lv;li.innerHTML='<b></b><i></i><span></span>';li.children[0].textContent=n;li.children[2].textContent=x;li.children[1].dataset.k=st;$('#before').append(li)});
-const WK=[['Trackk',199],['Seekho',129],['Oolka',100],['Zomint',78],['Snabbit',53],['SuperLiving',43],['Emversity',31],['Slikk',21],['Stable Money',16],['Bachatt',15]];
-{const w=$('#weeks');w.innerHTML='<div class="band"></div>'+WK.map(([n,v])=>`<div class="r"><div class="b" style="width:${v/212*100}%"><em>${v}</em></div><span>${n}</span></div>`).join('')+'<div class="ax">Weeks on the register before the first funding news. The shaded part is eight months.</div>'}
+BENCH.forEach(([n,st,x,lv,v])=>{const li=document.createElement('li');li.className='l'+lv;li.innerHTML='<b></b><u></u><span></span>';li.children[0].textContent=n;li.children[2].textContent=x;if(v)li.children[1].innerHTML=`<i class="f" style="width:${(Math.log10(v)-2)*25}%"></i>`;$('#before ol').append(li)});
+/* names next to the dots */
+function named(host,l,last){const h=$(host);l.concat(last?[last]:[]).forEach((n,i)=>{const e=document.createElement('span');e.textContent=n;if(n===last)e.className='pick';h.append(e)})}
+named('#n92',N92,'In my memo');{const e=document.createElement('span');e.textContent='and 1 more';$('#n92').append(e)}named('#n13',N13,'The one in my memo');
 const bins=$('#bins');if(matchMedia('(hover:none)').matches)$('#why').textContent='Tap a row to see what it means.';WHY.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span></span><b></b>';b.firstChild.textContent=i?w[0]:'Kept';b.lastChild.textContent=w[1];
   const s=()=>{$('#why').textContent=`${i?w[0]:'Kept'}, ${w[1]}. ${w[2].replace(/^Kept\. /,'')}`;$$('button',bins).forEach(x=>x.classList.toggle('sel',x===b))};b.onmouseenter=s;b.onfocus=s;b.onclick=s;bins.append(b)});
 function place(){
-  {const w=$('#weeks'),b=$('.b',w).parentNode,sp=b.lastChild,cw=b.clientWidth-sp.offsetWidth-14,ba=$('.band',w);Object.assign(ba.style,{right:(sp.offsetWidth+14)+'px',width:cw*35/212+'px',height:(b.offsetHeight*WK.length+12)+'px',bottom:'auto'})}
   const b=R.bins;$$('button',bins).forEach((e,i)=>Object.assign(e.style,{left:R.reg[0]+'px',width:(b.x-R.reg[0])+'px',top:(b.y+i*b.row)+'px',height:b.row+'px'}));
   const d=$('#deals');d.style.left=R.reg[0]+'px';d.style.right=mob?'':(W-R.reg[0]-R.reg[2])+'px';d.style.top=(H*(mob?.11:.13))+'px';const te=$('#tests');te.style.left=R.reg[0]+'px';te.style.right=mob?'':(W-R.reg[0]-R.reg[2])+'px';for(const k of ['#day']){const e=$(k);e.style.left=R.reg[0]+'px';e.style.right=mob?'':(W-R.reg[0]-R.reg[2])+'px'}const be=$('#before');be.style.left=R.reg[0]+'px';be.style.right=mob?'':(W-R.reg[0]-R.reg[2])+'px';const n=$('#nine');n.style.left=(R.reg[0]+R.reg[2]*.12)+'px';n.style.top=(H*.27)+'px';
+  for(const[k,S,g]of[['#n92',R.reg,10],['#n13',R.row,18]]){const e=$(k);if(mob)continue;const c=k==='#n92'?5:2,N=k==='#n92'?92:13,rw=Math.ceil(N/c),m=k==='#n92'?Math.max(8,H*.013):H*.05;Object.assign(e.style,{left:S[0]+'px',top:S[1]+'px',width:S[2]+'px',height:S[3]+'px'});[...e.children].forEach((x,i)=>Object.assign(x.style,{left:(i%c)*S[2]/c+m+g*.8+'px',top:(Math.floor(i/c)+.5)*S[3]/rw+'px'}))}
   const s=$$('#doors span');if(s[0]){const r=R.door;Object.assign($('#doors').style,{left:r[0]+'px',top:(r[1]-64)+'px'});s[0].style.top='0px';s[1].style.top='26px'}
 }
 const VB=[[0,.12],[.12,.24],[.24,.38],[.38,.52],[.52,.66],[.66,.78],[.78,.87],[.87,.94],[.94,1.01]];
@@ -505,9 +508,10 @@ STEPS.forEach((s,i)=>{const li=document.createElement('li'),b=document.createEle
   b.onmouseenter=b.onfocus=()=>band=VB[i];b.onmouseleave=b.onblur=()=>band=null;b.onclick=()=>go(beats.findIndex(x=>x.id===s[2]));li.append(b);$('#steps').append(li)});
 function enter(id){
   if(REDUCED)return;
-  if(id==='when')gsap.fromTo('#weeks .b',{scaleX:0},{scaleX:1,duration:.9,ease:'power3.out',stagger:.05});
+  if(id==='read'){sortDeals(0);cycle(1)}
+  if(id==='research'||id==='reviews')gsap.fromTo('#'+(id==='research'?'n92':'n13')+' span',{opacity:0},{opacity:1,duration:.4,delay:.55,stagger:id==='research'?.006:.05});
   if(id==='want')gsap.fromTo('#tests li',{x:26,opacity:0},{x:0,opacity:1,duration:.55,ease:'power3.out',stagger:.035,clearProps:'transform'});
-  if(id==='bench')gsap.fromTo('#before li',{x:26,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out',stagger:.04,clearProps:'transform,opacity'});
+  if(id==='bench')gsap.fromTo('#before i.f',{scaleX:0},{scaleX:1,duration:.9,ease:'power3.out',stagger:.04});gsap.fromTo('#before li',{x:26,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out',stagger:.04,clearProps:'transform,opacity'});
   if(id==='desk')gsap.fromTo('#day li',{x:26,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out',stagger:.05,clearProps:'transform,opacity'});
   if(id==='end')gsap.fromTo('#steps li',{x:-18,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out',stagger:.04});
 }
@@ -521,18 +525,18 @@ const REST={people:.1,flip:0,start:0};
 function go(i,dur){i=Math.max(0,Math.min(beats.length-1,i));const y=TToY(i+(REST[beats[i].id]??.06));const far=Math.abs(i-Ts);dur=dur||Math.min(3.4,1.5+far*.32);
   if(lenis)lenis.scrollTo(y+1,{duration:dur,easing:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,force:true});else scrollTo({top:y+1})}
 /* arrow keys stop at every change, including the ones inside a step */
-const STOPS=()=>{const s=[];beats.forEach((b,i)=>{if(b.id==='read')READ.forEach(x=>s.push(i+x));else if(b.id==='people')s.push(i+.1,i+.39,i+.6,i+.82);else if(b.id==='flip')s.push(i+.05,i+.7);else s.push(i+(REST[b.id]??.06))});return s};
+const STOPS=()=>{const s=[];beats.forEach((b,i)=>{if(b.id==='people')s.push(i+.82);else if(b.id==='flip')s.push(i+.05,i+.7);else s.push(i+(REST[b.id]??.06))});return s};
 /* where the picture next changes after t: a key press starts from there, so something moves on the very next frame */
 function dead(t,within){const i=Math.min(beats.length-1,Math.floor(t+1e-6)),q=t-i,id=beats[i].id;let e=i+1;
   let j=0;while(j<KF.length-2&&KF[j+1].T<=t+1e-6)j++;while(j<KF.length-1&&KF[j].c===KF[j+1].c&&KF[j].a===KF[j+1].a&&KF[j].g===KF[j+1].g)j++;e=Math.min(e,Math.max(t,KF[j].T));
-  if(!within)e=Math.min(e,i+Math.max(q,leave[id]||.6));if(id==='read'){const n=.03+.16*(Math.floor((q-.03)/.16)+1);if(within)e=Math.min(e,i+Math.max(q,n-.004))}
+  if(!within)e=Math.min(e,i+Math.max(q,leave[id]||.6));
   return e}
 const quick=x=>1-Math.pow(1-x,2.7);let keyed=0;
 function hop(d){const s=STOPS();let i;if(d>0)i=s.findIndex(x=>x>aim+.03);else{i=s.length-1;while(i>0&&s[i]>=aim-.03)i--}if(i<0)return;const from=aim;aim=s[i];keyed=performance.now()+2600;warp=Math.max(warp,REDUCED?0:.8);
   let to=aim;const near=Math.abs(T-from)<.6;
   if(d>0){const e=Math.min(dead(Math.max(T,from),Math.floor(from)===Math.floor(aim)),aim-.02);if(near&&e>T){T=Ts=e;const y=TToY(e)+1;if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y})}}
   else to=Math.max(aim,dead(aim,Math.floor(from)===Math.floor(aim))-.02);
-  const y=TToY(to)+1,big=beats[Math.floor(aim)].id==='flip'&&aim%1>.5;if(lenis)lenis.scrollTo(y,{duration:big?2.3:Math.floor(from)===Math.floor(aim)?.7:1.15,easing:quick,force:true});else scrollTo({top:y})}
+  const y=TToY(to)+1,id=beats[Math.floor(aim)].id,big=id==='flip'&&aim%1>.5,run=id==='people'&&d>0;if(lenis)lenis.scrollTo(y,{duration:run?4.6:big?2.3:Math.floor(from)===Math.floor(aim)?.7:1.15,easing:run?(x=>1-Math.pow(1-x,1.3)):quick,force:true});else scrollTo({top:y})}
 let aim=0,used=0,wheeled=0;
 function move(t,d){const y=TToY(t)+1;if(lenis)lenis.scrollTo(y,{duration:d,easing:x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,force:true});else scrollTo({top:y})}
 function press(d){used++;document.body.classList.add('knows');document.body.classList.remove('nudge');shut();stop();hop(d)}
@@ -547,7 +551,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse=[e.clientX,e.clientY];gsap.to(tilt,{0:e.clientX/W-.5,1:e.clientY/H-.5,duration:1.1,ease:'power2.out',overwrite:true})}},{passive:true});
 document.addEventListener('pointerleave',()=>mouse=[-999,-999]);
 function stop(){if(auto){clearTimeout(auto);auto=null;$('#play').textContent='Play it through'}}
-$('#play').onclick=()=>{if(auto)return stop();$('#play').textContent='Pause';if(Ts>beats.length-1.3){aim=0;go(0,.9)}const step=()=>{const s=STOPS();if(aim>=s[s.length-1]-.03)return stop();hop(1);const b=beats[Math.floor(aim)].id;auto=setTimeout(step,b==='people'?3600:b==='read'?4200:b==='flip'?5200:b==='fit'||b==='want'||b==='bench'||b==='desk'?7000:5600)};auto=setTimeout(step,1200)};
+$('#play').onclick=()=>{if(auto)return stop();$('#play').textContent='Pause';if(Ts>beats.length-1.3){aim=0;go(0,.9)}const step=()=>{const s=STOPS();if(aim>=s[s.length-1]-.03)return stop();hop(1);const b=beats[Math.floor(aim)].id;auto=setTimeout(step,b==='people'?8600:b==='read'?13000:b==='flip'?5200:b==='fit'||b==='want'||b==='bench'||b==='desk'?7000:5600)};auto=setTimeout(step,1200)};
 $('#kd').onclick=()=>press(1);$('#ku').onclick=()=>press(-1);
 $('.me').onclick=e=>{e.preventDefault();aim=0;go(0)};
 
