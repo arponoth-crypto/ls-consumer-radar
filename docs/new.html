@@ -51,7 +51,7 @@
 
 
 <h2 style="margin-top:6px">Companies that didn't exist two years ago</h2>
-<p>Each of these was registered since January 2025 and has something a consumer can use or buy today. I checked each one by hand on 2026-12-23. They came from reading the company register from its newest end, not from searching for names I already knew.</p>
+<p>Each of these was registered since January 2025 and has something a consumer can use or buy today. Each was researched one by one, last checked on 2026-12-23, including against Lightspeed's own partner pages. They came from reading the company register from its newest end, not from searching for names I already knew.</p>
 
 <h2>Worth a first call</h2>
 <div class="scroll"><table>
@@ -63,17 +63,24 @@
     <td>None found</td>
     <td>A repeat founder who has already built for small-town India, and AI that does the whole job by voice.<br><span class="muted">No user numbers yet, a crowded subject, and lessons only in English or a Hindi-English mix so far.</span></td>
   </tr><tr>
-    <td><a href="https://heykavana.com/"><b>Kavana</b></a><br><span class="muted">Bengaluru<br>registered 2025<br><a href="https://ratrey.in/">second source</a></span></td>
-    <td>AI chat stories. You play a character and the story answers back.<br><span class="muted">1M+ downloads and 4.3 stars on Google Play.</span></td>
-    <td>Shubham Ratrey (co-founder)<br><span class="muted">Lead engineer at Kuku FM, 2018 to 2025.</span></td>
-    <td>None found</td>
-    <td>AI is the product, the downloads are real, and he spent seven years building Kuku FM.<br><span class="muted">It competes with Pocket FM for the same hour, and the company site gives lower numbers than Google Play does.</span></td>
-  </tr><tr>
     <td><a href="https://www.exchange4media.com/people/akash-banerji-2.html"><b>Valyova</b></a><br><span class="muted">Maharashtra<br>registered May 2026</span></td>
     <td>A 90-day health plan: daily sachets, home blood markers and a WhatsApp concierge.</td>
     <td>Akash Banerji<br><span class="muted">Ran digital brands at Marico, before that Tata Neu.</span></td>
     <td>None found</td>
     <td>A senior operator who has already built and sold consumer brands inside a big company.<br><span class="muted">A premium product, and I couldn&#39;t see where AI does the work.</span></td>
+  </tr>
+</table></div>
+
+
+<h2>Found it, then learned Lightspeed already owns it</h2>
+<div class="scroll"><table>
+  <tr><th>Company</th><th>What it does</th><th>Who runs it</th><th>Money so far</th><th>For and against</th></tr>
+  <tr>
+    <td><a href="https://lsip.com/team-member/harsha-kumar/"><b>Kavana</b></a><br><span class="muted">Bengaluru<br>registered 2025<br><a href="https://tracxn.com/d/companies/kavana/__bprWmfeiAKCldMuUMgEc5go0bd1pUqyoouhgqEMYrIk">second source</a></span></td>
+    <td>AI chat stories. You play a character and the story answers back.<br><span class="muted">1M+ downloads and 4.3 stars on Google Play.</span></td>
+    <td>Shubham Ratrey, Sagar Ghai and Kunal Joshi<br><span class="muted">Ratrey was lead engineer at Kuku FM.</span></td>
+    <td>$4.58M from Lightspeed and 3one4 Capital, per Tracxn</td>
+    <td>The app route found it on 22 December and I ranked it second, before I knew who had backed it.<br><span class="muted">I&#39;d found no funding news. It&#39;s on two Lightspeed partners&#39; pages.</span></td>
   </tr>
 </table></div>
 
@@ -180,7 +187,7 @@
   <tr><td>Apps route</td><td class="num">5</td><td class="num">7</td></tr>
   <tr><td><b>Either</b></td><td class="num"><b>6</b></td><td class="num"><b>8</b></td></tr>
 </table></div>
-<p>The gap between the two columns is the useful part. Lightspeed mostly backs apps, and apps leave a trail. Of the 19 it missed in the first group, ten are product brands or cafes with no app: Troovy, SkinInspired, Tuco, The Health Factory, First Coffee, Alienkind, Escape Plan, The Stack, LNGVTY and Foundry.</p>
+<p>The gap between the two columns is the useful part. Lightspeed mostly backs apps, and apps leave a trail. Of the 19 it missed in the first group, nine have an App Store app that came out after the round, and I found no app for the other ten.</p>
 <p class="muted">Findable is generous. I searched the App Store today, and a new app ranks lower than a famous one, so some of these would have been buried at the time. I wrote the searches after picking the test startups, though none of them names a company. SuperLiving's app was sold under its founder's own name, so the company match alone would have missed it. Every row is in <code>data/recall_test.csv</code>.</p>
 
 <p class="muted">The app searches run every morning with the rest of the radar. Matching to the register is done by hand. This first pass used the public index of a free company directory, which runs two to three months behind. The ministry publishes its own list of every company formed in a month a few days after the month ends, so that's the better source from here, and <code>lsradar/census.py</code> reads it. New companies and people nobody has reported on stay off this page.</p>
