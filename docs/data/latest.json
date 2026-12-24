@@ -1,26 +1,26 @@
 {
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "demo": false,
   "sources": {
     "App Store": {
       "state": "ok",
-      "text": "2005 apps"
+      "text": "1998 apps"
     },
     "Wide net": {
       "state": "ok",
-      "text": "1437 new-company apps"
+      "text": "1408 new-company apps"
     },
     "Google Play": {
       "state": "ok",
-      "text": "1016 apps"
+      "text": "1040 apps"
     },
     "Funding news": {
       "state": "ok",
-      "text": "236 rounds from 327 headlines"
+      "text": "240 rounds from 331 headlines"
     },
     "Exit watch": {
       "state": "ok",
-      "text": "4 departures from 93 headlines"
+      "text": "4 departures from 89 headlines"
     },
     "Exchange filings": {
       "state": "ok",
@@ -32,11 +32,11 @@
     },
     "Triage": {
       "state": "ok",
-      "text": "138 new or changed"
+      "text": "1214 new or changed"
     },
     "Play details": {
       "state": "ok",
-      "text": "215 apps"
+      "text": "226 apps"
     },
     "YouTube": {
       "state": "skipped",
@@ -48,7 +48,7 @@
     },
     "Reviews": {
       "state": "ok",
-      "text": "39 apps"
+      "text": "38 apps"
     },
     "Claude reviews": {
       "state": "ok",
@@ -56,7 +56,7 @@
     },
     "Scoring": {
       "state": "ok",
-      "text": "6 scored (rules)"
+      "text": "34 scored (rules)"
     }
   },
   "top": [
@@ -85,6 +85,18 @@
       "nearest_reason": "AI health companion, now aimed at the US"
     },
     {
+      "name": "Melooha: AI Astrology & Kundli",
+      "one_line": "Melooha is an AI-powered Vedic astrology app for real-life decisions",
+      "priority": 51.5,
+      "total": 48,
+      "upside": 78,
+      "thesis_total": 52,
+      "verdict": "Weak match",
+      "momentum": "56",
+      "nearest": "SuperLiving",
+      "nearest_reason": "same space: health; both AI-first"
+    },
+    {
       "name": "KnowBudy: AI Doubt Solver",
       "one_line": "KnowBudy (Know Budy) is your AI doubt solver and homework helper for Class 1 to 12, JEE and NEET. Stuck on a question",
       "priority": 51.0,
@@ -99,26 +111,14 @@
     {
       "name": "AstroLokal",
       "one_line": "AstroLokal connects you instantly with verified astrologers for live call and chat",
-      "priority": 50.9,
+      "priority": 50.7,
       "total": 51,
       "upside": 81,
-      "thesis_total": 32,
+      "thesis_total": 31,
       "verdict": "Match",
       "momentum": "70",
       "nearest": null,
       "nearest_reason": ""
-    },
-    {
-      "name": "AskPandit: AI Astrology Chat",
-      "one_line": "\u2b50 AskPandit \u2013 AI Astrology App | Kundli, Horoscope & Predictions Unlock the power of AI Astrology with AskPandit \u2014 your smart\u2026",
-      "priority": 50.5,
-      "total": 63,
-      "upside": 93,
-      "thesis_total": 42,
-      "verdict": "Match",
-      "momentum": "42",
-      "nearest": "ShareChat",
-      "nearest_reason": "same space: social; same users: bharat, vernacular"
     },
     {
       "name": "novio: UPI Credit Card for All",
@@ -159,10 +159,10 @@
     {
       "name": "BabyBillion: Kids Learning App",
       "one_line": "BabyBillion \u2013 Learning Videos for Kids",
-      "priority": 46.0,
+      "priority": 45.7,
       "total": 60,
       "upside": 90,
-      "thesis_total": 29,
+      "thesis_total": 28,
       "verdict": "Match",
       "momentum": "44",
       "nearest": "Seekho",
@@ -171,12 +171,12 @@
     {
       "name": "Eaze App: Talk & Feel better",
       "one_line": "Eaze: Your Safe Space for Support Eaze is a dedicated emotional wellness platform designed for anyone seeking a compassionate ear\u2026",
-      "priority": 45.4,
+      "priority": 45.5,
       "total": 54,
       "upside": 84,
       "thesis_total": 51,
       "verdict": "Match",
-      "momentum": "28",
+      "momentum": "29",
       "nearest": "ShareChat",
       "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
     }
@@ -184,22 +184,22 @@
   "rivals": [
     {
       "name": "Disha: AI Health Coach",
-      "priority": 63.3,
+      "priority": 63.4,
       "competes_with": "SuperLiving"
     },
     {
       "name": "GoCredit Instant Personal Loan",
-      "priority": 56.2,
+      "priority": 56.9,
       "competes_with": "Oolka"
     },
     {
       "name": "PeerUp: English Speaking App",
-      "priority": 52.3,
+      "priority": 52.0,
       "competes_with": "Stimuler"
     },
     {
       "name": "FixMyScore : Credit Score App",
-      "priority": 51.2,
+      "priority": 50.9,
       "competes_with": "Oolka"
     },
     {
@@ -214,7 +214,7 @@
     },
     {
       "name": "TalkDrill: English Speaking AI",
-      "priority": 44.0,
+      "priority": 43.7,
       "competes_with": "Stimuler"
     },
     {
