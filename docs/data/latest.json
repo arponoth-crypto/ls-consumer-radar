@@ -1,26 +1,26 @@
 {
-  "day": "2026-12-25",
+  "day": "2026-12-26",
   "demo": false,
   "sources": {
     "App Store": {
       "state": "ok",
-      "text": "2013 apps"
+      "text": "2007 apps"
     },
     "Wide net": {
       "state": "ok",
-      "text": "1337 new-company apps"
+      "text": "1414 new-company apps"
     },
     "Google Play": {
       "state": "ok",
-      "text": "1048 apps"
+      "text": "1035 apps"
     },
     "Funding news": {
       "state": "ok",
-      "text": "243 rounds from 331 headlines"
+      "text": "224 rounds from 314 headlines"
     },
     "Exit watch": {
       "state": "ok",
-      "text": "5 departures from 91 headlines"
+      "text": "4 departures from 54 headlines"
     },
     "Exchange filings": {
       "state": "ok",
@@ -32,11 +32,11 @@
     },
     "Triage": {
       "state": "ok",
-      "text": "1109 new or changed"
+      "text": "250 new or changed"
     },
     "Play details": {
       "state": "ok",
-      "text": "290 apps"
+      "text": "260 apps"
     },
     "YouTube": {
       "state": "skipped",
@@ -48,7 +48,7 @@
     },
     "Reviews": {
       "state": "ok",
-      "text": "39 apps"
+      "text": "38 apps"
     },
     "Claude reviews": {
       "state": "ok",
@@ -56,7 +56,7 @@
     },
     "Scoring": {
       "state": "ok",
-      "text": "41 scored (rules)"
+      "text": "37 scored (rules)"
     }
   },
   "top": [
@@ -73,6 +73,18 @@
       "nearest_reason": "AI coach for a health habit, but clinical: diabetes, not wellness"
     },
     {
+      "name": "Melooha: AI Astrology & Kundli",
+      "one_line": "Melooha is an AI-powered Vedic astrology app for real-life decisions",
+      "priority": 52.4,
+      "total": 48,
+      "upside": 78,
+      "thesis_total": 55,
+      "verdict": "Weak match",
+      "momentum": "56",
+      "nearest": "SuperLiving",
+      "nearest_reason": "same space: health; both AI-first"
+    },
+    {
       "name": "August, Your 24/7 Health AI",
       "one_line": "August is your personal, AI-powered healthcare companion designed to make your wellness journey simpler and more engaging",
       "priority": 52.0,
@@ -83,18 +95,6 @@
       "momentum": "23",
       "nearest": "SuperLiving",
       "nearest_reason": "AI health companion, now aimed at the US"
-    },
-    {
-      "name": "Melooha: AI Astrology & Kundli",
-      "one_line": "Melooha is an AI-powered Vedic astrology app for real-life decisions",
-      "priority": 51.8,
-      "total": 48,
-      "upside": 78,
-      "thesis_total": 53,
-      "verdict": "Weak match",
-      "momentum": "56",
-      "nearest": "SuperLiving",
-      "nearest_reason": "same space: health; both AI-first"
     },
     {
       "name": "KnowBudy: AI Doubt Solver",
@@ -109,21 +109,21 @@
       "nearest_reason": "same space: learning; same users: bharat"
     },
     {
-      "name": "AskPandit: AI Astrology Chat",
-      "one_line": "\u2b50 AskPandit \u2013 AI Astrology App | Kundli, Horoscope & Predictions Unlock the power of AI Astrology with AskPandit \u2014 your smart\u2026",
-      "priority": 50.3,
-      "total": 63,
-      "upside": 93,
-      "thesis_total": 42,
+      "name": "AstroLokal",
+      "one_line": "AstroLokal connects you instantly with verified astrologers for live call and chat",
+      "priority": 50.7,
+      "total": 51,
+      "upside": 81,
+      "thesis_total": 32,
       "verdict": "Match",
-      "momentum": "42",
-      "nearest": "ShareChat",
-      "nearest_reason": "same space: social; same users: bharat, vernacular"
+      "momentum": "69",
+      "nearest": null,
+      "nearest_reason": ""
     },
     {
       "name": "JEET AI: JEE & NEET AI Tutor",
       "one_line": "Jeet AI is your personal AI tutor for NEET, JEE and Foundation",
-      "priority": 49.2,
+      "priority": 49.4,
       "total": 57,
       "upside": 87,
       "thesis_total": 54,
@@ -147,14 +147,26 @@
     {
       "name": "BabyBillion: Kids Learning App",
       "one_line": "BabyBillion \u2013 Learning Videos for Kids",
-      "priority": 48.8,
+      "priority": 48.0,
       "total": 60,
       "upside": 90,
       "thesis_total": 30,
       "verdict": "Match",
-      "momentum": "52",
+      "momentum": "50",
       "nearest": "Seekho",
       "nearest_reason": "same space: learning, video; same users: bharat, vernacular"
+    },
+    {
+      "name": "Voxy : Your AI Friend",
+      "one_line": "Meet Voxy, your intelligent AI friend who's always there when you need someone to talk to",
+      "priority": 47.9,
+      "total": 56,
+      "upside": 86,
+      "thesis_total": 35,
+      "verdict": "Match",
+      "momentum": "50",
+      "nearest": "ShareChat",
+      "nearest_reason": "same space: social; same model (platform)"
     },
     {
       "name": "AutoPay Alert: Voice Alerts",
@@ -167,44 +179,32 @@
       "momentum": "39",
       "nearest": "Uni",
       "nearest_reason": "same space: fintech, credit; same model (fintech)"
-    },
-    {
-      "name": "Eaze App: Talk & Feel better",
-      "one_line": "Eaze: Your Safe Space for Support Eaze is a dedicated emotional wellness platform designed for anyone seeking a compassionate ear\u2026",
-      "priority": 45.8,
-      "total": 54,
-      "upside": 84,
-      "thesis_total": 51,
-      "verdict": "Match",
-      "momentum": "30",
-      "nearest": "ShareChat",
-      "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
     }
   ],
   "rivals": [
     {
       "name": "Disha: AI Health Coach",
-      "priority": 63.3,
+      "priority": 63.4,
       "competes_with": "SuperLiving"
     },
     {
       "name": "GoCredit Instant Personal Loan",
-      "priority": 57.0,
+      "priority": 56.4,
       "competes_with": "Oolka"
     },
     {
       "name": "PeerUp: English Speaking App",
-      "priority": 52.7,
+      "priority": 52.6,
       "competes_with": "Stimuler"
     },
     {
       "name": "FixMyScore : Credit Score App",
-      "priority": 50.2,
+      "priority": 50.1,
       "competes_with": "Oolka"
     },
     {
       "name": "SaveSage\u00ae: Credit Card Points",
-      "priority": 45.8,
+      "priority": 46.0,
       "competes_with": "Oolka"
     },
     {
@@ -224,13 +224,13 @@
     },
     {
       "name": "ScoreUp: Credit Score Builder",
-      "priority": 40.1,
+      "priority": 40.3,
       "competes_with": "Oolka"
     },
     {
-      "name": "PowerUp Money: Mutual Funds",
-      "priority": 39.6,
-      "competes_with": "Zomint"
+      "name": "NutriScan: Diet & Health Coach",
+      "priority": 39.5,
+      "competes_with": "SuperLiving"
     }
   ]
 }
