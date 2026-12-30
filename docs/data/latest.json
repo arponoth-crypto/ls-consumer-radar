@@ -1,26 +1,26 @@
 {
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "demo": false,
   "sources": {
     "App Store": {
       "state": "ok",
-      "text": "2018 apps"
+      "text": "2015 apps"
     },
     "Wide net": {
       "state": "ok",
-      "text": "1402 new-company apps"
+      "text": "1390 new-company apps"
     },
     "Google Play": {
       "state": "ok",
-      "text": "1024 apps"
+      "text": "1063 apps"
     },
     "Funding news": {
       "state": "ok",
-      "text": "207 rounds from 280 headlines"
+      "text": "211 rounds from 275 headlines"
     },
     "Exit watch": {
       "state": "ok",
-      "text": "4 departures from 34 headlines"
+      "text": "4 departures from 37 headlines"
     },
     "Exchange filings": {
       "state": "ok",
@@ -32,11 +32,11 @@
     },
     "Triage": {
       "state": "ok",
-      "text": "258 new or changed"
+      "text": "216 new or changed"
     },
     "Play details": {
       "state": "ok",
-      "text": "297 apps"
+      "text": "279 apps"
     },
     "YouTube": {
       "state": "skipped",
@@ -48,7 +48,7 @@
     },
     "Reviews": {
       "state": "ok",
-      "text": "38 apps"
+      "text": "39 apps"
     },
     "Claude reviews": {
       "state": "ok",
@@ -56,7 +56,7 @@
     },
     "Scoring": {
       "state": "ok",
-      "text": "40 scored (rules)"
+      "text": "42 scored (rules)"
     }
   },
   "top": [
@@ -75,12 +75,12 @@
     {
       "name": "KnowBudy: AI Doubt Solver",
       "one_line": "KnowBudy (Know Budy) is your AI doubt solver and homework helper for Class 1 to 12, JEE and NEET. Stuck on a question",
-      "priority": 50.8,
+      "priority": 50.6,
       "total": 53,
       "upside": 83,
       "thesis_total": 84,
       "verdict": "Match",
-      "momentum": "15",
+      "momentum": "14",
       "nearest": "Teachmint",
       "nearest_reason": "same space: learning; same users: bharat"
     },
@@ -121,52 +121,28 @@
       "nearest_reason": "cards for people banks turn away"
     },
     {
+      "name": "FitAstra: Social Fitness App",
+      "one_line": "Astro builds your workout plan \u2014 free with every account",
+      "priority": 47.7,
+      "total": 51,
+      "upside": 81,
+      "thesis_total": 91,
+      "verdict": "Match",
+      "momentum": "0",
+      "nearest": null,
+      "nearest_reason": ""
+    },
+    {
       "name": "JEET AI: JEE & NEET AI Tutor",
       "one_line": "Jeet AI is your personal AI tutor for NEET, JEE and Foundation",
-      "priority": 47.3,
+      "priority": 47.6,
       "total": 57,
       "upside": 87,
       "thesis_total": 54,
       "verdict": "Match",
-      "momentum": "28",
+      "momentum": "29",
       "nearest": "Teachmint",
       "nearest_reason": "same space: learning; same users: bharat"
-    },
-    {
-      "name": "AskPandit: AI Astrology Chat",
-      "one_line": "\u2b50 AskPandit \u2013 AI Astrology App | Kundli, Horoscope & Predictions Unlock the power of AI Astrology with AskPandit \u2014 your smart\u2026",
-      "priority": 45.4,
-      "total": 63,
-      "upside": 93,
-      "thesis_total": 42,
-      "verdict": "Match",
-      "momentum": "25",
-      "nearest": "ShareChat",
-      "nearest_reason": "same space: social; same users: bharat, vernacular"
-    },
-    {
-      "name": "BabyBillion: Kids Learning App",
-      "one_line": "BabyBillion \u2013 Learning Videos for Kids",
-      "priority": 44.8,
-      "total": 60,
-      "upside": 90,
-      "thesis_total": 34,
-      "verdict": "Match",
-      "momentum": "35",
-      "nearest": "Seekho",
-      "nearest_reason": "same space: learning, video; same users: bharat, vernacular"
-    },
-    {
-      "name": "Eaze App: Talk & Feel better",
-      "one_line": "Eaze: Your Safe Space for Support Eaze is a dedicated emotional wellness platform designed for anyone seeking a compassionate ear\u2026",
-      "priority": 43.3,
-      "total": 54,
-      "upside": 84,
-      "thesis_total": 51,
-      "verdict": "Match",
-      "momentum": "21",
-      "nearest": "ShareChat",
-      "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
     },
     {
       "name": "Hola: Talk It Out with AI",
@@ -179,32 +155,61 @@
       "momentum": "0",
       "nearest": "ShareChat",
       "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
+    },
+    {
+      "name": "BabyBillion: Kids Learning App",
+      "one_line": "BabyBillion \u2013 Learning Videos for Kids",
+      "priority": 43.1,
+      "total": 60,
+      "upside": 90,
+      "thesis_total": 28,
+      "verdict": "Match",
+      "momentum": "36",
+      "nearest": "Seekho",
+      "nearest_reason": "same space: learning, video; same users: bharat, vernacular"
+    },
+    {
+      "name": "Eaze App: Talk & Feel better",
+      "one_line": "Eaze: Your Safe Space for Support Eaze is a dedicated emotional wellness platform designed for anyone seeking a compassionate ear\u2026",
+      "priority": 43.1,
+      "total": 54,
+      "upside": 84,
+      "thesis_total": 51,
+      "verdict": "Match",
+      "momentum": "21",
+      "nearest": "ShareChat",
+      "nearest_reason": "same space: social; same model (platform); same users: bharat, vernacular"
     }
   ],
   "rivals": [
     {
       "name": "Disha: AI Health Coach",
-      "priority": 57.1,
+      "priority": 57.5,
       "competes_with": "SuperLiving"
     },
     {
       "name": "GoCredit Instant Personal Loan",
-      "priority": 50.7,
+      "priority": 50.2,
       "competes_with": "Oolka"
     },
     {
       "name": "FixMyScore : Credit Score App",
-      "priority": 47.6,
+      "priority": 48.5,
       "competes_with": "Oolka"
     },
     {
       "name": "PeerUp: English Speaking App",
-      "priority": 47.6,
+      "priority": 47.5,
       "competes_with": "Stimuler"
     },
     {
+      "name": "GroScore",
+      "priority": 46.0,
+      "competes_with": "Oolka"
+    },
+    {
       "name": "SaveSage\u00ae: Credit Card Points",
-      "priority": 44.3,
+      "priority": 43.8,
       "competes_with": "Oolka"
     },
     {
@@ -226,11 +231,6 @@
       "name": "Otto Money: AI Wealth Advisor",
       "priority": 39.1,
       "competes_with": "Zomint"
-    },
-    {
-      "name": "Tara: AI Health Coach",
-      "priority": 38.3,
-      "competes_with": "SuperLiving"
     }
   ]
 }
